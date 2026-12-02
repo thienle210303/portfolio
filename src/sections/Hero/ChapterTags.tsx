@@ -48,7 +48,7 @@ function ChapterPaper({
   readonly children: ReactNode;
 }) {
   return (
-    <div data-chapter-paper={kind} className={cn("relative flex-1", kind === "receipt" && "@container/receipt bg-surface text-fg", className)}>
+    <div data-chapter-paper={kind} className={cn("relative flex-1", "bg-surface text-fg", kind === "receipt" && "@container/receipt", className)}>
       {pinned ? null : <span aria-hidden="true" data-chapter-eyelet="" />}
       {children}
     </div>

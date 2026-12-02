@@ -102,12 +102,6 @@ Lowest pairing in the current palette: **4.52:1**
 | Both | manila | `#e2cfa3` | `#1d2321` | tag text, kraft | 10.41:1 | AAA |
 | Both | manila | `#e2cfa3` | `#4a4f45` | tag secondary text, kraft | 5.48:1 | AA |
 | Both | manila | `#e2cfa3` | `#3a5230` | tag measures and links, kraft | 5.63:1 | AA |
-| Both | manila | `#d9bf8e` | `#1d2321` | tag text, kraft-deep | 8.97:1 | AAA |
-| Both | manila | `#d9bf8e` | `#4a4f45` | tag secondary text, kraft-deep | 4.73:1 | AA |
-| Both | manila | `#d9bf8e` | `#3a5230` | tag measures and links, kraft-deep | 4.85:1 | AA |
-| Both | manila | `#dde6e9` | `#1d2321` | tag text, airmail | 12.60:1 | AAA |
-| Both | manila | `#dde6e9` | `#4a4f45` | tag secondary text, airmail | 6.64:1 | AA |
-| Both | manila | `#dde6e9` | `#3a5230` | tag measures and links, airmail | 6.82:1 | AA |
 
 ## Known tight spots
 
