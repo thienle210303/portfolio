@@ -113,7 +113,7 @@ function Front({ kind, year, place, front, drawing, now }: { readonly kind: Chap
             {now.items.map((item) => (
               // On a narrow receipt (the laptop band's) the name takes its own
               // line and the leader and status run under it, as a till slip does.
-              <span key={item.id} data-receipt-item="" className="flex flex-wrap items-baseline gap-x-1 py-0.5 @max-[10rem]/receipt:py-0">
+              <span key={item.id} data-receipt-item="" className="flex flex-wrap items-baseline gap-x-1 py-0.5 @max-[10rem]/receipt:py-0 @max-[10rem]/receipt:not-first:mt-0.5">
                 <span className="font-bold whitespace-nowrap @max-[10rem]/receipt:basis-full">{item.name}</span>{" "}
                 <span aria-hidden="true" data-receipt-leader="" />
                 <span className="text-[length:var(--step--2)] tracking-[0.04em] whitespace-nowrap text-fg-muted uppercase">{item.status}</span>

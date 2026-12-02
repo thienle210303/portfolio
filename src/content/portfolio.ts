@@ -1222,16 +1222,17 @@ export const projects = [
       ],
     },
     showcase: {
-      big: "17h → 3m",
-      caption: "One legacy scraper, rebuilt on the API.",
+      big: "180+",
+      small: "scrapers",
+      caption: "Built in H2 2026. One dot, ten.",
       figures: [
+        { kind: "count", caption: "180+ production scrapers in H2 2026, built myself", total: 180, per: 10 },
         {
           kind: "before-after",
           caption: "One legacy scraper's runtime, to scale",
           before: { label: "HTML crawl · 17 hours", value: 1020 },
           after: { label: "Direct API · 3 minutes", value: 3 },
         },
-        { kind: "count", caption: "180+ production scrapers in H2 2026, built myself", total: 180, per: 10 },
         { kind: "count", caption: "654 products before · one dot for ten", total: 654, per: 10 },
         { kind: "count", caption: "1,529 products after", total: 1529, per: 10 },
         {
