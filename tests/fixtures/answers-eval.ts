@@ -85,7 +85,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
       "Led lab sessions for 30+ students",
       "Led a team of three",
       "Two course tracks",
-      "Delivered 30+ production scrapers in a single week",
+      "Built 180+ production scrapers myself",
     ],
     probes: "leadership, asked as a hiring question",
   },
@@ -225,12 +225,12 @@ export const EVAL_CASES: readonly EvalCase[] = [
 
   /* --- Shorthand and headline numbers ------------------------------------ */
   {
-    query: "the thirty scrapers thing",
+    query: "the 180 scrapers thing",
     expect: [
-      "30+ production scrapers delivered in a single week",
+      "180+ production scrapers built on the standard",
       "Production scrapers were being built as individual artefacts",
       "The 17-hours-to-3-minutes win got the attention",
-      "Delivered 30+ production scrapers in a single week",
+      "Built 180+ production scrapers myself",
       "Production scrapers delivered",
     ],
     probes: "a project referred to by its headline number",
@@ -249,6 +249,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "how many retailers has he integrated",
     expect: [
+      "to onboard 60+ retailers",
       "20+ live retailer integrations",
       "Multiple retail partners assessed",
     ],
@@ -321,10 +322,10 @@ export const EVAL_CASES: readonly EvalCase[] = [
     expect: [
       "Built an agent-driven onboarding workflow",
       "Re-engineered a major retailer's catalog scraper",
-      "Delivered 30+ production scrapers in a single week",
-      "30+ production scrapers delivered in a single week",
+      "Built 180+ production scrapers myself",
+      "180+ production scrapers built on the standard",
       "Re-engineered a legacy scraper from HTML crawling to a direct API",
-      "Production scrapers delivered: Built individually",
+      "Production scrapers delivered: Built one by one",
     ],
     probes: "an employer with a generic verb in the past tense, observed live",
   },

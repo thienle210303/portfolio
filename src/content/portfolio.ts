@@ -260,7 +260,7 @@ export const work = {
  *  you doing lately?" has an answer; `asOf` dates it there. Update `asOf`
  *  whenever the list changes. Oldest first. */
 export const now = {
-  asOf: "2026-11",
+  asOf: "2026-12",
   label: "What I'm doing now",
   items: [
     { id: "doordash", name: "DoorDash", status: "scraping", line: "Retail data" },
@@ -383,8 +383,11 @@ export const careerEntries = [
     ],
     impact: [
       "Re-engineered a major retailer's catalog scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero, plus hidden data the crawl never reached.",
-      "Automated an eight-stage SKU governance process into one run, restoring SKUs that generated $2.8M cumulative GOV.",
-      "Delivered 30+ production scrapers in a single week once the platform and its validation gates were in place.",
+      "Automated SKU retirement and recovery from merchant API signals, demand data and sales history: $13M GOV over 8 months.",
+      "Built 180+ production scrapers myself in H2 2026 on a multi-agent LLM platform for API discovery, scraper generation and validation.",
+      "Worked with engineering, integration and operations teams to onboard 60+ retailers in H2 2026: 30+ live, and many more connected as partners.",
+      "More than $11M GOV in 2026 from every merchant live on our scraping.",
+      "Brought every merchant a third-party vendor scraped in-house: 100% in-house scraping for 2027.",
       "40+ merchants and 20+ live integrations kept current on hours, holidays and location data.",
       "Reduced cancellations caused by stale hours and unreported closures.",
       "Built an agent-driven onboarding workflow that adapts to every merchant: onboarded merchants went from 2 to 25 a month.",
@@ -409,8 +412,8 @@ export const careerEntries = [
     diary: {
       bullets: [
         "Coverage 654 to 1,529 products, and failures 3.9% to zero.",
-        "An eight-stage SKU governance process in one run, restoring SKUs worth $2.8M cumulative GOV.",
-        "30+ production scrapers in a single week.",
+        "SKU retirement and recovery: $13M GOV in 8 months.",
+        "In H2 2026: 180+ production scrapers, and 60+ retailers onboarded with the team.",
         "Onboarded merchants from 2 to 25 a month.",
       ],
       figure: { kind: "before-after", caption: "One catalog scraper's runtime", before: { label: "17 hours", value: 1020 }, after: { label: "3 minutes", value: 3 } },
@@ -421,9 +424,8 @@ export const careerEntries = [
   {
     id: "wordification",
     type: "work",
-    dateRange: "May 2024 — May 2025",
+    dateRange: "May 2024 — May 2025 · Rejoined October 2026 — Present",
     sortKey: "2024-05-b",
-    endSortKey: "2025-05",
     role: "Software Engineer",
     organization: "Wordification by ScholarsTech LLC",
     featured: true,
@@ -443,6 +445,7 @@ export const careerEntries = [
       "The preview removed account creation as a prerequisite for evaluating the product.",
       "99.9% validated audio accuracy through transcript verification and automatic regeneration.",
       "50+ issues resolved across frontend, backend and database layers.",
+      "Rejoined in October 2026 to speed up the project.",
     ],
     learned:
       "The highest-leverage feature was the one that removed a step before the product could be judged at all.",
@@ -1110,7 +1113,7 @@ export const projects = [
 
   {
     id: "dd-scraper-platform",
-    title: "Thirty scrapers in a week",
+    title: "180 scrapers, all in-house",
     tagline:
       "Turning one-off collection scripts into a standardised delivery system — and taking a legacy scraper from 17 hours to 3 minutes along the way.",
     careerEntryId: "doordash",
@@ -1153,41 +1156,47 @@ export const projects = [
         label: "Legacy scraper runtime",
         before: "17 hours",
         after: "3 minutes",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Product coverage",
         before: "654 products",
         after: "1,529 products",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Scraper failure rate",
         before: "3.9%",
         after: "Zero",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Production scrapers delivered",
-        before: "Built individually",
-        after: "30+ in a single week",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        before: "Built one by one",
+        after: "180+, built myself",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
-        label: "Sales restored",
-        before: "SKUs lost to a manual eight-stage process",
-        after: "$2.8M cumulative GOV",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        label: "Sales recovered",
+        before: "SKUs lost to scraping limits",
+        after: "$13M GOV in 8 months",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+      },
+      {
+        label: "Retailers onboarded, with the team",
+        before: "Vendor scraping",
+        after: "60+, 30+ live; 100% in-house for 2027",
+        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
     ],
     proof: [
       "Re-engineered a legacy scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero.",
-      "30+ production scrapers delivered in a single week once the standard and tooling were in place.",
+      "In H2 2026, 180+ production scrapers built on the standard and its tooling, and 60+ retailers onboarded with the team.",
       "20+ live retailer integrations kept current on hours, holidays and location data.",
     ],
 
     learned:
-      "The 17-hours-to-3-minutes win got the attention, but the 30-scrapers-in-a-week number is the one that actually changed the team's ceiling. Optimising one thing is a result; changing how the things get made is a different category.",
+      "The 17-hours-to-3-minutes win got the attention, but taking scraping in-house is what changed the team's ceiling. Optimising one thing is a result; changing how the things get made is a different category.",
     nextQuestion:
       "Where does standardisation start costing more than it saves? Some retailers are strange enough that the standard is friction, and I don't yet have a principled way to spot those early.",
 
@@ -1222,7 +1231,7 @@ export const projects = [
           before: { label: "HTML crawl · 17 hours", value: 1020 },
           after: { label: "Direct API · 3 minutes", value: 3 },
         },
-        { kind: "count", caption: "30+ production scrapers in a single week", total: 30 },
+        { kind: "count", caption: "180+ production scrapers in H2 2026, built myself", total: 180, per: 10 },
         { kind: "count", caption: "654 products before · one dot for ten", total: 654, per: 10 },
         { kind: "count", caption: "1,529 products after", total: 1529, per: 10 },
         {
@@ -1232,7 +1241,7 @@ export const projects = [
           after: { label: "Zero", percent: 0 },
         },
       ],
-      numbers: [{ value: "$2.8M", caption: "cumulative GOV restored" }],
+      numbers: [{ value: "$13M", caption: "GOV recovered in 8 months" }],
       calls: ["Standard first, then speed.", "Validation is a stage, not a habit.", "Rebuild the worst one, as proof."],
     },
   },
@@ -1710,7 +1719,7 @@ export const skillCategories = [
       "Fuzzy matching",
     ],
     evidence:
-      "3M+ records at USC; 20+ live retailer integrations and 30+ scrapers in a week at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
+      "3M+ records at USC; 180+ scrapers and 60+ retailers at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
   },
   {
     id: "ai",

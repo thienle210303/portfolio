@@ -240,7 +240,7 @@ describe("the profile's own metadata row", () => {
   });
 });
 
-describe("the content layer matches the September 2026 résumé", () => {
+describe("the content layer matches the résumé (September 2026, DoorDash December 2026)", () => {
   const doordash = careerEntries.find((entry) => entry.id === "doordash")!;
 
   it("carries the figures the résumé carries, not rounded summaries of them", () => {
@@ -250,7 +250,8 @@ describe("the content layer matches the September 2026 résumé", () => {
     expect(impact).toContain("17 hours to 3 minutes");
     expect(impact).toContain("654");
     expect(impact).toContain("1,529");
-    expect(impact).toContain("$2.8M");
+    expect(impact).toContain("$13M");
+    expect(impact).toContain("180+");
     expect(impact).toContain("40+");
   });
 
@@ -309,7 +310,7 @@ describe("the content layer matches the September 2026 résumé", () => {
       // Provenance, which is a different claim from agreement: every metric
       // names the résumé revision the entry was brought up to.
       for (const metric of study.metrics ?? []) {
-        expect(metric.source, `${id}: ${metric.label}`).toContain("September 2026 revision");
+        expect(metric.source, `${id}: ${metric.label}`).toMatch(/(September|December) 2026 revision/);
       }
     }
   });

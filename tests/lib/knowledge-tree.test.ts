@@ -77,7 +77,7 @@ describe("buildCareerTree", () => {
     // Guard: the checks above pass vacuously if every impact list is empty.
     // 17 = the drawn tree's impact lines (16 in round 19; round 21 added the
     // DoorDash 2 → 25 line).
-    expect(buildDrawnTree().flatMap((branch) => branch.impact)).toHaveLength(17);
+    expect(buildDrawnTree().flatMap((branch) => branch.impact)).toHaveLength(21);
   });
 
   it("draws every technology the entry authored, and nothing else as a leaf", () => {
