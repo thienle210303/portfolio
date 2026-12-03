@@ -4,6 +4,8 @@ import { careerEntries, certifications, record } from "@/content/portfolio";
 import type { CareerEntry, Certification } from "@/types/portfolio";
 import {
   buildSlice,
+  CARD_SLOTS,
+  CARD_WIDTH,
   chapterPages,
   contentsChapters,
   diaryChapters,
@@ -15,6 +17,7 @@ import {
   pageKinds,
   recordYears,
   SHARED_PAGE_MAX,
+  SLICE_CENTRE,
   startYear,
 } from "@/lib/record";
 import { figureTokens, hasToken } from "./figures";
@@ -102,7 +105,21 @@ describe("the slice", () => {
     for (const s of slice.strings) {
       const dot = slice.dots.find((d) => d.entryId === s.entryId)!;
       expect(dot.featured).toBe(true);
-      expect(s.d.startsWith(`M${dot.x} ${dot.y}C`)).toBe(true);
+      expect(s.d.startsWith(`M${dot.x} ${dot.y}L`)).toBe(true);
+    }
+  });
+
+  it("leaves a gutter between any two pressed cards, and none on the slice (round 33)", () => {
+    // Card boxes in board units, at a generous height for a four-line note.
+    const boxes = CARD_SLOTS.map((c) => ({ x: c.x, y: c.y, w: CARD_WIDTH, h: 120 }));
+    for (const [i, a] of boxes.entries()) {
+      for (const b of boxes.slice(i + 1)) {
+        const apart = a.x + a.w + 16 <= b.x || b.x + b.w + 16 <= a.x || a.y + a.h + 16 <= b.y || b.y + b.h + 16 <= a.y;
+        expect(apart, `${JSON.stringify(a)} and ${JSON.stringify(b)}`).toBe(true);
+      }
+      const nx = Math.max(a.x, Math.min(SLICE_CENTRE.x, a.x + a.w));
+      const ny = Math.max(a.y, Math.min(SLICE_CENTRE.y, a.y + a.h));
+      expect(Math.hypot(nx - SLICE_CENTRE.x, ny - SLICE_CENTRE.y)).toBeGreaterThan(slice.radius + 7);
     }
   });
 

@@ -84,16 +84,18 @@ export const SLICE_CENTRE = { x: 255, y: 440 } as const;
 /** Board coordinates of the region under the left page's heading, inside
  *  its margins (the board's text starts at x 112 on a page from x 70). */
 export const PAGE_FRAME = { x: 100, y: 190, width: 612, height: 590 } as const;
-export const CARD_WIDTH = 196;
+export const CARD_WIDTH = 192;
 
 /** Where each pressed card is taped, in board coordinates: two down the right
- *  of the slice, three across the bottom, each a little askew (the board's). */
+ *  of the slice, three across the bottom, each a little askew. Round 33
+ *  (design/round-33-desk-and-slice): a clear gutter (18 units or more) between any
+ *  two cards, and none over the slice. */
 export const CARD_SLOTS = [
-  { x: 432, y: 214, rot: -3, at: "left" },
-  { x: 470, y: 392, rot: 2.5, at: "left" },
-  { x: 104, y: 604, rot: -2, at: "top" },
-  { x: 312, y: 628, rot: 1.5, at: "top" },
-  { x: 512, y: 596, rot: -1, at: "top" },
+  { x: 440, y: 206, rot: -3, at: "left" },
+  { x: 478, y: 386, rot: 2.5, at: "left" },
+  { x: 100, y: 610, rot: -2, at: "top" },
+  { x: 310, y: 632, rot: 1.5, at: "top" },
+  { x: 520, y: 622, rot: -1, at: "top" },
 ] as const;
 
 export interface Ring {
@@ -165,11 +167,9 @@ export function buildSlice(entries: readonly CareerEntry[] = ENTRIES): Slice {
     const dx = cx + mid * Math.cos(ang);
     const dy = cy + mid * Math.sin(ang);
     dots.push({ entryId: entry.id, kind: entry.type, x: f(dx), y: f(dy), featured: true });
-    const c1 = sl.at === "left" ? `${f(ax - 70)} ${f(ay)}` : `${f(ax)} ${f(ay - 60)}`;
-    return {
-      entryId: entry.id,
-      d: `M${f(dx)} ${f(dy)}C${f(dx + (ax - dx) * 0.35)} ${f(dy + (ay - dy) * 0.1)} ${c1} ${f(ax)} ${f(ay)}`,
-    };
+    // A straight thread out along the slice's radius (round 33): rays from
+    // one centre never cross, so no string runs behind a neighbouring card.
+    return { entryId: entry.id, d: `M${f(dx)} ${f(dy)}L${f(ax)} ${f(ay)}` };
   });
 
   return { rings, dots, strings, radius };

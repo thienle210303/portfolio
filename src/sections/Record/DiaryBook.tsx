@@ -1294,9 +1294,18 @@ export function DiaryBook({
         </button>
       </div>
 
-      <p aria-live="polite" data-diary-page="" className="diary-where [html:not([data-motion])_&]:hidden">
-        {spoken || where}
-      </p>
+      {/* Round 33: the way back to the contents, once the reader has turned past it. */}
+      <div className="diary-where flex items-center justify-center gap-4 [html:not([data-motion])_&]:hidden">
+        {from > 2 ? (
+          <a href="#diary-contents" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent">
+            <span aria-hidden="true">←&nbsp;</span>
+            {words.contents}
+          </a>
+        ) : null}
+        <p aria-live="polite" data-diary-page="" className="m-0">
+          {spoken || where}
+        </p>
+      </div>
       <p aria-live="polite" className="sr-only">
         {status}
       </p>
