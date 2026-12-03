@@ -69,6 +69,9 @@ Record each as a narrow exception with a reason; never "fix" it.
 | Hallmark 48 literals in `icon.tsx` / `opengraph-image.tsx` | Rendered to images; CSS aliases don't exist there |
 | Hallmark 20 (no Hallmark stamp in CSS) | This is not a Hallmark build |
 | Impeccable `nested-cards` on `.diary-page` | A diary page holding taped-in entries and sticky notes; the depth is the object |
+| Impeccable `nested-cards` on the business card's seal (`p.flex.h-[66px]`, `BusinessCard.tsx`) | My red name seal stamped on the card; a mark on paper, not a card in a card. The rule takes no value, so a page scan still lists it |
+| Impeccable `bounce-easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` | The hung tags swing and overshoot like a pendulum; reduced motion has no swing. Recorded in `.impeccable/config.json` |
+| Impeccable `codex-grid-background`, `repeating-stripes-gradient` | Graph paper (Work sheets) and ruled paper (library card, Diary, notepad): objects. Ignored for `globals.css` in `.impeccable/config.json`; a page scan still lists them, since these rules take no value |
 
 Exceptions: `npx impeccable ignores add-value <rule> <value> --file <path>
 --reason "<why>"` for Impeccable; for Hallmark, list the gate here.
