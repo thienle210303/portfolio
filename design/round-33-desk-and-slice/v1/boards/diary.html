@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="768,1440" />
+    <title>Diary page 1: every note has its own air</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 33 v1. Page 1 of the Diary from 496px of page (the spread's left
+       * page from 1024, the one page from 640 to 1023). Today the five pressed
+       * notes overlap one another and the slice, and two strings run behind a
+       * neighbouring note. The change is geometry only (CARD_SLOTS and the
+       * strings in src/lib/record.ts): the slice moves up and left a little,
+       * the notes sit in an arc round its right and foot with a clear gutter
+       * between any two, and each string is a straight thread from its dot,
+       * outward along the slice's radius, to its note. Rays from one centre
+       * cannot cross, so no string passes behind another note.
+       *
+       * Below 496px of page (a phone) page 1 already has no strings: the
+       * notes sit two by two under the slice. The as-built screenshot is that
+       * board; nothing changes there.
+       *
+       * Drawn in the page's own 640-unit board, like the site.
+       */
+      .book { width: min(640px, 100%); margin-top: 24px; position: relative; aspect-ratio: 640 / 820; background: var(--surface); box-shadow: 0 22px 40px rgb(30 40 35 / 0.2); border-radius: 2px; }
+      .book svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .head { position: absolute; left: 6%; top: 5%; width: 56%; }
+      .head .eyebrow { font: 700 var(--step--2) / 1 var(--font-mono); letter-spacing: 0.16em; }
+      .head h3 { font: 600 var(--step-2) / 1.1 var(--font-display); margin: 6px 0 0; }
+      .head p { font: italic 400 var(--step--1) / 1.35 var(--font-serif); color: var(--fg-muted); margin: 6px 0 0; }
+      .note { position: absolute; width: 27.5%; padding: 10px 12px; background: var(--surface); box-shadow: 0 2px 3px -1px rgb(30 40 35 / 0.25), 0 10px 18px rgb(30 40 35 / 0.12); font-size: 12px; line-height: 1.3; }
+      .note .k { display: flex; justify-content: space-between; font: 400 11px / 1 var(--font-mono); color: var(--fg-muted); }
+      .note b { display: block; font: 600 14px / 1.2 var(--font-display); margin-top: 6px; }
+      .note span.o { display: block; color: var(--fg-muted); margin-top: 3px; }
+      .notes { max-width: 40rem; margin: 40px 0 0; display: grid; gap: 10px; }
+      .notes h2 { font-size: var(--step-0); margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 33 · v1 · Diary page 1: every note has its own air</p>
+
+        <div class="book">
+          <svg viewBox="0 0 640 820" aria-hidden="true">
+            <!-- the slice, moved up and left: centre (230, 430) -->
+            <g fill="none" stroke="currentColor" style="color: var(--fg-muted)">
+              <circle cx="230" cy="430" r="108" stroke-width="6" style="color: var(--twine)" />
+              <circle cx="230" cy="430" r="90" opacity=".5" />
+              <circle cx="230" cy="430" r="70" opacity=".5" />
+              <circle cx="230" cy="430" r="50" opacity=".5" />
+              <circle cx="230" cy="430" r="30" opacity=".5" />
+            </g>
+            <text x="230" y="434" text-anchor="middle" font-size="11" style="fill: var(--fg-muted); font-family: var(--font-mono)">the slice, as built</text>
+            <!-- straight threads: dot on its ring, outward along the radius, to the note -->
+            <g stroke-width="1.4" fill="none" style="stroke: var(--twine)">
+              <path d="M300 385 L410 268" /><circle cx="300" cy="385" r="4" style="fill: var(--fg)" />
+              <path d="M310 438 L430 448" /><circle cx="310" cy="438" r="4" style="fill: var(--fg)" />
+              <path d="M286 486 L400 628" /><circle cx="286" cy="486" r="4" style="fill: var(--fg)" />
+              <path d="M247 500 L288 606" /><circle cx="247" cy="500" r="4" style="fill: var(--fg)" />
+              <path d="M180 497 L96 586" /><circle cx="180" cy="497" r="4" style="fill: var(--fg)" />
+            </g>
+          </svg>
+          <div class="head">
+            <div class="eyebrow">DIARY</div>
+            <h3>Pressed, waiting to dry.</h3>
+            <p>My best ones, pressed between the pages. Give them a few years.</p>
+          </div>
+          <span class="pin" style="left: 62%; top: 24%">1</span>
+          <div class="note" style="left: 64%; top: 26.2%; rotate: -3deg"><span class="k"><span>● Work</span><span>2025</span></span><b>Software Engineer</b><span class="o">DoorDash, Inc.</span></div>
+          <div class="note" style="left: 67.2%; top: 48.2%; rotate: 2deg"><span class="k"><span>● Work</span><span>2024</span></span><b>Software Engineer</b><span class="o">Wordification by ScholarsTech LLC</span></div>
+          <div class="note" style="left: 62.5%; top: 70.1%; rotate: -1.5deg"><span class="k"><span>● Work</span><span>2022</span></span><b>Web Scraping Engineer</b><span class="o">University of South Carolina</span></div>
+          <div class="note" style="left: 31.3%; top: 73.9%; rotate: 1.5deg"><span class="k"><span>◆ Milestone</span><span>2024</span></span><b>Best Design, MentorHub</b><span class="o">CockyHacks, ACM@USC</span></div>
+          <div class="note" style="left: 1.3%; top: 71.3%; rotate: -2deg"><span class="k"><span>● Work</span><span>2024</span></span><b>Software Engineer Co-op</b><span class="o">Schaeffler Group</span></div>
+          <span class="pin" style="left: 50%; top: 66%">2</span>
+        </div>
+
+        <div class="notes">
+          <h2>What the pins say</h2>
+          <p><b>1.</b> The five notes sit in an arc round the slice's right side and foot, each a gutter clear of the next (at least 16 units) and of the slice. Their mounts (tape, clip, corners) and tilts stay as built; only where each one sits changes.</p>
+          <p><b>2.</b> Each string is a straight thread from its dot, out along the slice's radius, to its note's nearest edge. Today's strings curve, which is how two of them end up behind a neighbouring note. A thread from the centre outward never crosses another, so the page reads at a glance: this ring, this note.</p>
+          <p>The legend and the slice's caption ("A tree slice: 2018 at the heart…") stay under the heading; the cà phê sữa đá stays at the page's foot. Below 496px of page (a phone) nothing changes.</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

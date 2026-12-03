@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="1280,1440" />
+    <title>Contact: one desk, no empty corners</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 33 v1, from the 2026-12-02 look at the shots (Thien picked it for
+       * boards on 2026-12-03). The desk from 1280 has two empty patches:
+       * ~300px of flat ground under the picture side's drawing, and the
+       * desk's right-hand corner under my business card, with the Ask
+       * notepad below everything.
+       *
+       * The change: the picture fills its side to the foot (1), and the Ask
+       * notepad moves up into the corner under the card (2), so the desk is
+       * one block about 200px shorter. Below 1280 nothing changes (the chat
+       * is already a strip under everything there, and the phone stacks):
+       * the as-built screenshots are those boards.
+       *
+       * Unchanged and drawn as boxes: the form, the stamp, the card, the
+       * notepad's own layout (it lays itself out by its width, @container/ask).
+       */
+      .desk { display: grid; grid-template-columns: 360px 340px minmax(0, 1fr); align-items: start; margin-top: 28px; }
+      .side { padding: 22px 26px 28px; position: relative; }
+      .side h3 { font: italic 400 var(--step-1) / 1.3 var(--font-serif); margin-top: 14px; }
+      .side .note { font-size: var(--step--1); color: var(--fg-muted); margin-top: 4px; }
+      .lbl { display: block; font: 400 var(--step--2) / 1.2 var(--font-mono); color: var(--fg-muted); margin-top: 16px; }
+      .line { display: block; height: 34px; border-bottom: 1.5px solid var(--fg); }
+      .picture { position: relative; height: 100%; min-height: 720px; padding: 22px 22px 0; display: grid; grid-template-rows: auto 1fr; }
+      .picture h4 { font: italic 400 var(--step-1) / 1.2 var(--font-serif); margin: 0; }
+      .picture h4 b { display: block; font: 600 var(--step-2) / 1.1 var(--font-display); font-style: normal; }
+      .right { display: grid; gap: 18px; margin-left: -28px; }
+      .desk-wrap { position: relative; }
+      .tet { position: absolute; left: 30px; bottom: -64px; }
+      .stack-note { display: none; }
+      @media (width < 80rem) {
+        .desk { display: none; }
+        .stack-note { display: block; margin-top: 28px; max-width: 40rem; }
+      }
+      .notes { max-width: 40rem; margin: 120px 0 0; display: grid; gap: 10px; }
+      .notes h2 { font-size: var(--step-0); margin-top: 8px; }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 33 · v1 · Contact: one desk, no empty corners</p>
+        <p class="aside" style="margin-top: 14px">Xin chào,</p>
+        <h2 class="display" style="margin-top: 2px">say hi.</h2>
+        <p class="aside" style="margin-top: 8px">One postcard, two lines, and the next move is mine.</p>
+
+        <div class="desk-wrap">
+          <div class="desk">
+            <!-- The postcard's address side: as built. -->
+            <div class="paper side" style="--tilt: -0.6deg; min-height: 740px">
+              <div class="art" style="height: 86px; width: 190px; margin-left: auto">stamp and postmark, as built</div>
+              <h3>Leave a way to reach you.</h3>
+              <p class="note">No message needed. I'll write first.</p>
+              <span class="lbl">Your name *</span><span class="line"></span>
+              <span class="lbl">Email</span><span class="line"></span>
+              <span class="lbl">or phone</span><span class="line"></span>
+              <span class="lbl">A note, if you like</span><span class="line"></span><span class="line"></span>
+              <div style="margin-top: 22px"><span class="btn">Send the postcard <span aria-hidden="true">✉</span></span></div>
+            </div>
+
+            <!-- 1: the picture side, its drawing to the foot. -->
+            <div class="paper picture" style="min-height: 740px">
+              <span class="pin" style="left: -14px; top: 300px">1</span>
+              <h4>Greetings from <b>Taylors, SC</b></h4>
+              <div class="art" style="margin-top: 14px; min-height: 600px">
+                <span>the picture, drawn to the card's foot: sun, pines and the heron as built, then the rice bending over a pond that runs to the bottom edge (a taller drawing in draw-scenery.mjs; the "SENT" stamp keeps its place in the empty sky)</span>
+              </div>
+            </div>
+
+            <!-- 2: the card, then the Ask notepad under it. -->
+            <div class="right">
+              <div class="paper" style="padding: 24px; rotate: 1deg">
+                <div class="art" style="height: 330px">my business card, clipped over the postcard's corner, as built</div>
+              </div>
+              <div class="paper" style="padding: 20px; position: relative; rotate: -0.8deg">
+                <span class="pin" style="left: -14px; top: 20px">2</span>
+                <div class="art dark" style="height: 400px">
+                  the Ask notepad, moved up into the corner under the card.
+                  About 420px wide here, so it lays itself out as one column
+                  (question, then the four suggestions, then "I said");
+                  it opens to its window on the first question as it does now
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="art tet" style="width: 130px; height: 48px">bánh tét, beside the postcard's foot</div>
+        </div>
+
+        <div class="stack-note">
+          <p><b>Below 1280 this board is the site as built</b>: the chat is a strip under everything and the phone stacks the address side, the picture band and the card. Nothing there changes in this round.</p>
+        </div>
+
+        <div class="notes">
+          <h2>What the pins say</h2>
+          <p><b>1.</b> The picture side ends in ~300px of bare ground today because its drawing stops under the rice. Here the drawing runs to the foot: the rice bending over a still pond, with the bank fading into the card's paper. It is one drawing file, changed in the script and re-drawn (the scenery test keeps it honest). Night swaps it as it does now.</p>
+          <p><b>2.</b> The Ask notepad leaves the strip across the foot of both and lies in the corner under my card, slightly askew, the way a pad sits on a desk. The desk is about 200px shorter and has no empty corner. Its id (<code>#ask</code>), the conversation and focus rules are unchanged; only where it sits changes. The bánh tét moves to the postcard's foot.</p>
+          <p><b>Your call:</b> the notepad in the corner (as drawn), or keep it full-width under the desk and only fill the picture (pin 1 alone).</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
