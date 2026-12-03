@@ -1327,12 +1327,12 @@ function ContentsPage({
         {words.contents}
       </h3>
       <p className="mt-1 font-serif text-[length:var(--step-0)] italic text-fg-muted">{words.contentsNote}</p>
-      <div className="mt-5 space-y-4">
+      <div className="mt-5">
         {chapters.map((chapter) => {
           const lines = chapter.lines.filter((l) => filter === "all" || l.type === filter);
           if (lines.length === 0) return null;
           return (
-            <section key={chapter.id} aria-label={chapter.label} className="grid gap-x-3 @min-[32rem]:grid-cols-[6rem_minmax(0,1fr)]">
+            <section key={chapter.id} aria-label={chapter.label} className="grid gap-x-3 not-first:mt-2 not-first:border-t not-first:border-dotted not-first:border-rule not-first:pt-2 @min-[32rem]:grid-cols-[6rem_minmax(0,1fr)]">
               {/* Beside its lines from 512px of page (a container query: at
                   1024 a spread's page is 480px, and the years go above, as on
                   a phone). Wraps at its spaces: "2018 – 2020" is wider than
@@ -1357,7 +1357,7 @@ function ContentsPage({
             </section>
           );
         })}
-        <ol role="list" className="m-0 list-none p-0 @min-[32rem]:pl-[6.75rem]">
+        <ol role="list" className="m-0 mt-4 list-none p-0 @min-[32rem]:pl-[6.75rem]">
           <li>
             <ContentsLine href={`#${certificatesId}`} page={numberOf.get("certificates")}>
               <span className="font-serif text-[length:var(--step-0)] italic text-fg">{words.certificates}</span>

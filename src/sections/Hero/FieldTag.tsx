@@ -2,6 +2,14 @@ import { Tag } from "@/components/ui/Tag";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { buildFieldTag } from "@/lib/hero";
 import LinkedInQr from "./LinkedInQr";
+import { projects } from "@/content/portfolio";
+
+// Round 33 (audit): one measured result on the first screen, read off the
+// lead case study's showcase, never typed here.
+const SHIPPED = (() => {
+  const show = projects.find((p) => p.id === "dd-scraper-platform")?.showcase;
+  return show ? [show.big, show.small].filter(Boolean).join(" ") : null;
+})();
 
 const RULE = "my-2.5 border-t-[1.5px] border-dashed border-fg";
 /**
@@ -52,6 +60,12 @@ export default function FieldTag() {
           <dd>
             {t.status}
           </dd>
+          {SHIPPED ? (
+            <>
+              <dt>Shipped</dt>
+              <dd className="text-accent">{SHIPPED}</dd>
+            </>
+          ) : null}
         </dl>
         <div className="mt-4 flex items-end justify-between gap-3">
           <ExternalLink href={t.linkedin} className="flex flex-col gap-1.5 p-1.5 text-[12px] whitespace-nowrap no-underline">
