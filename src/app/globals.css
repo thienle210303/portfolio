@@ -4926,6 +4926,9 @@ body:has(.resume-dialog[open]) {
   aspect-ratio: 340 / 440;
   container-type: inline-size;
 }
+.postcard-pond {
+  display: none;
+}
 @container postcard (width >= 30rem) {
   .postcard-sky {
     height: 17.5rem;
@@ -4942,6 +4945,15 @@ body:has(.resume-dialog[open]) {
     right: auto;
     translate: -50% 0;
     width: 100cqw;
+  }
+  /* Round 33: flush under the scene, the same width, to the card's foot. */
+  .postcard-pond {
+    display: block;
+    position: absolute;
+    inset: calc(100cqw * 440 / 340 - 1px) 0 0;
+    background-size: 100% auto;
+    background-position: top;
+    background-repeat: no-repeat;
   }
 }
 

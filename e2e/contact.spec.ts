@@ -373,7 +373,7 @@ test("the Tết sits under the card until 1280 and under the postcard from there
   }
 });
 
-test("postcard beside the card from 1024, the chat strip under both; stacked below", async ({ page }) => {
+test("postcard beside the card from 1024, the chat under both (in the corner from 1280); stacked below", async ({ page }) => {
   onlyAt(page, [390, 768, 1024, 1440]);
   // Where the papers lie, not where they are mid-entrance: the postcard settles
   // (scroll-driven, round 21 phase 8) from 28px up and 3.5 degrees turned.
@@ -394,7 +394,13 @@ test("postcard beside the card from 1024, the chat strip under both; stacked bel
   } else {
     expect(postBox.y + postBox.height).toBeLessThanOrEqual(cardBox.y + 8);
   }
-  expect(Math.max(cardBox.y + cardBox.height, postBox.y + postBox.height)).toBeLessThanOrEqual(askBox.y + 8);
+  if (page.viewportSize()!.width >= 1280) {
+    // Round 33: the notepad lies in the desk's corner, under my card and beside the postcard.
+    expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(askBox.y + 8);
+    expect(askBox.x).toBeGreaterThanOrEqual(postBox.x + postBox.width - 60);
+  } else {
+    expect(Math.max(cardBox.y + cardBox.height, postBox.y + postBox.height)).toBeLessThanOrEqual(askBox.y + 8);
+  }
 });
 
 test("nothing on the card or the postcard overflows its paper", async ({ page }) => {

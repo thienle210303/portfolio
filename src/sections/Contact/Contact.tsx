@@ -131,7 +131,7 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
 
         {/* Three named places, so the Tết can sit under the card on a laptop
             and under the postcard on the board without being written twice. */}
-        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-y-8 [grid-template-areas:'postcard'_'card'_'tet'_'ask'] lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(2.5rem,4.8vw,4.375rem)] lg:gap-y-5 lg:[grid-template-areas:'postcard_card'_'postcard_tet'_'ask_ask'] xl:grid-cols-[minmax(0,740fr)_minmax(20.5rem,430fr)] xl:grid-rows-[auto_auto] xl:gap-x-0 xl:gap-y-7 xl:[grid-template-areas:'postcard_card'_'tet_tet']">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-y-8 [grid-template-areas:'postcard'_'card'_'tet'_'ask'] lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(2.5rem,4.8vw,4.375rem)] lg:gap-y-5 lg:[grid-template-areas:'postcard_card'_'postcard_tet'_'ask_ask'] xl:grid-cols-[minmax(0,740fr)_minmax(20.5rem,430fr)] xl:grid-rows-[auto_1fr_auto] xl:gap-x-0 xl:gap-y-6 xl:[grid-template-areas:'postcard_card'_'postcard_ask'_'tet_ask']">
           <div className="min-w-0 [grid-area:postcard]">
             <Postcard emailDeliveryConfigured={emailDeliveryConfigured} />
           </div>
@@ -149,13 +149,13 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
           </div>
 
           {/* Screen-only: a printed page cannot ask anything. `scroll-mt-20`
-              clears the sticky header, the offset `Section` uses. Round 28:
-              from 1280 a sheet off my notepad lying across the desk under the
-              postcard and the card, the bánh tét beside it; below, the strip under everything. Its own width
+              clears the sticky header, the offset `Section` uses. Round 33:
+              from 1280 a sheet off my notepad in the desk's corner under the
+              card, the bánh tét at the postcard's foot; below, the strip under everything. Its own width
               lays it out (`@container/ask`, ask-sheet.tsx). */}
           <div
             id="ask"
-            className="ask-pad @container/ask paper-lift no-print min-w-0 scroll-mt-20 overflow-hidden rounded-[4px] bg-surface [grid-area:ask] max-lg:-mt-2 lg:mt-1 xl:w-[min(100%,50rem)] xl:justify-self-end xl:[grid-area:tet]"
+            className="ask-pad @container/ask paper-lift no-print min-w-0 scroll-mt-20 overflow-hidden rounded-[4px] bg-surface [grid-area:ask] max-lg:-mt-2 lg:mt-1 xl:-ml-6 xl:mr-2"
           >
             {/* The idle notepad is drawn here, on the server, and holds the
                 chat's place until its chunk lands (see `AskPlaceholder`). */}

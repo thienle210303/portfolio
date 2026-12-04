@@ -65,6 +65,8 @@ export default function Postcard({ emailDeliveryConfigured }: { readonly emailDe
             data-postcard-side="picture"
             className="postcard-sky relative mt-4 overflow-hidden bg-ground @min-[40rem]:mt-0"
           >
+            {/* Round 33: the paddy goes on under the picture, from 1280. */}
+            <Drawing name="postcard-pond" className="postcard-pond" />
             <div className="postcard-scene">
               <Drawing name="postcard-scene" className="absolute inset-0" />
               <BoardStamp />

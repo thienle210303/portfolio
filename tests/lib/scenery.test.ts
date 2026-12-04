@@ -50,6 +50,7 @@ const VIEWBOXES: Record<string, string> = {
   "lanterns-day": "626 -12 812 192",
   "lanterns-night": "626 -12 812 192",
   "postcard-scene": "0 0 340 440",
+  "postcard-pond": "0 0 340 300",
   "flag-stamp": "0 0 77 92",
   postmark: "20 8 120 72",
   pho: "-27 -33 63 48",

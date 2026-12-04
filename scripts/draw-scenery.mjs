@@ -1032,6 +1032,18 @@ function postcardScene() {
     + rice(20, 440, 11, 30, 3, "#46603A", 60, 50)
     + heron(196, 214, 0.5, "#1D2321");
 }
+// Round 33: under the picture from 1280 the postcard's side ran ~300px past its
+// drawing. The paddy goes on down: still water with ripples, a few clumps at
+// the edges and the near bank at the foot, in the scene's own colours. It
+// sits flush under postcard-scene, at the same width.
+function postcardPond() {
+  return ripples(16, 18, 300, 6, "#9FB3AE", 11)
+    + ripples(40, 120, 260, 5, "#9FB3AE", 12)
+    + rice(-4, 150, 2, 22, 13, "#46603A", 50, 40)
+    + rice(300, 190, 2, 22, 14, "#46603A", 40, 40)
+    + `<path d="M0 252Q170 238 340 250" stroke="#46603A" stroke-width="1" fill="none"/>`
+    + rice(14, 300, 8, 42, 15, "#46603A", 30, 26);
+}
 const star = (x, y, r, fill) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.382 : r; d += (i ? "L" : "M") + f(x + rr * Math.cos(a)) + " " + f(y + rr * Math.sin(a)); } return `<path d="${d}Z" fill="${fill}"/>`; };
 // The Vietnam-flag stamp: perforated paper with the flag inset 5px. The board
 // only implied the perforation; here the holes are cut.
@@ -1112,6 +1124,7 @@ function contactDrawings() {
     "lanterns-day": svg("626 -12 812 192", lanternString(false)),
     "lanterns-night": svg("626 -12 812 192", lanternString(true)),
     "postcard-scene": svg("0 0 340 440", postcardScene()),
+    "postcard-pond": svg("0 0 340 300", postcardPond()),
     "flag-stamp": svg("0 0 77 92", flagStamp()),
     postmark: svg("20 8 120 72", postmark(K)),
     pho: svg("-27 -33 63 48", pho),

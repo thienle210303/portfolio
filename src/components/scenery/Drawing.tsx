@@ -52,6 +52,7 @@ export const ART_DRAWINGS = [
   "lanterns-day",
   "lanterns-night",
   "postcard-scene",
+  "postcard-pond",
   "flag-stamp",
   "pho",
   "bia",
