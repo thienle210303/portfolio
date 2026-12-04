@@ -445,6 +445,30 @@ the Diary's pages. They are in git history; do not bring a second tree back.
   repeats exactly (`TAG_LOOKS`: paper, stamp, figure size), authored, never
   random. Labels are a few words, never sentences (Thien: "extremely brief");
   the full story is the entry's Diary page and the chat.
+- **The oak holds skills, not figures (round 35, Thien: "I don't like dups
+  info like that"; v2 boards in `design/round-35-skills/`).** "The skills, as
+  they grew.": six tags, Next first, from `journey.skills` and resolved by
+  `buildSkills()` (`src/lib/skills.ts`): a skill's year is the earliest entry
+  it names (Next's is `now.asOf`), its three tools are named by those entries
+  or `skillCategories`, and its places (three at most) are links to the shown
+  case study, else the Diary page, a receipt item's live site or
+  `#work-this-page` (`tests/lib/skills.test.ts`). No tag carries a number: the
+  numbers live once, on Work. Each skill has its own paper (`[data-kind]`:
+  field tag, graph ruling, luggage label, specimen card, notebook page, an
+  unfinished torn tag), manila and kraft only, and a small ink drawing
+  (`skill-<id>`). Kept quiet (Thien: "don't make it overwhelm"): the date
+  stamp is the one boxed mark; the places are plain underlined lines. From
+  1280 Next hangs highest, above the frame, from `oak-reach`, the climb out of
+  the crown that also draws a twig for each one-string tag (the frame's top,
+  `--by`, leaves it room); "TL · 2018" is carved in the trunk (`oak-carving`).
+  Below 1280 the trunk runs down the middle and the tags hang either side,
+  staggered (each spans two grid rows, the right column a row down), with Bé
+  Nhi under the last left-hand tag. The year rail under "Watch it grow"
+  (`GrowOak.tsx`, `railStops()`) is a slider over the planting year and every
+  year a skill took root: holding a year stamps `data-scrub` and hides the
+  tags not yet grown; the last stop gives the oak back. Hidden, like the
+  button, under reduced motion and with JS off. The highlights still feed the
+  Diary and the share card.
 - **What I am doing now is not on the oak any more (round 30).** Round 26's
   shoot and round 27's nursery crate are gone (git history); `now` in the
   content file (update `asOf` when it changes) is the hero's receipt, and the

@@ -1025,7 +1025,8 @@ test.describe("the Diary", () => {
     // Nothing on the Journey links to an id it no longer holds.
     const hrefs = await page.locator("#tree a[href^='#']").evaluateAll((as) => as.map((a) => a.getAttribute("href")!));
     for (const href of hrefs) {
-      const inRecord = await page.locator(`#record ${href}`).count();
+      // Round 35: the Agents tag's "This site" lands on Work's fifth sheet.
+      const inRecord = await page.locator(`#record ${href}, #work ${href}`).count();
       const inTree = await page.locator(`#tree ${href}`).count();
       expect(inRecord + inTree, href).toBe(1);
     }

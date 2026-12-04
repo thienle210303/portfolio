@@ -35,6 +35,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { journey } from "@/content/portfolio";
 import { growBeats } from "@/lib/origin-story";
+import { railStops } from "@/lib/skills";
 import { LEGACY_SECTION_IDS } from "./anchors";
 import GrowOak from "./GrowOak";
 import HangingTags from "./HangingTags";
@@ -45,6 +46,9 @@ const HEADING_ID = "tree-heading";
 
 /** The show "Watch it grow" plays: the flight, the seasons, the shoot. */
 const BEATS = growBeats();
+
+/** The year rail under it (round 35). */
+const RAIL = { label: journey.railLabel, stops: railStops() };
 
 export default function CareerTree() {
   return (
@@ -97,7 +101,7 @@ export default function CareerTree() {
           </SectionHeading>
           {/* Under my line at every width (round 25): on the trunk's foot it
               read as part of the drawing. */}
-          <GrowOak label={journey.watch} skipLabel={journey.skip} beats={BEATS} className="mt-6" />
+          <GrowOak label={journey.watch} skipLabel={journey.skip} beats={BEATS} rail={RAIL} className="mt-6" />
         </div>
         <OakCrown />
         <HangingTags />

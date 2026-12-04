@@ -17,7 +17,8 @@ describe("Work (round 32)", () => {
     expect(section.tagName).toBe("SECTION");
     expect(within(section).getByRole("heading", { level: 2, name: work.heading })).toBeInTheDocument();
     const items = section.querySelectorAll("ul.work-sheets > li[id]");
-    expect([...items].map((li) => li.id)).toEqual(SHOWN.map((p) => caseStudyAnchorId(p.id)));
+    // Round 35: the fifth sheet, about this page, has an id of its own (the oak's Agents tag links it).
+    expect([...items].map((li) => li.id)).toEqual([...SHOWN.map((p) => caseStudyAnchorId(p.id)), "work-this-page"]);
     for (const item of items) {
       // The fragment lands on the untilted item; the tilted sheet inside it plays its drawing when seen.
       expect(item.className).toMatch(/\bscroll-mt-20\b/);

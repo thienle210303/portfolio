@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390" />
+    <title>The skills, as they grew, on a phone: the same oak, climbed</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="tags.css" />
+    <script src="board.js"></script>
+    <script src="tags.js"></script>
+    <style>
+      /*
+       * Round 35 v2 on a phone. Not a pole with perpendicular boughs: the
+       * trunk winds down the page, leaning away from each tag it carries, and
+       * each bough leaves it at its own angle. The tags alternate sides. The
+       * crown and its new bud are at the top, the roots at the foot, so you
+       * climb down the same oak. Strokes stand in for the oak's masks.
+       */
+      .col { position: relative; padding: 2.5rem var(--gutter) 3rem; }
+      .tree { position: relative; margin-top: 8px; }
+      .tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .bark { fill: none; stroke: var(--scene-bark); stroke-linecap: round; }
+      .leaf { fill: var(--scene-moss); opacity: 0.55; }
+      .carve { font: 700 11px / 1 var(--font-mono); letter-spacing: 0.18em; fill: color-mix(in srgb, var(--scene-bark) 55%, var(--ground)); }
+      .tree .t { position: absolute; }
+      .rail { display: flex; overflow: hidden; position: relative; margin: 14px 0 0; }
+      .rail::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1.5px solid var(--twine); }
+      .rail span { position: relative; flex: 1; display: grid; place-items: center; min-height: 44px; font: 400 11px / 1 var(--font-mono); color: var(--fg-muted); }
+      .rail span::before { content: ""; position: absolute; top: 50%; left: 50%; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); translate: -50% -50%; }
+      .rail span i { font-style: normal; translate: 0 16px; }
+      .rail span.on { color: var(--fg); font-weight: 700; }
+      .rail span.on::before { width: 15px; height: 15px; background: var(--surface); box-shadow: 0 0 0 2px var(--fg); }
+    </style>
+  </head>
+  <body>
+    <div class="col">
+      <h2 class="chapter">The skills, as they grew.</h2>
+      <p class="aside" style="margin-top: 10px">Planted in 2018, still growing. Each tag is a skill: when it took root, and where I’ve used it.</p>
+      <div style="margin: 18px 0 0"><span class="btn">Watch it grow</span></div>
+      <div class="rail"><span><i>2018</i></span><span><i>2022</i></span><span><i>2023</i></span><span><i>2025</i></span><span class="on"><i>2026</i></span></div>
+      <div class="tree" id="tree"><svg id="svg" aria-hidden="true"><g id="wood"></g><g id="strings"></g></svg></div>
+      <div class="art dark" style="height: 70px; margin-top: 8px">Bé Nhi’s swing, on a bough under Models (the lantern hangs in the crown)</div>
+      <ol class="data muted" style="margin-top: 26px; padding-left: 1.2em">
+        <li>As built: the trunk runs straight down the middle (the board’s own crown, mirrored, over it, with the lantern); the tags alternate sides, Next first on the left, each right-hand tag a row lower so the column is about half as long. Every tag hangs from a bough of its own. Bé Nhi’s swing hangs under the last left-hand tag; the carving and the roots are at the foot.</li>
+        <li>The same papers as the desktop, a little narrower; each tag’s twine tied to one point on its bough.</li>
+        <li>The year rail shows only the beats (the years a skill took root), five 44px stops across the column.</li>
+        <li>No tap-to-expand: everything on a tag is a few words already, and the stamps are the links.</li>
+      </ol>
+    </div>
+    <script>
+      const order = ["next", "scraping", "fullstack", "agents", "models", "teaching"];
+      const tree = document.getElementById("tree"), svg = document.getElementById("svg"), wood = document.getElementById("wood");
+      const W = tree.clientWidth, TW = Math.floor((W - 46) / 2);
+      let y = 70;
+      const pts = [];
+      for (const [i, id] of order.entries()) {
+        const t = SKILL_TAGS.find((x) => x.id === id);
+        const left = i % 2 === 0;
+        const tx = left ? 0 : W - TW;
+        tree.insertAdjacentHTML("beforeend", tagHtml({ ...t, w: TW }, `left:${tx}px;top:${y}px`));
+        const el = tree.lastElementChild;
+        const h = el.offsetHeight;
+        const tieX = tx + TW / 2, tieY = y - 22;
+        const trunkX = W / 2;
+        pts.push({ id, tieX, tieY, trunkX, trunkY: tieY + 34 + (i % 3) * 10, left, bottom: y + h });
+        y += i === 0 ? h + 40 : Math.round(h * 0.6) + 18;
+      }
+      const H = Math.max(...pts.map((p) => p.bottom)) + 90;
+      tree.style.height = H + "px";
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      const P = (d, w, cls = "bark") => wood.insertAdjacentHTML("beforeend", `<path class="${cls}" stroke-width="${w}" d="${d}"/>`);
+      // Crown: leaves over the top, the bud on its highest twig.
+      wood.insertAdjacentHTML("beforeend", `<g class="leaf"><ellipse cx="${W * 0.3}" cy="18" rx="80" ry="26"/><ellipse cx="${W * 0.62}" cy="6" rx="70" ry="22"/><ellipse cx="${W * 0.2}" cy="${pts[1].trunkY - 10}" rx="44" ry="16"/><ellipse cx="${W * 0.8}" cy="${pts[2].trunkY}" rx="40" ry="14"/></g>`);
+      // The trunk: a smooth curve through each bough's root, from the crown to the roots.
+      let d = `M${W * 0.42} 8`;
+      let prev = { x: W * 0.42, y: 8 };
+      for (const p of pts) {
+        const my = (prev.y + p.trunkY) / 2;
+        d += ` C ${prev.x} ${my}, ${p.trunkX} ${my}, ${p.trunkX} ${p.trunkY}`;
+        prev = { x: p.trunkX, y: p.trunkY };
+      }
+      const footX = W * 0.5;
+      d += ` C ${prev.x} ${(prev.y + H - 40) / 2}, ${footX} ${H - 120}, ${footX} ${H - 30}`;
+      P(d, 22);
+      P(`M${footX} ${H - 34} C ${footX - 40} ${H - 20}, ${footX - 110} ${H - 12}, ${footX - 170} ${H - 4}`, 10);
+      P(`M${footX} ${H - 34} C ${footX + 50} ${H - 18}, ${footX + 120} ${H - 10}, ${footX + 170} ${H - 2}`, 8);
+      wood.insertAdjacentHTML("beforeend", `<text class="carve" transform="translate(${footX + 4} ${H - 50}) rotate(-90)">TL · 2018</text>`);
+      // Boughs: from the trunk up and out to the tie point, each its own curve.
+      for (const [i, p] of pts.entries()) {
+        const lift = 18 + (i % 3) * 10;
+        P(`M${p.trunkX} ${p.trunkY} C ${p.trunkX + (p.left ? -20 : 20)} ${p.trunkY - lift}, ${p.tieX + (p.left ? 30 : -30)} ${p.tieY - 8}, ${p.tieX} ${p.tieY}`, i === 0 ? 3 : 6);
+        wood.insertAdjacentHTML("beforeend", `<g data-tie="${p.id}" data-at="${p.tieX},${p.tieY}"></g>`);
+      }
+      wood.insertAdjacentHTML("beforeend", `<circle cx="${pts[0].tieX + 30}" cy="${pts[0].tieY - 8}" r="4.5" fill="var(--scene-moss)"/>`);
+      addEventListener("load", () => tieStrings(svg, W, H));
+    </script>
+  </body>
+</html>

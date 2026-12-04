@@ -101,13 +101,14 @@ test("hiding the margin rail must not strand section content in its grid track",
  * this asserts the page stays within its own viewport width in print.
  */
 test("the Journey prints its tags, not its oak", async ({ page }) => {
-  const scenery = page.locator("#tree [data-scenery]");
+  // Round 35: a tag's own ink drawing is on its paper, and prints with it.
+  const scenery = page.locator("#tree [data-scenery]:not([data-manila] [data-scenery])");
   expect(await scenery.count()).toBeGreaterThan(0);
   for (const el of await scenery.all()) {
     expect(await el.evaluate((node) => getComputedStyle(node.closest(".no-print") ?? node).display)).toBe("none");
   }
-  const tags = page.locator("[data-hanging-tags] > ul > li > div > a:first-child");
-  await expect(tags).toHaveCount(5);
+  const tags = page.locator("[data-hanging-tags] [data-manila]");
+  await expect(tags).toHaveCount(6);
   for (const tag of await tags.all()) await expect(tag).toBeVisible();
 });
 

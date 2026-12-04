@@ -1,6 +1,7 @@
 import { test, expect, type Locator, type Page } from "@playwright/test";
 import { journey } from "../src/content/portfolio";
 import { TAG_SPOTS } from "../src/sections/CareerTree/HangingTags";
+import { buildSkills, railStops } from "../src/lib/skills";
 import { oncePerEngine } from "./once";
 
 // Round 21 Phase 4: the Journey opens with the oak (NatJourney). Each test pins
@@ -164,15 +165,10 @@ const focusHeading = (page: Page) =>
     (el as HTMLElement).focus();
   });
 
-// Round 32: a tag whose figure is a shown case study opens its page.
-const TAB_ORDER = [
-  "/work/dd-scraper-platform",
-  "/work/dd-feasibility-agent",
-  "#journey-entry-wordification",
-  "/work/schaeffler-setup-sheets",
-  "/work/usc-research-collection",
-  "#journey-entry-usc-ta",
-];
+// Round 35: the year rail after the button, then every stamp, tag by tag.
+const SKILLS = buildSkills();
+const RAIL_TEXT = railStops().map((s) => s.year).join("");
+const TAB_ORDER = [RAIL_TEXT, ...SKILLS.flatMap((s) => s.stamps.map((stamp) => stamp.href))];
 
 test.describe("the Journey", () => {
   test.beforeEach(({}, testInfo) => {
@@ -180,17 +176,16 @@ test.describe("the Journey", () => {
   });
 
   for (const viewport of [WIDE, PHONE]) {
-    test(`heading, my line and five tags at ${viewport.width}`, async ({ page }) => {
+    test(`heading, my line and a tag per skill at ${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await open(page);
       await expect(page.locator("#tree h2")).toHaveText(journey.heading);
       await expect(page.locator("#tree").getByText(journey.lead)).toBeVisible();
-      await expect(items(page)).toHaveCount(5);
+      await expect(items(page)).toHaveCount(SKILLS.length);
       for (const li of await items(page).all()) await expect(li).toBeVisible();
-      const first = items(page).first();
-      // "→" is followed by an sr-only " to ".
-      await expect(first).toContainText(/2 → +to 25/);
-      await expect(first).toContainText("2026");
+      await expect(page.locator("#tree h3")).toHaveText(SKILLS.map((s) => s.name));
+      await expect(items(page).first()).toContainText("now");
+      await expect(items(page).nth(1)).toContainText(SKILLS[1].since);
     });
   }
 
@@ -213,7 +208,10 @@ test.describe("the Journey", () => {
     await page.setViewportSize(WIDE);
     await open(page);
     await toTree(page);
-    const { width, top } = await page.evaluate(() => document.getElementById("tree")!.getBoundingClientRect());
+    const { width } = await page.evaluate(() => document.getElementById("tree")!.getBoundingClientRect());
+    // The board's top: the oak's box starts at board y 120 (round 35: the
+    // frame is lowered to leave Next room above it).
+    const top = await page.locator("#tree [data-oak]").evaluate((el) => el.getBoundingClientRect().top - 120);
     const all = await boxes(items(page));
     all.forEach((b, i) => {
       expect(Math.abs(b.y - top - SPOTS[i].top), `tag ${i} top`).toBeLessThanOrEqual(16);
@@ -290,8 +288,8 @@ test.describe("the Journey", () => {
       const m = await paper.evaluate((el) => {
         const box = el.getBoundingClientRect();
         // Every run of words is inside its paper, sideways (the paper is tilted a degree or two).
-        const out = [...el.querySelectorAll("span")]
-          .filter((span) => span.children.length === 0 && span.textContent?.trim() && !span.closest(".sr-only, [aria-hidden='true']"))
+        const out = [...el.querySelectorAll("h3, li, a, [data-date]")]
+          .filter((span) => span.children.length <= 2 && span.textContent?.trim() && !span.closest(".sr-only, [aria-hidden='true']"))
           .map((span) => ({ text: span.textContent, r: span.getBoundingClientRect() }))
           .filter(({ r }) => r.left < box.left + 4 || r.right > box.right - 4)
           .map(({ text }) => text);
@@ -303,79 +301,52 @@ test.describe("the Journey", () => {
     }
   });
 
-  test("on a phone the tags hang in one column from a trunk that stands in from the edge", async ({ page }) => {
-    for (const viewport of [SMALL, { width: 375, height: 667 }, PHONE]) {
-      await page.setViewportSize(viewport);
-      await open(page);
-      const g = await stage(page);
-      const all = g.items;
-      for (const b of all) expect(Math.abs(b.x + b.width - (all[0].x + all[0].width))).toBeLessThanOrEqual(2);
-      for (let i = 1; i < all.length; i++) expect(all[i].y).toBeGreaterThan(all[i - 1].y + all[i - 1].height);
-      // Round 25: the bark stood hard against the screen's edge, its right-hand twigs and roots
-      // cut off. Its centre line is 36px into the stage now, so the bark ends over 32px in.
-      expect(g.bark!.x + g.bark!.width, `the bark's right edge at ${viewport.width}`).toBeLessThanOrEqual(viewport.width - 32);
-      // ...and a tag, tilted, keeps 8px from it (it was 4 to 8px at 320).
-      for (const paper of g.papers) {
-        expect(g.bark!.x - (paper.x + paper.width), `a tag's gap to the trunk at ${viewport.width}`).toBeGreaterThanOrEqual(8);
-      }
-      expect(g.scrollWidth).toBeLessThanOrEqual(viewport.width);
-    }
-  });
-
-  /* Round 25: from 640 to 1279 the boughs leave the trunk in pairs (it was the
-     phone's zigzag, stretched: 236px tags, 2,100px tall at 1024). */
-  for (const viewport of [{ width: 640, height: 900 }, { width: 768, height: 1024 }, TABLET, { width: 1279, height: 800 }]) {
-    test(`from 640 the boughs leave the trunk in pairs, a tag each side, at ${viewport.width}`, async ({ page }) => {
+  /* Round 35: below 1280 the trunk runs down the middle and the tags hang
+     either side of it, staggered (a column on a trunk at the edge read as a
+     utility pole, and pairs hung level). Bé Nhi under the last left-hand tag. */
+  for (const viewport of [SMALL, { width: 375, height: 667 }, PHONE, { width: 640, height: 900 }, { width: 768, height: 1024 }, TABLET, { width: 1279, height: 800 }]) {
+    test(`below 1280 the tags hang either side of the trunk, staggered, at ${viewport.width}`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await open(page);
       const g = await stage(page);
       const all = g.items;
       const mid = g.bark!.x + g.bark!.width / 2;
       expect(Math.abs(mid - viewport.width / 2), "the trunk runs down the middle").toBeLessThanOrEqual(2);
+      const air = viewport.width < 640 ? 4 : 12;
       all.forEach((b, i) => {
-        if (i % 2 === 0) expect(b.x + b.width, `tag ${i} hangs left`).toBeLessThanOrEqual(mid - 30);
-        else expect(b.x, `tag ${i} hangs right`).toBeGreaterThanOrEqual(mid + 30);
-        // A pair hangs level, and each row is under the one above it.
-        if (i % 2 === 1) expect(Math.abs(b.y - all[i - 1].y), `tags ${i - 1} and ${i} hang level`).toBeLessThanOrEqual(1);
-        if (i >= 2) {
-          const above = [all[i - 2 - (i % 2)], all[i - 1 - (i % 2)]];
-          expect(b.y, `tag ${i} below the row above it`).toBeGreaterThan(Math.max(...above.map((a) => a.y + a.height)));
+        const paper = g.papers[i];
+        if (i % 2 === 0) expect(g.bark!.x - (paper.x + paper.width), `tag ${i}'s gap to the trunk, left`).toBeGreaterThanOrEqual(air);
+        else expect(paper.x - (g.bark!.x + g.bark!.width), `tag ${i}'s gap to the trunk, right`).toBeGreaterThanOrEqual(air);
+        // Staggered: each starts lower than the one before, and part-way down
+        // the tag across the trunk from it.
+        if (i >= 1) {
+          expect(b.y, `tag ${i} hangs lower than tag ${i - 1}`).toBeGreaterThan(all[i - 1].y + 24);
+          expect(b.y, `tag ${i} starts beside tag ${i - 1}`).toBeLessThan(all[i - 1].y + all[i - 1].height);
         }
-      });
-      // DoorDash | Wordification, Schaeffler | USC research, USC teaching | Bé Nhi.
-      expect(Math.abs(g.ride.y - all[4].y), "her swing hangs level with the fifth tag").toBeLessThanOrEqual(1);
-      expect(g.ride.x, "on the right").toBeGreaterThanOrEqual(mid + 30);
-      // Up to 340px wide (236px until round 25), and as wide as its column below that.
-      for (const b of all) {
+        if (i >= 2) expect(b.y, `tag ${i} under tag ${i - 2}`).toBeGreaterThan(all[i - 2].y + all[i - 2].height + 32);
         expect(b.width).toBeLessThanOrEqual(340.5);
-        expect(b.width).toBeGreaterThanOrEqual(Math.min(339.5, (viewport.width - 2 * 80) / 2 - 60));
+      });
+      // Her swing hangs on the left, under the fifth tag, and touches no tag.
+      expect(g.ride.x + g.ride.width, "on the left").toBeLessThanOrEqual(mid - air);
+      expect(g.ride.y, "under the fifth tag").toBeGreaterThan(all[4].y + all[4].height);
+      for (let i = 0; i < g.papers.length; i++) {
+        expect(overlap(g.papers[i], g.ride), `tag ${i} and the swing`).toBe(false);
+        for (let j = i + 1; j < g.papers.length; j++) expect(quadsMeet(g.quads[i], g.quads[j]), `papers ${i} and ${j}`).toBe(false);
       }
-      // No two tags touch and none touches the trunk's bark, tilted as they hang
-      // (the DoorDash stub overlapped it by 5 to 8px at 768).
-      const papers = [...g.papers, g.ride];
-      for (let i = 0; i < papers.length; i++)
-        for (let j = i + 1; j < papers.length; j++) expect(overlap(papers[i], papers[j]), `${i} and ${j}`).toBe(false);
-      for (const [i, paper] of g.papers.entries()) {
-        const gap = i % 2 === 0 ? g.bark!.x - (paper.x + paper.width) : paper.x - (g.bark!.x + g.bark!.width);
-        expect(gap, `tag ${i}'s gap to the trunk`).toBeGreaterThanOrEqual(12);
+      if (viewport.width >= 640) {
+        // The words stand top-left beside the crown, not above a band of bare sky.
+        expect(g.head.x + g.head.width, "the words keep to the left half").toBeLessThanOrEqual(mid);
+        expect(g.crown!.y, "the crown comes up beside the words").toBeLessThan(g.button.y);
+        expect(g.crown!.y, "and not over the top of the section").toBeGreaterThanOrEqual(g.tree.y);
+        expect(g.lantern!.y, "the lantern hangs under the button").toBeGreaterThanOrEqual(g.button.y + g.button.height);
+        // The still life stands at the foot, on the left, inside the section.
+        expect(g.vignette.y + g.vignette.height).toBeLessThanOrEqual(g.tree.y + g.tree.height);
+        for (const paper of g.papers) expect(overlap(g.vignette, paper), "the still life under a tag").toBe(false);
       }
-      // The words stand top-left beside the crown, not above a band of bare sky:
-      // the crown starts above the button, and to the words' right.
-      expect(g.head.x + g.head.width, "the words keep to the left half").toBeLessThanOrEqual(mid);
-      expect(g.crown!.y, "the crown comes up beside the words").toBeLessThan(g.lead.y);
-      expect(g.crown!.y, "and not over the top of the section").toBeGreaterThanOrEqual(g.tree.y);
-      // The lantern is whole and on screen, under the words; the caption is whole.
+      // The lantern is whole and on screen; the caption is whole.
       expect(g.lantern!.x).toBeGreaterThanOrEqual(0);
-      expect(g.lantern!.y, "the lantern hangs under the button").toBeGreaterThanOrEqual(g.button.y + g.button.height);
+      expect(g.lantern!.x + g.lantern!.width).toBeLessThanOrEqual(viewport.width);
       expect(g.captionClipped).toBe(false);
-      expect(g.caption.x + g.caption.width).toBeLessThanOrEqual(viewport.width);
-      // The still life stands at the foot, on the left, inside the section.
-      expect(g.vignette.y + g.vignette.height).toBeLessThanOrEqual(g.tree.y + g.tree.height);
-      expect(g.vignette.x + g.vignette.width).toBeLessThan(mid - 100);
-      for (const paper of g.papers) expect(overlap(g.vignette, paper), "the still life under a tag").toBe(false);
-      // About 1,450px at 1024 in round 25 (two thirds of what it was); round 26
-      // adds a row on top for the new growth's tag, about 2,000px.
-      expect(g.tree.height, "the section's height").toBeLessThanOrEqual(2080);
       expect(g.scrollWidth).toBeLessThanOrEqual(viewport.width);
     });
   }
@@ -389,8 +360,15 @@ test.describe("the Journey", () => {
       expect(g.button.y, "under the line").toBeGreaterThanOrEqual(g.lead.y + g.lead.height);
       expect(g.button.y - (g.lead.y + g.lead.height), "close under it").toBeLessThanOrEqual(32);
       expect(Math.abs(g.button.x - g.lead.x), "on the words' left edge").toBeLessThanOrEqual(1);
-      // Above every tag: it is never on the trunk's foot again.
-      for (const b of g.items) expect(g.button.y + g.button.height).toBeLessThan(b.y);
+      // Above every tag under it: it is never on the trunk's foot again. (From
+      // 1280 Next hangs higher, but out at the board's right, nowhere near.)
+      g.items.forEach((b, i) => {
+        if (viewport.width >= 1280 && i === 0) {
+          expect(b.x, "Next hangs far right of the button").toBeGreaterThan(g.button.x + g.button.width + 300);
+          return;
+        }
+        expect(g.button.y + g.button.height).toBeLessThan(b.y);
+      });
     });
   }
 
@@ -458,7 +436,7 @@ test.describe("the Journey", () => {
     expect(await inBook(page, "wordification"), "the book is on another page").toBe(true);
   });
 
-  test("the stub opens its case study's page", async ({ page }) => {
+  test("the Agents stamp opens its case study's page", async ({ page }) => {
     // Round 32: "The one-hour feasibility question" is a page of its own.
     await page.setViewportSize(WIDE);
     await open(page);
@@ -829,12 +807,41 @@ test.describe("the Journey", () => {
     await expect(nhiFace(page)).toHaveAttribute("data-nhi", "hug", { timeout: 20_000 });
   });
 
+  /* Round 35: the year rail holds the oak at a year; the last stop gives it back. */
+  test("the year rail shows the oak as it stood, by hand and by keys", async ({ page }) => {
+    await page.setViewportSize(WIDE);
+    await open(page);
+    const rail = page.locator("#tree").getByRole("slider", { name: journey.railLabel });
+    const stops = railStops();
+    await expect(rail).toHaveAttribute("aria-valuenow", String(stops.at(-1)!.year));
+    await rail.focus();
+    await page.keyboard.press("Home");
+    await expect(rail).toHaveAttribute("aria-valuenow", String(stops[0].year));
+    await expect(page.locator("#tree")).toHaveAttribute("data-scrub", "");
+    for (const li of await items(page).all()) await expect(li).toBeHidden();
+    await page.keyboard.press("ArrowRight");
+    await expect(rail).toHaveAttribute("aria-valuetext", stops[1].text);
+    for (const [i, skill] of SKILLS.entries()) {
+      if (skill.year <= stops[1].year) await expect(items(page).nth(i)).toBeVisible();
+      else await expect(items(page).nth(i)).toBeHidden();
+    }
+    // A press on a year holds it too.
+    const spans = rail.locator("span");
+    await spans.nth(2).click();
+    await expect(rail).toHaveAttribute("aria-valuenow", String(stops[2].year));
+    await page.keyboard.press("End");
+    await expect(page.locator("#tree")).not.toHaveAttribute("data-scrub");
+    for (const li of await items(page).all()) await expect(li).toBeVisible();
+  });
+
   test("tags link to rows or case-study pages that exist", async ({ page, request }) => {
     await page.setViewportSize(WIDE);
     await open(page);
     for (const href of await tagLinks(page).evaluateAll((els) => els.map((el) => el.getAttribute("href")!))) {
       if (href.startsWith("/work/")) expect((await request.get(href)).status(), href).toBe(200);
-      else await expect(page.locator(href), href).toHaveCount(1);
+      else if (href.startsWith("#")) await expect(page.locator(href), href).toHaveCount(1);
+      // A live site: the receipt's own link, never fetched from a test.
+      else expect(href, href).toMatch(/^https:\/\//);
     }
   });
 });

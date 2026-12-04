@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="1440" />
+    <title>The skills, as they grew: a tree, not a rack</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="tags.css" />
+    <script src="board.js"></script>
+    <script src="tags.js"></script>
+    <style>
+      /*
+       * Round 35 v2 (2026-12-04, after an outside critique Thien passed on):
+       * "a living tree that tells your engineering journey", not skill cards
+       * on a rack. The oak forks; every skill hangs from a twig of its own, at
+       * its own height, on twine tied to one point. Every skill has its own
+       * paper. The year rail under Watch it grow scrubs the show by hand.
+       *
+       * Strokes stand in for the oak for position only; in the build its
+       * masks are redrawn in draw-scenery.mjs to this anatomy.
+       */
+      body { overflow-x: auto; }
+      .stage { position: relative; width: 1440px; height: 1180px; margin: 0 auto; }
+      .head { position: absolute; left: 160px; top: 64px; display: grid; gap: 14px; max-width: 640px; }
+      svg.oak { position: absolute; inset: 0; width: 1440px; height: 1180px; overflow: visible; }
+      .bark { fill: none; stroke: var(--scene-bark); stroke-linecap: round; }
+      .root { fill: none; stroke: var(--scene-bark); stroke-linecap: round; opacity: 0.85; }
+      .leaf { fill: var(--scene-moss); opacity: 0.55; }
+      .carve { font: 700 13px / 1 var(--font-mono); letter-spacing: 0.18em; fill: color-mix(in srgb, var(--scene-bark) 55%, var(--ground)); }
+      .hang { position: absolute; }
+      .note { width: 1120px; margin: 0 auto 60px; }
+      .note li { margin-bottom: 6px; }
+      .art.abs { position: absolute; }
+
+      /* The year rail: the show's beats as years on a length of twine. */
+      .rail { display: flex; align-items: center; gap: 0; margin-top: 4px; position: relative; }
+      .rail::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1.5px solid var(--twine); }
+      .rail span { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; font: 400 12px / 1 var(--font-mono); color: var(--fg-muted); }
+      .rail span::before { content: ""; position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-muted); translate: -50% -50%; }
+      .rail span i { font-style: normal; translate: 0 17px; }
+      .rail span.beat::before { width: 11px; height: 11px; background: var(--accent); }
+      .rail span.on { color: var(--fg); font-weight: 700; }
+      .rail span.on::before { width: 17px; height: 17px; background: var(--surface); box-shadow: 0 0 0 2px var(--fg); }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="head">
+        <h2 class="chapter">The skills, as they grew.</h2>
+        <p class="aside">Planted in 2018, still growing. Each tag is a skill: when it took root, and where I’ve used it.</p>
+        <div style="display: grid; gap: 14px; justify-items: start">
+          <span class="btn">Watch it grow</span>
+          <div class="rail" aria-label="Years">
+            <span class="beat"><i>2018</i></span><span class="beat"><i>2022</i></span><span class="beat"><i>2023</i></span><span class="beat"><i>2025</i></span><span class="beat on"><i>2026</i></span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="oak" viewBox="0 0 1440 1180" aria-hidden="true">
+        <!-- Crown leaves (stand-ins for the oak's leaf masks) -->
+        <g class="leaf">
+          <ellipse cx="170" cy="560" rx="70" ry="34" /><ellipse cx="60" cy="640" rx="56" ry="26" />
+          <ellipse cx="640" cy="380" rx="90" ry="38" /><ellipse cx="820" cy="330" rx="80" ry="32" />
+          <ellipse cx="1000" cy="300" rx="70" ry="28" /><ellipse cx="520" cy="455" rx="60" ry="26" />
+          <ellipse cx="1350" cy="110" rx="60" ry="24" /><ellipse cx="1420" cy="560" rx="44" ry="20" /><ellipse cx="760" cy="580" rx="50" ry="18" />
+          <ellipse cx="1150" cy="530" rx="46" ry="18" />
+        </g>
+        <!-- Roots: they surface and spread -->
+        <path class="root" stroke-width="16" d="M292 1130 C 240 1150, 170 1160, 90 1178" />
+        <path class="root" stroke-width="12" d="M318 1128 C 380 1150, 470 1162, 560 1176" />
+        <path class="root" stroke-width="8" d="M300 1140 C 300 1158, 280 1170, 250 1180" />
+        <!-- Trunk, leaning, a little twisted -->
+        <path class="bark" stroke-width="64" d="M302 1150 C 286 1020, 330 900, 312 780" />
+        <text class="carve" transform="translate(306 1030) rotate(-92)">TL · 2018</text>
+        <!-- Main limb, spreading low the way a live oak does -->
+        <path class="bark" stroke-width="26" d="M318 790 C 520 666, 760 600, 1000 572" />
+        <path class="bark" stroke-width="10" d="M990 574 C 1150 560, 1300 548, 1440 540" />
+        <!-- Upper limb, up into the crown -->
+        <path class="bark" stroke-width="14" d="M322 770 C 380 620, 480 500, 640 420 C 780 352, 920 330, 1060 300" />
+        <path class="bark" stroke-width="6" d="M1050 302 C 1150 260, 1240 180, 1320 128" />
+        <!-- Left limb, with the lantern and the swing -->
+        <path class="bark" stroke-width="16" d="M300 820 C 230 774, 140 756, 40 708" />
+        <path class="bark" stroke-width="8" d="M640 420 C 650 380, 690 340, 740 300" />
+
+        <!-- A twig per skill, each its own length and angle -->
+        <path class="bark" stroke-width="6" d="M496 704 C 500 730, 486 754, 470 770" />
+        <path class="bark" stroke-width="5" d="M650 638 C 668 660, 676 676, 672 694" />
+        <path class="bark" stroke-width="5" d="M820 596 C 836 610, 846 626, 848 644" />
+        <path class="bark" stroke-width="4" d="M1000 572 C 1014 610, 1028 660, 1020 712" />
+        <path class="bark" stroke-width="4" d="M1170 556 C 1186 576, 1200 600, 1204 628" />
+        <path class="bark" stroke-width="3" d="M1268 164 C 1280 172, 1288 180, 1290 192" />
+        <circle cx="1320" cy="128" r="5" fill="var(--scene-moss)" />
+        <g data-tie="scraping" data-at="470,770"></g>
+        <g data-tie="fullstack" data-at="672,694"></g>
+        <g data-tie="agents" data-at="848,644"></g>
+        <g data-tie="models" data-at="1020,712"></g>
+        <g data-tie="teaching" data-at="1204,628"></g>
+        <g data-tie="next" data-at="1290,192"></g>
+        <g id="strings"></g>
+      </svg>
+      <div class="art abs" style="left: 66px; top: 720px; width: 60px; height: 96px">lantern</div>
+      <div class="art dark abs" style="left: 150px; top: 790px; width: 112px; height: 150px">Bé Nhi’s swing (unchanged)</div>
+
+      <div class="hang" style="left: 382px; top: 790px" id="h-scraping"></div>
+      <div class="hang" style="left: 583px; top: 716px" id="h-fullstack"></div>
+      <div class="hang" style="left: 763px; top: 666px" id="h-agents"></div>
+      <div class="hang" style="left: 942px; top: 734px" id="h-models"></div>
+      <div class="hang" style="left: 1122px; top: 650px" id="h-teaching"></div>
+      <div class="hang" style="left: 1190px; top: 212px" id="h-next"></div>
+
+      <span class="pin" style="left: 690px; top: 286px">1</span>
+      <span class="pin" style="left: 470px; top: 860px">2</span>
+      <span class="pin" style="left: 350px; top: 980px">3</span>
+      <span class="pin" style="left: 1150px; top: 210px">4</span>
+      <span class="pin" style="left: 790px; top: 160px">5</span>
+    </div>
+
+    <ol class="note data muted">
+      <li>The oak forks: a low main limb spreading the way a live oak does and an upper limb climbing into the crown. Leaves where the limbs end; roots surfacing at the foot. A redraw of the oak’s masks to this anatomy, not a second tree.</li>
+      <li>Every skill hangs from a twig of its own, each twig its own length and angle, so the tags hang at different heights. Two-eyelet tags hang from a V of twine tied to one point.</li>
+      <li>Each skill its own paper, manila and kraft only (no new colour): Scraping a field tag with a reinforced eyelet; Full stack graph-ruled with one cut shoulder; Agents a luggage label with a printed rule; Models a specimen card with an inset rule; Teaching a notebook page with a margin rule (no punched holes: they read as bullets); Next unfinished, a torn foot and a pencilled outline. A small ink drawing on each (magnifier, layers, connected nodes, flask, open book, sprout), masks in draw-scenery.mjs.</li>
+      <li>Next is the newest growth: the highest, thinnest twig at the crown’s tip, with a bud beside it. It is what I’m building and learning now, so it says "now".</li>
+      <li>A carved "TL · 2018" in the trunk, where the tree was planted. Under Watch it grow, a year rail on a length of twine: the planting year and each year a tag took root, nothing between; press or drag a year and the oak shows itself as it was then (see grow.html). Each a 44px target; arrow keys step it.</li>
+      <li>Not taken from the critique: achievements on the tags, even behind hover (Thien does not want numbers twice; Work holds them, the stamps link there); icons and coloured papers (colour is never decoration here); leaves as technologies and fruit as achievements (text too small to read, and duplicate).</li>
+    </ol>
+
+    <script>
+      for (const t of SKILL_TAGS) document.getElementById("h-" + t.id).innerHTML = tagHtml(t, "position:relative");
+      addEventListener("load", () => tieStrings(document.querySelector("svg.oak"), 1440, 1180));
+    </script>
+  </body>
+</html>

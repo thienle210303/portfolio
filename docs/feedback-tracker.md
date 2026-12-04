@@ -2498,5 +2498,6 @@ Thien asked for ideas to make readers say wow. I proposed proof over more scener
 |---|---|---|---|---|---|---|
 | Round 34, `/` (fifth sheet) | 215.5 KB | 215.5 KB | 39.7 KB | 115.1 KB | 0 | 2191 |
 | Round 34, `/work/dd-feasibility-agent` (Run it) | 193.1 KB | 159.8 KB | 39.7 KB | 86.4 KB | 0 | 277 |
+| Round 35, `/` (skills on the oak, the year rail) | 216.0 KB | 216.0 KB | 40.5 KB | 115.1 KB | 0 | 2245 |
 
 JS at load on `/` is +0.8 KB on round 32's row (the sheet is server-rendered; the data rides in the page). The feasibility page is +1.6 KB on round 32's other case page, which is Run it. 0 skipped responses on both.

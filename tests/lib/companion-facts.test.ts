@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { careerEntries } from "@/content/portfolio";
 import { buildCompanionFacts } from "@/lib/companion-facts";
-import { buildTickets } from "@/lib/highlights";
+import { buildSkills } from "@/lib/skills";
 
 /**
  * D1: `buildCompanionFacts` is only trustworthy if every number in it matches
@@ -22,13 +22,11 @@ describe("buildCompanionFacts", () => {
     expect(facts.about.organization).toBe(current?.organization ?? "");
   });
 
-  it("counts the oak's tags, one per ticket, as the Journey hangs them", () => {
-    // Round 22 retired the drawn tree, and its branch and leaf counts with
-    // it: the oak's tags are what a visitor can count now. Counted here off
-    // the tickets' entries, not their array, so a duplicated ticket shows.
-    const tickets = buildTickets();
-    expect(tickets.length, "no tags, so the count below proves nothing").toBeGreaterThan(0);
-    expect(facts.tree.tags).toBe(new Set(tickets.map((ticket) => ticket.entryId)).size);
+  it("counts the oak's tags, one per skill, as the Journey hangs them", () => {
+    // Counted off the skills' ids, not their array, so a duplicated tag shows.
+    const skills = buildSkills();
+    expect(skills.length, "no tags, so the count below proves nothing").toBeGreaterThan(0);
+    expect(facts.tree.tags).toBe(new Set(skills.map((skill) => skill.id)).size);
   });
 
   it("counts every technology the Record's rows list, each once", () => {

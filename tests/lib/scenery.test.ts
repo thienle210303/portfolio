@@ -72,6 +72,16 @@ const VIEWBOXES: Record<string, string> = {
   "oak-roots": "0 0 240 156",
   "oak-bough": "0 -30 200 70",
   "oak-bough-leaves": "0 -30 200 70",
+  // Round 35: the twigs the tags hang from and the reach to Next, the carving and each skill's ink.
+  "oak-reach": "400 -230 960 720",
+  "oak-reach-leaves": "400 -230 960 720",
+  "oak-carving": "-1 -67 12 68",
+  "skill-next": "0 0 34 34",
+  "skill-scraping": "0 0 34 34",
+  "skill-fullstack": "0 0 34 34",
+  "skill-agents": "0 0 34 34",
+  "skill-models": "0 0 34 34",
+  "skill-teaching": "0 0 34 34",
   "journey-rice": "236 776 320 124",
   "lantern-day": "104 510 96 122",
   "lantern-night": "104 510 96 122",
@@ -102,7 +112,7 @@ const VIEWBOXES: Record<string, string> = {
   rain: "0 0 200 200",
   snow: "0 0 240 240",
 };
-const INK = ["bamboo", "bamboo-top", "bamboo-top-b", "bamboo-stem", "bamboo-sprig", "bamboo-sprig-b", "bamboo-tuft", "bank-grass", "pine", "paddy", "paddy-water", "paddy-phone", "paddy-phone-water", "paddy-wake", "buffalo-plow", "buffalo-sleep", "tag-rice", "tag-flytrap", "tag-book", "clothespin", "oak", "oak-leaves", "oak-moss", "oak-crown", "oak-crown-leaves", "oak-crown-moss", "oak-trunk", "oak-trunk-leaves", "oak-trunk-moss", "oak-roots", "oak-bough", "oak-bough-leaves", "journey-rice", /* Header */ "nav-torn", "nav-swash", "nav-sun", "nav-moon", /* Contact */ "postmark", "stamp-wear", /* Record */ "stamp-bank", "stamp-card", "stamp-code", "stamp-cart", "diary-selftaught", "diary-cap", "diary-podium", "diary-grain", "diary-cloth", "diary-ribbon", /* Weather */ "plane", "ufo", "leaf", "cloud", "cloud-line", "bolt", "rain", "snow"];
+const INK = ["bamboo", "bamboo-top", "bamboo-top-b", "bamboo-stem", "bamboo-sprig", "bamboo-sprig-b", "bamboo-tuft", "bank-grass", "pine", "paddy", "paddy-water", "paddy-phone", "paddy-phone-water", "paddy-wake", "buffalo-plow", "buffalo-sleep", "tag-rice", "tag-flytrap", "tag-book", "clothespin", "oak", "oak-leaves", "oak-moss", "oak-crown", "oak-crown-leaves", "oak-crown-moss", "oak-trunk", "oak-trunk-leaves", "oak-trunk-moss", "oak-roots", "oak-bough", "oak-bough-leaves", "oak-reach", "oak-reach-leaves", "oak-carving", "skill-next", "skill-scraping", "skill-fullstack", "skill-agents", "skill-models", "skill-teaching", "journey-rice", /* Header */ "nav-torn", "nav-swash", "nav-sun", "nav-moon", /* Contact */ "postmark", "stamp-wear", /* Record */ "stamp-bank", "stamp-card", "stamp-code", "stamp-cart", "diary-selftaught", "diary-cap", "diary-podium", "diary-grain", "diary-cloth", "diary-ribbon", /* Weather */ "plane", "ufo", "leaf", "cloud", "cloud-line", "bolt", "rain", "snow"];
 
 const files = drawScenery();
 
@@ -252,13 +262,23 @@ describe("the postcard's stamp wear (round 24)", () => {
 
 describe("the Journey's scenery", () => {
   it("the tags hang where the board hangs them", () => {
-    const spots = journeySpots();
-    expect(spots.map((s) => s.x)).toEqual([520, 720, 920, 1120, 1320]);
-    for (const s of spots) {
-      expect(s.top).toBeGreaterThan(s.ly);
-      expect(s.ly).toBeGreaterThan(290);
-      expect(s.ly).toBeLessThan(520);
+    // Round 35: Next hangs highest, above the frame's top, from the reach;
+    // the rest along the long limb, each from its twig or the limb, at
+    // different heights, in the frame and clear of each other.
+    const [next, ...rest] = journeySpots();
+    expect(next.id).toBe("next");
+    expect(next.top).toBeLessThan(0);
+    expect(next.eyes[0].ly).toBeLessThan(next.top);
+    for (const s of rest) {
+      for (const e of s.eyes) {
+        expect(s.top).toBeGreaterThan(e.ly);
+        expect(e.ly).toBeGreaterThan(290);
+        expect(e.ly).toBeLessThan(520);
+      }
     }
+    expect(new Set(rest.map((s) => s.top)).size).toBe(rest.length);
+    for (let i = 1; i < rest.length; i++) expect(rest[i].x - rest[i].width / 2).toBeGreaterThan(rest[i - 1].x + rest[i - 1].width / 2);
+    expect(rest.at(-1)!.x + rest.at(-1)!.width / 2).toBeLessThan(1440 * 0.9333);
   });
 
   /* The crown drawn for 640 to 1279 (round 25), where the title stands

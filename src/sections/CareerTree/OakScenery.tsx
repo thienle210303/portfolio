@@ -49,6 +49,15 @@ export default function OakScenery() {
         <Drawing name="oak-moss" className="absolute inset-0 text-[color:var(--scene-moss)]" />
         <Drawing name="oak" className="absolute inset-0 text-[color:var(--scene-bark)]" />
       </div>
+      {/* Round 35: a twig for each tag that hangs from one, and the reach that
+          climbs out of the crown to Next, above the frame's top. */}
+      <div data-oak-reach="" data-board="" style={at(400, -230, 960, 720)} className="hidden xl:block">
+        <Drawing name="oak-reach-leaves" className="absolute inset-0 text-accent" />
+        <Drawing name="oak-reach" className="absolute inset-0 text-[color:var(--scene-bark)]" />
+      </div>
+      <span data-board="" style={at(285, 742, 13, 76)} className="hidden xl:block">
+        <Drawing name="oak-carving" className="absolute inset-0 text-[color:var(--twine)]" />
+      </span>
       <span
         data-grow-late=""
         data-board=""

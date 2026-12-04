@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390" />
+    <title>The skills, as they grew, on a phone</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="tags.css" />
+    <script src="board.js"></script>
+    <script src="tags.js"></script>
+    <style>
+      /*
+       * Round 35 v1 on a phone: the same six tags down the one trunk, each on
+       * a bough of its own (round 25's phone oak), oldest at the top under the
+       * crown, the newest last, just above the roots. Same tag at every width.
+       */
+      .col { position: relative; padding: 2.5rem var(--gutter) 3rem; }
+      .trunk { position: absolute; right: 30px; top: 0; bottom: 0; width: 30px; background: var(--scene-bark); border-radius: 8px; }
+      .ph { position: relative; display: grid; gap: 54px; padding-top: 30px; }
+      .ph .hang { position: relative; margin-left: auto; margin-right: 76px; }
+      .ph .t { position: relative; }
+      .bough { position: absolute; height: 5px; right: -64px; top: -26px; width: calc(50% + 64px); background: var(--scene-bark); border-radius: 3px; }
+      .hang.wide .bough { width: calc(92% + 64px); }
+      .s { position: absolute; width: 1.3px; background: var(--twine); top: -26px; height: 42px; z-index: 1; }
+      .ph .hang:nth-child(even) { margin-right: 96px; }
+    </style>
+  </head>
+  <body>
+    <div class="col">
+      <h2 class="chapter">The skills, as they grew.</h2>
+      <p class="aside" style="margin-top: 10px">Planted in 2018 and still growing. Each tag is a skill: when it took root, and where I’ve used it.</p>
+      <div style="margin: 18px 0 30px"><span class="btn">Watch it grow</span></div>
+      <div class="art dark" style="height: 150px">oak crown and lantern (unchanged)</div>
+      <div style="position: relative">
+        <div class="trunk"></div>
+        <div class="ph" id="tags"></div>
+      </div>
+      <div class="art dark" style="height: 90px; margin-top: 26px">Bé Nhi’s bough and the roots (unchanged)</div>
+      <ol class="data muted" style="margin-top: 30px; padding-left: 1.2em">
+        <li>Same six tags and copy as the desktop, top to bottom in the same order. A two-eyelet tag’s bough is long enough for both strings.</li>
+        <li>Stamps wrap under the dashed rule; each is at least 24px tall, and a stamp that links to Work is a 44px target with its padding (as the oak’s tags are now).</li>
+      </ol>
+    </div>
+    <script>
+      document.getElementById("tags").innerHTML = SKILL_TAGS.map((t) => {
+        const w = Math.max(t.w + 40, 210);
+        const strings = t.eyes.map((x) => `<span class="s" style="left:${x}%"></span>`).join("");
+        return `<div class="hang${t.eyes.length > 1 ? " wide" : ""}" style="width:${w}px"><span class="bough"></span>${strings}${tagHtml({ ...t, w: "100%" }).replace("width:100%px", "width:100%")}</div>`;
+      }).join("");
+    </script>
+  </body>
+</html>

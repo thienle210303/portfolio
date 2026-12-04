@@ -198,11 +198,70 @@ export const hero = {
  *  landed and every tag holds a measured value, which
  *  `tests/sections/CareerTree.test.tsx` checks. */
 export const journey = {
-  heading: "The work, as it grew.",
-  lead: "Planted in 2018 and still growing. Each tag holds a number I measured.",
+  // Round 35: the oak holds skills, not figures (Thien: "I don't like dups
+  // info like that"; the figures are Work's). Each skill's year is computed
+  // (src/lib/skills.ts): the earliest entry it names, or the receipt's for
+  // Next. Its tools are named by those entries or by `skillCategories`
+  // (tests/lib/skills.test.ts). No tag carries a number.
+  heading: "The skills, as they grew.",
+  lead: "Planted in 2018, still growing. Each tag is a skill: when it took root, and where I've used it.",
   watch: "Watch it grow",
   skip: "Skip",
-  tagsLabel: "What I measured",
+  tagsLabel: "What I can do",
+  rail: "The oak in",
+  railLabel: "The oak's years",
+  skills: [
+    {
+      id: "next",
+      name: "Next",
+      tools: ["Games", "AI trading agents", "3D printing"],
+      where: [
+        { label: "Wordification", now: "wordification" },
+        { label: "TradeCorps", now: "tradecorp" },
+        { label: "Chess bot", project: "chess-minmax" },
+      ],
+    },
+    {
+      id: "scraping",
+      name: "Scraping",
+      tools: ["Python", "Selenium", "Playwright"],
+      where: [
+        { label: "USC research", entry: "usc-scraping" },
+        { label: "DoorDash", project: "dd-scraper-platform" },
+      ],
+    },
+    {
+      id: "fullstack",
+      name: "Full stack",
+      tools: ["React", "TypeScript", "Java"],
+      where: [
+        { label: "Code to Give", entry: "code-to-give" },
+        { label: "Wordification", entry: "wordification" },
+        { label: "Schaeffler", entry: "schaeffler" },
+      ],
+    },
+    {
+      id: "agents",
+      name: "Agents",
+      tools: ["Claude Code", "Agentic workflows", "Context engineering"],
+      where: [
+        { label: "DoorDash", project: "dd-feasibility-agent" },
+        { label: "This site", href: "#work-this-page" },
+      ],
+    },
+    {
+      id: "models",
+      name: "Models",
+      tools: ["PyTorch", "Transformers", "Fine-tuning"],
+      where: [{ label: "Coursework", entry: "llm-classifier" }],
+    },
+    {
+      id: "teaching",
+      name: "Teaching",
+      tools: ["Java", "Data structures", "OOP"],
+      where: [{ label: "USC", entry: "usc-ta" }],
+    },
+  ],
   vignette: {
     morning: "bánh mì on the way",
     evening: "trà đá on the corner",
@@ -413,8 +472,8 @@ export const careerEntries = [
     impact: [
       "Re-engineered a major retailer's catalog scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero, plus hidden data the crawl never reached.",
       "Automated SKU retirement and recovery from merchant API signals, demand data and sales history: $13M GOV over 8 months.",
-      "Built 180+ production scrapers myself in H2 2026 on a multi-agent LLM platform for API discovery, scraper generation and validation.",
-      "Worked with engineering, integration and operations teams to onboard 60+ retailers in H2 2026: 30+ live, and many more connected as partners.",
+      "Built a multi-agent LLM platform for API discovery, scraper generation and validation, supporting 240+ production scrapers across 80+ retailers in H2 2026.",
+      "Worked with engineering, integration and operations teams to onboard 80+ retailers in H2 2026: 30+ live, and many more connected as partners.",
       "More than $11M GOV in 2026 from every merchant live on our scraping.",
       "Brought every merchant a third-party vendor scraped in-house: 100% in-house scraping for 2027.",
       "40+ merchants and 20+ live integrations kept current on hours, holidays and location data.",
@@ -442,7 +501,7 @@ export const careerEntries = [
       bullets: [
         "Coverage 654 to 1,529 products, and failures 3.9% to zero.",
         "SKU retirement and recovery: $13M GOV in 8 months.",
-        "In H2 2026: 180+ production scrapers, and 60+ retailers onboarded with the team.",
+        "In H2 2026: 240+ production scrapers, and 80+ retailers onboarded with the team.",
         "Onboarded merchants from 2 to 25 a month.",
       ],
       figure: { kind: "before-after", caption: "One catalog scraper's runtime", before: { label: "17 hours", value: 1020 }, after: { label: "3 minutes", value: 3 } },
@@ -1142,7 +1201,7 @@ export const projects = [
 
   {
     id: "dd-scraper-platform",
-    title: "180 scrapers, all in-house",
+    title: "240 scrapers, all in-house",
     tagline:
       "Turning one-off collection scripts into a standardised delivery system — and taking a legacy scraper from 17 hours to 3 minutes along the way.",
     careerEntryId: "doordash",
@@ -1202,7 +1261,7 @@ export const projects = [
       {
         label: "Production scrapers delivered",
         before: "Built one by one",
-        after: "180+, built myself",
+        after: "240+, on the multi-agent LLM platform I built",
         source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
@@ -1214,13 +1273,13 @@ export const projects = [
       {
         label: "Retailers onboarded, with the team",
         before: "Vendor scraping",
-        after: "60+, 30+ live; 100% in-house for 2027",
+        after: "80+, 30+ live; 100% in-house for 2027",
         source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
     ],
     proof: [
       "Re-engineered a legacy scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero.",
-      "In H2 2026, 180+ production scrapers built on the standard and its tooling, and 60+ retailers onboarded with the team.",
+      "In H2 2026, 240+ production scrapers built on the standard and its tooling, and 80+ retailers onboarded with the team, Adidas, AutoZone, Harbor Freight, Levi's and JCPenney among them.",
       "20+ live retailer integrations kept current on hours, holidays and location data.",
     ],
 
@@ -1251,11 +1310,11 @@ export const projects = [
       ],
     },
     showcase: {
-      big: "180+",
+      big: "240+",
       small: "scrapers",
-      caption: "Built in H2 2026. One dot, ten.",
+      caption: "Adidas, AutoZone, Harbor Freight, Levi's, JCPenney and more.",
       figures: [
-        { kind: "count", caption: "180+ production scrapers in H2 2026, built myself", total: 180, per: 10 },
+        { kind: "count", caption: "240+ production scrapers in H2 2026, on the multi-agent LLM platform I built", total: 240, per: 10 },
         {
           kind: "before-after",
           caption: "One legacy scraper's runtime, to scale",
@@ -1365,7 +1424,7 @@ export const projects = [
     },
     showcase: {
       big: "3,000,000+",
-      caption: "Breadth-first, unattended, for months.",
+      caption: "Amazon and Kroger, breadth-first, unattended, for months.",
       drawing: { kind: "rings" },
       figures: [
         { kind: "share", caption: "Succeeded, across months-long runs", after: { label: "99.9%", percent: 99.9 } },
@@ -1749,7 +1808,7 @@ export const skillCategories = [
       "Fuzzy matching",
     ],
     evidence:
-      "3M+ records at USC; 180+ scrapers and 60+ retailers at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
+      "3M+ records at USC; 240+ scrapers and 80+ retailers at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
   },
   {
     id: "ai",

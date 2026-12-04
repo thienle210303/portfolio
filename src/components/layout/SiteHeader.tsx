@@ -1,5 +1,5 @@
 import { careerEntries, contactCopy, profile } from "@/content/portfolio";
-import { buildTickets } from "@/lib/highlights";
+import { buildSkills } from "@/lib/skills";
 import { SHOWN } from "@/lib/showcase";
 import SiteNav from "./SiteNav";
 import ThemeToggle from "./ThemeToggle";
@@ -35,7 +35,7 @@ const HOME = "/";
 const STOP_FACTS: Readonly<Record<string, string>> = {
   about: profile.title,
   work: `${SHOWN.length} case studies`,
-  tree: `${buildTickets().length} tags`,
+  tree: `${buildSkills().length} skills`,
   record: `${careerEntries.length} entries`,
   contact: contactCopy.postcard.place,
 };

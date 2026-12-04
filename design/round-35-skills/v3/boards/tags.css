@@ -1,0 +1,177 @@
+/*
+ * Round 35 v2: one paper per skill. Manila and kraft only (the tags' own
+ * tokens, light in both themes), never a new colour: what tells the skills
+ * apart is the cut, the ruling, the eyelet's reinforcement and a small ink
+ * drawing. In the build each drawing is a mask in draw-scenery.mjs.
+ */
+.t {
+  position: absolute;
+  --fg: var(--color-ink);
+  --fg-muted: var(--color-kraft-muted);
+  --accent: var(--color-kraft-moss);
+  --paper: color-mix(in srgb, var(--color-kraft) var(--kraft, 50%), var(--color-manila));
+  background: var(--paper);
+  color: var(--fg);
+  padding: 34px 14px 14px;
+  --cut: 22px;
+  clip-path: var(--shape, polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%, 0 var(--cut)));
+  rotate: var(--tilt, 0deg);
+  transform-origin: 50% 14px;
+  filter: drop-shadow(0 3px 2px rgb(30 40 35 / 0.18));
+}
+.eye {
+  position: absolute;
+  top: 9px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--ground);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--twine) 70%, var(--color-manila)),
+    0 0 0 4px color-mix(in srgb, var(--twine) 90%, black 10%);
+  translate: -50% 0;
+  z-index: 2;
+}
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+}
+.sk {
+  font: 700 var(--step-2) / 1.05 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+.ink {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: var(--fg-muted);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-top: -4px;
+}
+.tools {
+  margin-top: 8px;
+  display: grid;
+  font: 400 var(--step--1) / 1.4 var(--font-mono);
+  color: var(--fg-muted);
+}
+.date {
+  display: inline-block;
+  margin-top: 10px;
+  font: 700 11px / 1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 3px 5px 2px;
+  rotate: var(--dr, -4deg);
+  white-space: nowrap;
+}
+.where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed color-mix(in srgb, var(--twine) 55%, transparent);
+}
+/* Round 35 v3: the places are quiet, plain underlined lines in the moss ink,
+   one to a line; the date stamp is the tag's one boxed mark. */
+.st {
+  display: block;
+  min-height: 24px;
+  font: 400 12.5px / 1.9 var(--font-mono);
+  color: var(--fg-muted);
+}
+.st.go,
+.st.ext {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.st.go::after { content: " →"; white-space: pre; }
+.st.ext::after { content: " ↗"; white-space: pre; }
+
+/* ---- Each skill's paper ---------------------------------------------- */
+
+/* Scraping, a field tag: heavy kraft, the eyelet on a reinforcing patch, a
+   specimen line in pencil under the name. */
+.t.k-scraping { --kraft: 90%; }
+.t.k-scraping .eye {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--twine) 70%, var(--color-manila)),
+    0 0 0 4px color-mix(in srgb, var(--twine) 90%, black 10%),
+    0 0 0 10px color-mix(in srgb, var(--color-kraft) 55%, var(--twine));
+}
+
+/* Full stack, a draughtsman's tag: graph ruling in the tag's own ink, square
+   shoulders cut on one side only. */
+.t.k-fullstack {
+  --kraft: 30%;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--fg-muted) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg-muted) 14%, transparent) 1px, transparent 1px);
+  background-size: 10px 10px;
+  --shape: polygon(18px 0, 100% 0, 100% 100%, 0 100%, 0 18px);
+}
+
+/* Agents, a luggage label: rounded corners, a printed rule round its edge. */
+.t.k-agents {
+  --kraft: 60%;
+  --shape: inset(0 round 10px);
+  box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6.5px color-mix(in srgb, var(--fg-muted) 55%, transparent);
+}
+
+/* Models, a laboratory specimen card: the palest stock, a printed border
+   and a numbered line, cut straight across. */
+.t.k-models {
+  --kraft: 0%;
+  --shape: inset(0);
+  box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px color-mix(in srgb, var(--fg-muted) 70%, transparent);
+}
+.t.k-models .no {
+  margin-top: 6px;
+  font: 400 11px / 1 var(--font-mono);
+  color: var(--fg-muted);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg-muted) 50%, transparent);
+  padding-bottom: 3px;
+}
+
+/* Teaching, a page from a notebook: ruled lines, a moss margin rule, two
+   punched holes down the left in place of an eyelet's shoulders. */
+.t.k-teaching {
+  --kraft: 15%;
+  --shape: inset(0);
+  padding-left: 26px;
+  background-image:
+    linear-gradient(90deg, transparent 17px, color-mix(in srgb, var(--accent) 55%, transparent) 17px 18.5px, transparent 18.5px),
+    repeating-linear-gradient(transparent 0 19px, color-mix(in srgb, var(--fg-muted) 18%, transparent) 19px 20px);
+  background-position: 0 0, 0 6px;
+}
+/* Next, unfinished: still being cut. A torn foot, a pencilled outline, the
+   date stamp says "now" in the moss ink. */
+.t.k-next {
+  --kraft: 5%;
+  --shape: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% 94%, 92% 98%, 84% 95%, 74% 100%, 63% 96%, 52% 99%, 41% 95%, 30% 100%, 19% 96%, 9% 99%, 0 95%, 0 16px);
+  padding-bottom: 22px;
+}
+.t.k-next::after {
+  content: "";
+  position: absolute;
+  inset: 5px 5px 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--fg-muted) 45%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.t.k-next .date { color: var(--accent); }
+
+.twine {
+  fill: none;
+  stroke: var(--twine);
+  stroke-width: 1.3;
+}

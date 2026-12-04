@@ -2,114 +2,71 @@ import type { CSSProperties, ReactNode } from "react";
 import { Drawing } from "@/components/scenery/Drawing";
 import { journey } from "@/content/portfolio";
 import { cn } from "@/lib/cn";
-import { buildTickets } from "@/lib/highlights";
+import { buildSkills, type ResolvedSkill } from "@/lib/skills";
 import NhiSwing from "./NhiSwing";
 
-const TICKETS = buildTickets();
+const SKILLS = buildSkills();
 
 /**
  * Where the board hangs each tag, in its 1440×900 frame: `top` is the tag's
- * top, `width` its width, `tilt` its turn about its eyelets, and `eyes` its
- * eyelets (round 27: one string or two, Thien's "mixed 1 strings and 2
- * strings"), each at a fraction of the width with the string's `drop` from
- * the limb to the tag's top; the 18px on down to the eyelet is the paper's
- * own. These are `journeySpots()` in `scripts/draw-scenery.mjs` worked out
- * once (`tests/sections/HangingTags.test.tsx` holds them to it).
+ * top (Next's is above the frame, which has room there: globals.css,
+ * `--by`), `width` its width, `tilt` its turn about its eyelets, and `eyes`
+ * its eyelets, each at a fraction of the width with the string's `drop` from
+ * where it ties on (its twig's tip, or the limb) to the tag's top; the 18px
+ * on down to the eyelet is the paper's own. These are `journeySpots()` in
+ * `scripts/draw-scenery.mjs` worked out once (`tests/sections/HangingTags.test.tsx`
+ * holds them to it). In the content's order: Next first.
  *
  * Board units, not pixels (round 25): the board is 1440 units wide whatever
- * its width on screen, so at 1280 a tag is 11% narrower and at 1920 a sixth
- * wider, while the paper's own measures (its eyelet 18px down, its padding,
- * its type) stay as they are.
+ * its width on screen, while the paper's own measures stay as they are.
  */
 export const TAG_SPOTS = [
-  { left: 414, top: 489, width: 212, tilt: 1, eyes: [{ at: 0.22, drop: 1.7 }, { at: 0.7, drop: 48.5 }] },
-  { left: 638, top: 426, width: 164, tilt: 2.5, eyes: [{ at: 0.5, drop: 40 }] },
-  { left: 829, top: 440, width: 182, tilt: -0.5, eyes: [{ at: 0.2, drop: 87.6 }, { at: 0.8, drop: 103.4 }] },
-  { left: 1041, top: 372, width: 158, tilt: -3, eyes: [{ at: 0.5, drop: 52 }] },
-  { left: 1235, top: 387, width: 170, tilt: 2, eyes: [{ at: 0.16, drop: 80 }, { at: 0.84, drop: 86.7 }] },
+  { left: 1190, top: -150, width: 200, tilt: 1, eyes: [{ at: 0.5, drop: 28 }] },
+  { left: 417, top: 504, width: 176, tilt: 1.5, eyes: [{ at: 0.3, drop: 21.4 }, { at: 0.7, drop: 54.2 }] },
+  { left: 606, top: 430, width: 178, tilt: -1, eyes: [{ at: 0.5, drop: 14.6 }] },
+  { left: 797, top: 458, width: 176, tilt: 0.5, eyes: [{ at: 0.5, drop: 17 }] },
+  { left: 995, top: 374, width: 160, tilt: -2.5, eyes: [{ at: 0.5, drop: 15.1 }] },
+  { left: 1175, top: 400, width: 166, tilt: -0.5, eyes: [{ at: 0.24, drop: 89.2 }, { at: 0.76, drop: 95.7 }] },
 ] as const;
 
 /**
- * How each tag looks (round 27: "more random… a bit looks monotone"): its
- * paper, from manila (0) to kraft (100); where its year's date stamp sits
- * (`name`: beside the name, `figure`: beside the figure, `top`: above it,
- * `foot`: at the foot) and the stamp's turn; and how big its figure is.
- * Authored, not random, so every visitor sees the same oak.
+ * Each skill's paper (round 35, Thien's v2 boards): manila and kraft only, so
+ * what tells them apart is the cut, the ruling and the eyelet, never a colour
+ * (globals.css, "[data-kind]"). `kraft` is the paper's tone, from manila (0)
+ * to kraft (100); `stamp` the date stamp's turn. Authored, not random.
  */
-export const TAG_LOOKS = [
-  { kraft: 80, year: "name", stamp: -3, figure: "md" },
-  { kraft: 25, year: "foot", stamp: -6, figure: "lg" },
-  { kraft: 95, year: "top", stamp: 4, figure: "lg" },
-  { kraft: 55, year: "figure", stamp: -2, figure: "md" },
-  { kraft: 15, year: "foot", stamp: 5, figure: "lg" },
-] as const;
-
-/** "17h → 3m": the arrow is decoration; a screen reader hears "to". */
-function Value({ value }: { readonly value: string }) {
-  return value.split(" → ").map((part, i) => (
-    <span key={i}>
-      {i > 0 && (
-        <>
-          <span aria-hidden="true"> → </span>
-          <span className="sr-only"> to </span>
-        </>
-      )}
-      {part}
-    </span>
-  ));
-}
-
-/** A hyphenated word stays whole ("low-code" never breaks to "low- / code."); the text is unchanged. */
-function Label({ text }: { readonly text: string }) {
-  return text.split(/(\w+-\w+)/).map((part, i) =>
-    i % 2 ? (
-      <span key={i} data-whole-word="" className="whitespace-nowrap">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
-
-const muted = "text-[length:var(--step--1)] leading-snug text-fg-muted";
+export const TAG_LOOKS = {
+  next: { kraft: 5, stamp: 3 },
+  scraping: { kraft: 90, stamp: -4 },
+  fullstack: { kraft: 30, stamp: 4 },
+  agents: { kraft: 60, stamp: -3 },
+  models: { kraft: 0, stamp: 5 },
+  teaching: { kraft: 15, stamp: -5 },
+} as const;
 
 /** A year as a small date stamp in the tag's ink, turned a little. */
-function DateStamp({ year, turn }: { readonly year: string; readonly turn: number }) {
+function DateStamp({ text, turn }: { readonly text: string; readonly turn: number }) {
   return (
     <span data-date="" style={{ "--turn": `${turn}deg` } as CSSProperties}>
-      {year}
+      {text}
     </span>
   );
 }
 
-/** A figure: "17h → 3m", large or a step smaller. */
-function Figure({ value, size }: { readonly value: string; readonly size: "lg" | "md" }) {
-  return (
-    <span
-      className={cn(
-        "font-display font-semibold leading-none tracking-(--tracking-display) xl:whitespace-nowrap",
-        size === "lg" ? "text-[length:var(--step-4)]" : "text-[length:var(--step-3)]",
-      )}
-    >
-      <Value value={value} />
-    </span>
-  );
-}
-
-/** The manila paper: its tone, its corner cut (shallower with two eyelets),
- *  and an eyelet where each string ties on. */
+/** The paper: its tone, its cut (per skill), and an eyelet where each string ties on. */
 function Manila({
+  kind,
   kraft,
   eyes,
   children,
 }: {
+  readonly kind: ResolvedSkill["id"];
   readonly kraft: number;
   readonly eyes: readonly { readonly at: number }[];
   readonly children: ReactNode;
 }) {
   return (
-    <div data-manila="" data-eyes={eyes.length} style={{ "--kraft": `${kraft}%` } as CSSProperties}>
+    <div data-manila="" data-kind={kind} data-eyes={eyes.length} style={{ "--kraft": `${kraft}%` } as CSSProperties}>
       {eyes.map((eye) => (
         <span key={eye.at} aria-hidden="true" data-eyelet="" style={{ left: `${eye.at * 100}%` }} />
       ))}
@@ -118,11 +75,50 @@ function Manila({
   );
 }
 
+/** One skill's tag: its name and drawing, its tools, its year, and where I've used it as stamps (the links). */
+function SkillPaper({ skill, eyes }: { readonly skill: ResolvedSkill; readonly eyes: readonly { readonly at: number }[] }) {
+  const look = TAG_LOOKS[skill.id];
+  return (
+    <Manila kind={skill.id} kraft={look.kraft} eyes={eyes}>
+      <div data-skill-head="" className="flex items-start justify-between gap-2">
+        <h3 data-skill-name="" className="font-display text-[length:var(--step-2)] leading-[1.05] font-semibold tracking-(--tracking-display)">
+          {skill.name}
+        </h3>
+        <Drawing name={`skill-${skill.id}`} className="shrink-0 text-fg-muted" />
+      </div>
+      <ul role="list" data-tools="" className="mt-1.5 grid font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">
+        {skill.tools.map((tool) => (
+          <li key={tool}>{tool}</li>
+        ))}
+      </ul>
+      <span className="mt-2 block">
+        <DateStamp text={skill.since} turn={look.stamp} />
+      </span>
+      <ul role="list" data-stamps="" className="mt-2 grid gap-1 border-t border-dashed border-rule pt-1.5">
+        {skill.stamps.map((stamp) => (
+          <li key={stamp.label}>
+            <a
+              href={stamp.href}
+              data-stamp={stamp.external ? "out" : "in"}
+              {...(stamp.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              {stamp.label.slice(0, stamp.label.lastIndexOf(" ") + 1)}
+              {/* The arrow keeps to the last word ("Give →"); only a 320 paper lets it drop (globals.css). */}
+              <span data-last="">
+                {stamp.label.slice(stamp.label.lastIndexOf(" ") + 1)}{" "}
+                <span aria-hidden="true">{stamp.external ? "↗" : "→"}</span>
+              </span>
+              {stamp.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Manila>
+  );
+}
+
 /** The trunk's layers, masked from the top: it is cut at the stage's height. */
 const TRUNK = "absolute inset-0 [mask-position:top] [mask-size:100%_auto]";
-
-/** A quarter of a punched notch at one corner; the paper's clip cuts it. */
-const notch = "absolute size-3.5 rounded-full bg-(--hole)";
 
 /**
  * The tags that hang from the Journey's oak, one per ticket, in board order.
@@ -155,18 +151,18 @@ export default function HangingTags({ className }: { readonly className?: string
         <Drawing name="oak-trunk" className={cn(TRUNK, "text-[color:var(--scene-bark)]")} />
         <Drawing name="oak-trunk-leaves" className={cn(TRUNK, "text-accent")} />
         <Drawing name="oak-roots" className="absolute inset-x-0 bottom-0 aspect-[240/156] text-[color:var(--scene-bark)]" />
+        {/* "TL · 2018", cut where the trunk meets its roots (round 35). */}
+        <Drawing name="oak-carving" className="oak-carving absolute text-[color:var(--twine)]" />
       </div>
       <ul role="list" aria-label={journey.tagsLabel}>
-        {TICKETS.map((ticket, i) => {
+        {SKILLS.map((skill, i) => {
           const spot = TAG_SPOTS[i];
-          const look = TAG_LOOKS[i];
-          const [first, stub] = ticket.halves;
           const [e1, e2] = spot.eyes;
-          const stamp = <DateStamp year={first.year} turn={look.stamp} />;
           return (
             <li
-              key={ticket.entryId}
-              data-year={first.year}
+              key={skill.id}
+              data-skill={skill.id}
+              data-year={skill.year}
               data-strings={spot.eyes.length}
               style={
                 {
@@ -188,77 +184,7 @@ export default function HangingTags({ className }: { readonly className?: string
                 <Drawing name="oak-bough-leaves" className="absolute inset-0 text-accent [mask-size:100%_100%]" />
               </span>
               <div>
-                {stub ? (
-                  <>
-                    <a href={ticket.href} className="block">
-                      <Manila kraft={look.kraft} eyes={spot.eyes}>
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="text-[length:var(--step--1)] font-semibold">{ticket.name}</span>
-                          {stamp}
-                        </span>
-                        <span className="mt-2.5 block">
-                          <Figure value={first.value} size={look.figure} />
-                        </span>
-                        {first.measure ? (
-                          <span className="mt-2 block font-mono text-[length:var(--step--2)] text-accent">
-                            <Value value={first.measure} />
-                          </span>
-                        ) : null}
-                        <span className={cn("mt-1.5 block", muted)}>
-                          <Label text={first.label} />
-                        </span>
-                        {/* Clipped by their own box, so they never count as overflow. */}
-                        <span aria-hidden="true" className="absolute inset-0 overflow-hidden">
-                          <span className={cn(notch, "-bottom-[7px] -left-[7px]")} />
-                          <span className={cn(notch, "-right-[7px] -bottom-[7px]")} />
-                        </span>
-                      </Manila>
-                    </a>
-                    <a href={stub.href} className="block">
-                      <div data-stub="" data-manila="" style={{ "--kraft": `${look.kraft}%` } as CSSProperties}>
-                        <span data-perforation="" aria-hidden="true" className="absolute inset-0 overflow-hidden">
-                          <span className="absolute inset-x-0 top-0 border-t-[1.5px] border-dashed border-rule" />
-                          <span className={cn(notch, "-top-[7px] -left-[7px]")} />
-                          <span className={cn(notch, "-top-[7px] -right-[7px]")} />
-                        </span>
-                        <span className="sr-only">{ticket.name}, </span>
-                        <span className="flex items-center justify-between gap-2">
-                          <Figure value={stub.value} size="md" />
-                          <DateStamp year={stub.year} turn={3} />
-                        </span>
-                        {stub.measure ? (
-                          <span className="mt-2 block font-mono text-[length:var(--step--2)] text-accent">
-                            <Value value={stub.measure} />
-                          </span>
-                        ) : null}
-                        <span className={cn("mt-1.5 block", muted)}>
-                          <Label text={stub.label} />
-                        </span>
-                      </div>
-                    </a>
-                  </>
-                ) : (
-                  <a href={ticket.href} className="block">
-                    <Manila kraft={look.kraft} eyes={spot.eyes}>
-                      {look.year === "top" ? <span className="mb-2.5 block">{stamp}</span> : null}
-                      {look.year === "figure" ? (
-                        <span className="flex items-center justify-between gap-2">
-                          <Figure value={first.value} size={look.figure} />
-                          {stamp}
-                        </span>
-                      ) : (
-                        <span className="block">
-                          <Figure value={first.value} size={look.figure} />
-                        </span>
-                      )}
-                      <span className="mt-3 block text-[length:var(--step--1)] font-semibold">{ticket.name}</span>
-                      <span className={cn("mt-1 block", muted)}>
-                        <Label text={first.label} />
-                      </span>
-                      {look.year === "foot" ? <span className="mt-3 block">{stamp}</span> : null}
-                    </Manila>
-                  </a>
-                )}
+                <SkillPaper skill={skill} eyes={spot.eyes} />
               </div>
             </li>
           );

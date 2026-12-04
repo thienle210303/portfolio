@@ -39,7 +39,7 @@ export default function Work() {
           </li>
         ))}
         {/* Round 34: the page itself, as wide as both columns. */}
-        <li className="work-self-item">
+        <li id="work-this-page" className="work-self-item scroll-mt-20">
           <ThisPage />
         </li>
       </ul>

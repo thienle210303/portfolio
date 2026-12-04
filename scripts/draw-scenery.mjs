@@ -1271,7 +1271,6 @@ const OAK_CROWN = [
 const OAK_BOUGH = [{ p: [[200, 30], [140, 8], [60, 2], [2, 11]], w0: 13, w1: 2, twigs: 4 }];
 const stretched = (viewBox, body) => svg(viewBox, body).replace("<svg ", '<svg preserveAspectRatio="none" ');
 const yAt = (L, x) => { let lo = 0, hi = 1; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (cubic(L.p, m)[0] < x) lo = m; else hi = m; } return cubic(L.p, lo)[1]; };
-const TAG_XS = [520, 720, 920, 1120, 1320], TAG_DROPS = [30, 40, 96, 52, 84];
 
 const CROWN_SEED = 73, CROWN_BOX = "0 120 1440 560";
 
@@ -1287,25 +1286,85 @@ export function crownSpots() {
   return { box: [0, 120, 1440, 560], foot: [307, 640], lantern: [152, f(cubic(limb, lo)[1])] };
 }
 
-// Round 27: each tag its own width, and one string or two (Thien: "mixed 1
-// strings and 2 strings"), at these fractions of its width. Nothing repeats.
-const TAG_WIDTHS = [212, 164, 182, 158, 170];
-const TAG_EYES = [[0.22, 0.7], [0.5], [0.2, 0.8], [0.5], [0.16, 0.84]];
+// Round 35: the tags are skills, and the board hangs six. Five hang along the
+// long limb, each from a twig of its own (or, with two eyelets, straight from
+// the limb), so they hang at different heights; Next hangs highest, from the
+// tip of a reach that climbs out of the crown above the long limb, in board
+// y below 0 (the frame has room above it: globals.css, `--by`). Board order,
+// Next first, as the content lists them.
+//   x: the tag's middle; w: its width; eyes: eyelets as fractions of it;
+//   twig: how far below the limb its twig ties on (0: straight from the
+//   limb); top: the tag's top.
+const SKILL_SPOTS = [
+  { id: "next", x: 1290, w: 200, eyes: [0.5], tie: [1290, -178], top: -150 },
+  { id: "scraping", x: 505, w: 176, eyes: [0.3, 0.7], twig: 0, top: 504 },
+  { id: "fullstack", x: 695, w: 178, eyes: [0.5], twig: 22, top: 430 },
+  { id: "agents", x: 885, w: 176, eyes: [0.5], twig: 92, top: 458 },
+  { id: "models", x: 1075, w: 160, eyes: [0.5], twig: 34, top: 374 },
+  { id: "teaching", x: 1258, w: 166, eyes: [0.24, 0.76], twig: 0, top: 400 },
+];
 const limbY = (x) => yAt(x < 990 ? OAK_LIMBS[4] : OAK_LIMBS[5], x);
+/** The twig a one-eyelet tag hangs from: off the limb a little up-limb, drooping to its tie. */
+function skillTwig({ x, twig }, i) {
+  const sx = x - 30 + (i % 2) * 60, sy = limbY(sx), ty = limbY(x) + twig;
+  return { p: [[sx, sy], [sx + (x - sx) * 0.4, sy + twig * 0.15], [x, ty - twig * 0.45], [x, ty]], w0: 6, w1: 2.2, twigs: 1 };
+}
+// The reach to Next: up out of the crown's last twig (OAK_LIMBS[7]) on the
+// left of Next's tag, then a crook over to the tie.
+const OAK_REACH = [
+  { p: [[1196, 274], [1112, 160], [1084, 0], [1122, -122]], w0: 8, w1: 4.5, twigs: 3 },
+  { p: [[1121, -118], [1162, -204], [1240, -218], [1290, -178]], w0: 4.8, w1: 2, twigs: 2 },
+  ...SKILL_SPOTS.flatMap((t, i) => (t.twig ? [skillTwig(t, i)] : [])),
+];
+const REACH_BOX = "400 -230 960 720";
 
 /**
- * Where the board hangs each tag: `ly` is the limb's y above the tag's middle,
- * `top` the tag's top, `width` its width, and `eyes` its eyelets: each one's
- * fraction of the width and the limb's y above it, where its string ties on.
+ * Where the board hangs each tag: `top` its top, `width` its width, and
+ * `eyes` its eyelets, each one's fraction of the width and the y where its
+ * string ties on (its twig's tip, the reach's for Next, else the limb).
  */
 export function journeySpots() {
-  return TAG_XS.map((x, i) => {
-    const ly = limbY(x), w = TAG_WIDTHS[i];
-    const eyes = TAG_EYES[i].map((e) => ({ e, ly: f(limbY(x - w / 2 + e * w)) }));
-    return { x, ly: f(ly), top: Math.round(ly + TAG_DROPS[i]), width: w, eyes };
+  return SKILL_SPOTS.map((t) => {
+    const tieY = t.tie ? t.tie[1] : t.twig ? limbY(t.x) + t.twig : null;
+    const eyes = t.eyes.map((e) => ({ e, ly: f(tieY ?? limbY(t.x - t.w / 2 + e * t.w)) }));
+    return { id: t.id, x: t.x, top: t.top, width: t.w, eyes };
   });
 }
 
+// "TL · 2018" cut into the trunk where it was planted (round 35): a few
+// strokes a letter, read from the foot up, as a knife would cut it.
+const CARVE_GLYPHS = {
+  T: "M0 0H6M3 0V10",
+  L: "M0 0V10H6",
+  "·": "M2.7 5.2h.6",
+  2: "M.2 2.6C.2-.4 5.8-.4 5.8 2.6C5.8 5.4 .2 7 .2 10H5.8",
+  0: "M3 0C-.9 0-.9 10 3 10C6.9 10 6.9 0 3 0Z",
+  1: "M1.4 2.2L3.6 0V10M1.4 10H5.8",
+  8: "M3 4.8C.3 4.8.3 0 3 0C5.7 0 5.7 4.8 3 4.8C-.2 4.8-.2 10 3 10C6.2 10 6.2 4.8 3 4.8Z",
+};
+function carving(text) {
+  let x = 0, d = "";
+  for (const ch of text) {
+    if (ch === " ") { x += 3; continue; }
+    d += `<path transform="translate(${f(x)} 0)" d="${CARVE_GLYPHS[ch]}"/>`;
+    x += 9;
+  }
+  const w = x - 3;
+  // Turned to read up the trunk: (x, y) goes to (y, -x).
+  return { w, body: `<g fill="none" stroke="${K}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-90)">${d}</g>` };
+}
+const CARVED = carving("TL · 2018");
+
+// Each skill's ink drawing on its tag (round 35): a magnifier, three layers,
+// three nodes joined, a flask, an open book, a sprout.
+const SKILL_INK = {
+  scraping: '<circle cx="14" cy="14" r="8.5"/><path d="M20.5 20.5 30 30"/><path d="M9.5 12.5h9M9.5 16h6"/>',
+  fullstack: '<path d="M3 11 17 5l14 6-14 6z"/><path d="m3 17 14 6 14-6"/><path d="m3 23 14 6 14-6"/>',
+  agents: '<circle cx="7" cy="8" r="3.5"/><circle cx="27" cy="9" r="3.5"/><circle cx="17" cy="27" r="3.5"/><path d="M10.5 8.5 23.5 9M9 11l6.5 13M25 12l-6.5 12"/>',
+  models: '<path d="M13 4v9L5 28c-.6 1.2.2 2 1.4 2h21.2c1.2 0 2-.8 1.4-2l-8-15V4"/><path d="M11 4h12"/><path d="M8.5 22h17"/>',
+  teaching: '<path d="M3 8c5-2 10-2 14 1 4-3 9-3 14-1v18c-5-2-10-2-14 1-4-3-9-3-14-1z"/><path d="M17 9v18"/>',
+  next: '<path d="M17 31V16"/><path d="M17 19c-1.5-6-7.5-7.5-11-6.5 1 5 6 8.5 11 6.5z"/><path d="M17 16c2-6.5 8-8 12-7-1 5.5-6 9-12 7z"/>',
+};
 
 // One Hội An silk lantern; lit at night.
 function hoiAn(x, y, col, sc, night) {
@@ -1335,6 +1394,11 @@ function journeyFiles() {
   const roots = oakLayers(OAK_ROOTS, 17, { twig: 0 }, K);
   const bough = oakLayers(OAK_BOUGH, 23, { twig: 15 }, K);
   const crown = oakLayers(OAK_CROWN, CROWN_SEED, { twig: 46, per: 5 }, K);
+  const reach = oakLayers(OAK_REACH, 41, { twig: 22, per: 5 }, K);
+  const skillInk = Object.fromEntries(Object.entries(SKILL_INK).map(([id, body]) => [
+    `skill-${id}`,
+    svg("0 0 34 34", `<g fill="none" stroke="${K}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${body}</g>`),
+  ]));
   const OAK_BOX = "0 120 1440 780", TRUNK_BOX = "0 0 240 2400", BOUGH_BOX = "0 -30 200 70", LANTERN_BOX = "104 510 96 122", STILL_BOX = "1196 780 92 90";
   return {
     oak: svg(OAK_BOX, oak.bark),
@@ -1349,6 +1413,10 @@ function journeyFiles() {
     "oak-roots": svg("0 0 240 156", roots.bark),
     "oak-bough": stretched(BOUGH_BOX, bough.bark),
     "oak-bough-leaves": stretched(BOUGH_BOX, bough.leaves),
+    "oak-reach": svg(REACH_BOX, reach.bark),
+    "oak-reach-leaves": svg(REACH_BOX, reach.leaves),
+    "oak-carving": svg(`-1 ${-CARVED.w - 1} 12 ${CARVED.w + 2}`, CARVED.body),
+    ...skillInk,
     "journey-rice": svg("236 776 320 124", rice(330, 896, 7, 22, 31, K, 26, 22)),
     "lantern-day": svg(LANTERN_BOX, `<path d="M152 512V546" stroke="#8b7b5e" stroke-width="1.2"/>` + hoiAn(152, 552, "#C8352B", 1, false)),
     "lantern-night": svg(LANTERN_BOX, HOI_DEFS("#C8352B") + `<path d="M152 512V546" stroke="#b3a27f" stroke-width="1.2"/>` + hoiAn(152, 552, "#C8352B", 1, true)),

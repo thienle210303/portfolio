@@ -251,7 +251,8 @@ describe("the content layer matches the résumé (September 2026, DoorDash Decem
     expect(impact).toContain("654");
     expect(impact).toContain("1,529");
     expect(impact).toContain("$13M");
-    expect(impact).toContain("180+");
+    expect(impact).toContain("240+");
+    expect(impact).toContain("80+ retailers");
     expect(impact).toContain("40+");
   });
 

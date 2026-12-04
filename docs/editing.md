@@ -59,9 +59,9 @@ To remove metrics entirely from a project, delete the `metrics` key.
 
 Add an entry to `careerEntries`. One entry feeds all of:
 
-- the **Journey** (`#tree`, `src/sections/CareerTree/`) — a tag on the oak
-  only if one of its `highlights` is picked (see "The Journey's tags" below); its
-  start year is a beat of "Watch it grow" either way
+- the **Journey** (`#tree`, `src/sections/CareerTree/`) — a place on a skill's
+  tag only if a skill names it (see "The Journey's tags" below); its start year
+  is a beat of "Watch it grow" either way
 - the **Diary** (`#record`, `src/sections/Record/`) — a dot and a wider ring on
   the tree slice, a line in the contents, and a page (or a block on a shared
   page) in the book (every entry, demoted or not)
@@ -234,26 +234,25 @@ suite fails if a tag's text overflows its paper.
 
 ## The Journey's tags
 
-The tags on the oak are `highlights` in `src/content/portfolio.ts`, in board
-order; `buildTickets()` in `src/lib/highlights.ts` assembles them and
-`HangingTags.tsx` only renders.
+Since round 35 the tags on the oak are skills: `journey.skills` in
+`src/content/portfolio.ts`, Next first; `buildSkills()` in `src/lib/skills.ts`
+resolves them and `HangingTags.tsx` only renders.
 
-- A highlight's `name` is the tag's short name (the first word must be a word
-  of the entry's `organization`, or its initials); `value` the big figure;
-  `measure` an optional mono line under it; `label` one short line; `year`
-  only when the figure belongs to a later year than the entry's start (it must
-  fall inside the entry's dates).
-- Consecutive highlights of one entry hang as one ticket, joined at a
-  perforation (DoorDash's 2026 stub). `projectId` sends that half to the case
-  study instead of the row.
-- Every figure in `value`, `measure` or `label` must also be in the entry's
-  `headline` or `impact`; `tests/lib/highlights.test.ts` fails otherwise.
-- Where each tag hangs from 1280 is `TAG_SPOTS` in `HangingTags.tsx`, held to
-  the board's limb by `journeySpots()` in `scripts/draw-scenery.mjs`. A sixth
-  tag needs a spot on the limb, not just a row here.
+- A skill is a `name`, three `tools` and up to three places (`where`). Each
+  place names an `entry` (its shown case study, else its Diary page), a
+  `project`, a receipt item (`now`, its live site) or an `href` on this page.
+  Its year is computed, never typed: the earliest entry it names.
+- Every tool must be named by one of its entries' `technologies` or by
+  `skillCategories`; `tests/lib/skills.test.ts` fails otherwise. No number on
+  a tag: figures are Work's.
+- A new skill needs a paper (`[data-kind]` in globals.css, `TAG_LOOKS`), an ink
+  drawing (`SKILL_INK` in `scripts/draw-scenery.mjs`) and a spot
+  (`SKILL_SPOTS` there, `TAG_SPOTS` in `HangingTags.tsx`), not just a row here.
+- `highlights` are no longer on the oak; they still give the Diary its
+  highlight and the share card its ticket.
 - The heading, my line, "Watch it grow" (and its "Skip") and the vignette
-  captions are `journey`. A tag drops in on its first half's year when the
-  oak grows. They are not indexed by the chat.
+  captions are `journey`. A tag drops in on its skill's year when the oak
+  grows; the year rail's name is `journey.rail`. They are not indexed by the chat.
 - Bé Nhi's name and her five moods (`says`, her line over her head; `is`, the
   caption under the swing) are `journey.swing`. A new mood needs a face in
   `MiniNhi.tsx` and a name in `NhiMood` (`src/types/portfolio.ts`); the type

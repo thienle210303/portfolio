@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="1440" />
+    <title>The skills, as they grew: the oak's tags hold skills</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="tags.css" />
+    <script src="board.js"></script>
+    <script src="tags.js"></script>
+    <style>
+      /*
+       * Round 35 v1 (Thien, 2026-12-04: "I don't like dups info like that";
+       * "The Skills as it grow or something like that!"). Four of the oak's
+       * tags repeated a Work sheet's number. Now Work holds every number and
+       * the oak holds what I can do and when it took root: one tag a skill,
+       * the oldest nearest the trunk, the newest out on the limb's tip.
+       *
+       * The oak is drawn as plain strokes for position only; the real drawing,
+       * the lantern, Bé Nhi's swing and the scenery are unchanged.
+       */
+      body { overflow-x: auto; }
+      .stage { position: relative; width: 1440px; height: 1110px; margin: 0 auto; }
+      .head { position: absolute; left: 160px; top: 70px; display: grid; gap: 14px; max-width: 660px; }
+      svg.oak { position: absolute; inset: -180px 0 0 0; width: 1440px; height: 1180px; overflow: visible; }
+      .bark { fill: none; stroke: var(--scene-bark); stroke-linecap: round; }
+      .hang { position: absolute; }
+      .note { width: 1120px; margin: 0 auto 60px; }
+      .note li { margin-bottom: 6px; }
+      .swing { position: absolute; left: 150px; top: 640px; width: 120px; height: 150px; }
+      .lantern { position: absolute; left: 70px; top: 560px; width: 70px; height: 110px; }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="head">
+        <h2 class="chapter">The skills, as they grew.</h2>
+        <p class="aside">Planted in 2018 and still growing. Each tag is a skill: when it took root, and where I’ve used it.</p>
+        <div><span class="btn">Watch it grow</span></div>
+      </div>
+
+      <svg class="oak" viewBox="0 0 1440 1180" aria-hidden="true"><g id="strings"></g>
+        <path class="bark" stroke-width="60" d="M300 1256 C 280 1040, 322 880, 305 780" />
+        <path id="limb" class="bark" stroke-width="22" d="M312 798 C 460 690, 700 582, 1000 554" />
+        <path id="limb-end" class="bark" stroke-width="7" d="M985 555 C 1120 540, 1260 522, 1450 518" />
+        <path class="bark" stroke-width="16" d="M300 804 C 230 760, 140 742, 40 694" />
+        <path class="bark" stroke-width="12" d="M300 786 C 280 682, 222 602, 168 520" />
+        <path class="bark" stroke-width="7" d="M620 640 C 650 570, 700 512, 762 456" />
+      </svg>
+      <div class="art lantern" style="position:absolute">lantern</div>
+      <div class="art dark swing" style="position:absolute">Bé Nhi’s swing (unchanged)</div>
+
+      <div id="tags"></div>
+
+      <span class="pin" style="left: 140px; top: 70px">1</span>
+      <span class="pin" style="left: 420px; top: 600px">2</span>
+      <span class="pin" style="left: 400px; top: 760px">3</span>
+      <span class="pin" style="left: 690px; top: 830px">4</span>
+    </div>
+
+    <ol class="note data muted">
+      <li>The section is "The skills, as they grew." Its line says what a tag is now. The id stays #tree, and #skills (already landing here) becomes the right name for it.</li>
+      <li>Six tags in Thien’s order (2026-12-04): Scraping, Full stack, Agents, Models, Teaching, and last, at the limb’s tip, Next: what I’m building and learning now. Round 27’s manila, eyelets, strings and date stamp; the date says when it took root ("since"), the last one says "now". No numbers on any tag. Low-code is folded into Full stack (Java; Schaeffler is its stamp).</li>
+      <li>Each tag: the skill as its one big word, three tools in mono, and where I used it as rubber stamps. Tools come from the content’s skill groups; the year is the earliest entry that names one; the stamps are those entries.</li>
+      <li>A stamp that is a Work sheet (USC research, DoorDash, Schaeffler, this site) is a link to that sheet, in the tag’s moss ink, underlined, with an arrow. The proof lives once, on Work. Wordification’s 99.9% and teaching’s 200+ stay on their Diary pages, which already carry them.</li>
+      <li>Next is the content’s `now` (Wordification’s spelling game, TradeCorps’ AI trading agents, the 3D print system) plus the chess game and bot from the self-taught years. A live site’s stamp links out (↗). The About receipt lists the same `now` items: see the review note.</li>
+      <li>Watch it grow: each tag drops in the year it took root, then its stamps ink on one by one, a season each. The weather, the lịch bloc and the cats are unchanged.</li>
+    </ol>
+
+    <script>
+      const pos = [
+        [420, 690], [604, 640], [764, 600], [944, 592], [1100, 574], [1258, 550],
+      ];
+      document.getElementById("tags").innerHTML = SKILL_TAGS.map((t, i) => `<div class="hang" style="left:${pos[i][0]}px;top:${pos[i][1]}px">${tagHtml(t)}</div>`).join("");
+      for (const t of document.querySelectorAll(".t")) t.style.position = "relative";
+      addEventListener("load", () => {
+        const svg = document.querySelector("svg.oak"), box = svg.getBoundingClientRect(), g = document.getElementById("strings");
+        const paths = ["limb", "limb-end"].map((id) => document.getElementById(id));
+        const sx = box.width / 1440, sy = box.height / 1180;
+        const yAt = (x, above) => {
+          let best = null;
+          for (const p of paths) {
+            const L = p.getTotalLength();
+            for (let l = 0; l <= L; l += 1) {
+              const pt = p.getPointAtLength(l);
+              if (Math.abs(pt.x - x) < 0.8 && pt.y < above && (best === null || pt.y > best)) best = pt.y;
+            }
+          }
+          return best;
+        };
+        for (const eye of document.querySelectorAll(".eye")) {
+          const r = eye.getBoundingClientRect(), x = (r.left + r.width / 2 - box.left) / sx, y = (r.top + r.height / 2 - box.top) / sy;
+          const top = yAt(x, y);
+          if (top === null) continue;
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          line.setAttribute("class", "twine");
+          line.setAttribute("d", `M${x} ${top}L${x} ${y}`);
+          g.appendChild(line);
+        }
+      });
+    </script>
+  </body>
+</html>

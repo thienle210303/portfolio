@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import CareerTree from "@/sections/CareerTree/CareerTree";
-import { buildTickets } from "@/lib/highlights";
+import { buildSkills } from "@/lib/skills";
 import { growBeats } from "@/lib/origin-story";
 import { BEAT_MS, HOLD_MS } from "@/sections/CareerTree/GrowOak";
 import { journey, origin } from "@/content/portfolio";
@@ -88,10 +88,12 @@ describe("the Journey section", () => {
   });
 
   it("the lead is true", () => {
-    // "Planted in 2018 and still growing. Each tag holds a number I measured."
+    // "Planted in 2018, still growing. Each tag is a skill: when it took
+    // root, and where I've used it."
     expect(journey.lead).toContain(String(origin.arrivedYear));
-    for (const ticket of buildTickets()) {
-      for (const half of ticket.halves) expect(half.value, ticket.entryId).toMatch(/\d/);
+    for (const skill of buildSkills()) {
+      expect(skill.since, skill.id).toMatch(/^(since \d{4}|now)$/);
+      expect(skill.stamps.length, skill.id).toBeGreaterThan(0);
     }
   });
 
@@ -221,10 +223,10 @@ describe("Watch it grow", () => {
     expect(caption().textContent).toBe("");
   });
 
-  it("gives every tag the year it drops in on, its ticket's first", () => {
+  it("gives every tag the year it drops in on, the year its skill took root", () => {
     render(<CareerTree />);
     const tags = [...section().querySelectorAll("[data-hanging-tags] > ul > li")];
-    expect(tags.map((tag) => tag.getAttribute("data-year"))).toEqual(buildTickets().map((t) => t.halves[0].year));
+    expect(tags.map((tag) => tag.getAttribute("data-year"))).toEqual(buildSkills().map((s) => String(s.year)));
   });
 
   it("grows the oak beat by beat, drops each tag on its year, and hands the page back", () => {

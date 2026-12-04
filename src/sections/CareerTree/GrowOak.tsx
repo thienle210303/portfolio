@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import type { GrowBeat } from "@/lib/origin-story";
@@ -69,15 +69,44 @@ interface CalendarState {
   readonly n: number;
 }
 
+/** One stop on the year rail: a year a skill took root (or the planting). */
+export interface RailStop {
+  readonly year: number;
+  /** What it says aloud: "The oak in 2023: Full stack, Teaching". */
+  readonly text: string;
+}
+
 interface GrowOakProps {
   readonly label: string;
   readonly skipLabel: string;
   readonly beats: readonly GrowBeat[];
+  /** The year rail (round 35): its name and stops, oldest first. */
+  readonly rail: { readonly label: string; readonly stops: readonly RailStop[] };
   readonly className?: string;
 }
 
-export default function GrowOak({ label, skipLabel, beats, className }: GrowOakProps) {
+/**
+ * Show the oak as it stood in `year`: a tag whose skill had not taken root yet
+ * is not hung (globals.css, `data-scrub`). The last stop is the oak as it
+ * always is, so it takes every attribute off.
+ */
+function scrubTo(year: number | null) {
+  const section = document.getElementById("tree");
+  if (!section) return;
+  const tags = section.querySelectorAll<HTMLElement>("[data-hanging-tags] > ul > li[data-year]");
+  if (year === null) {
+    section.removeAttribute("data-scrub");
+    for (const tag of tags) tag.removeAttribute("data-grown");
+    return;
+  }
+  section.setAttribute("data-scrub", "");
+  for (const tag of tags) tag.toggleAttribute("data-grown", Number(tag.dataset.year) <= year);
+}
+
+export default function GrowOak({ label, skipLabel, beats, rail, className }: GrowOakProps) {
   const [growing, setGrowing] = useState(false);
+  const last = rail.stops.length - 1;
+  const [stop, setStop] = useState(last);
   const [caption, setCaption] = useState("");
   const [calendar, setCalendar] = useState<CalendarState | null>(null);
   const timers = useRef<number[]>([]);
@@ -98,8 +127,23 @@ export default function GrowOak({ label, skipLabel, beats, className }: GrowOakP
     setGrowing(false);
     setCaption("");
     setCalendar(null);
+    setStop(last);
     tellCats("end");
-  }, []);
+  }, [last]);
+
+  /** The rail moved by hand: end any show, then hold the oak at that year. */
+  const hold = (i: number) => {
+    const next = Math.max(0, Math.min(last, i));
+    if (runningRef.current) finish();
+    setStop(next);
+    scrubTo(next === last ? null : rail.stops[next].year);
+  };
+  useEffect(() => () => scrubTo(null), []);
+  const dragging = useRef(false);
+  const stopAt = (event: ReactPointerEvent<HTMLElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    return Math.floor(((event.clientX - box.left) / box.width) * rail.stops.length);
+  };
 
   useEffect(() => finish, [finish]);
 
@@ -118,6 +162,7 @@ export default function GrowOak({ label, skipLabel, beats, className }: GrowOakP
     const tags = [...section.querySelectorAll<HTMLElement>("[data-hanging-tags] > ul > li[data-year]")];
     const total = beats.length * BEAT_MS + HOLD_MS;
 
+    scrubTo(null);
     runningRef.current = true;
     const years = calendarYears(beats);
     section.style.setProperty("--grow-ms", `${total}ms`);
@@ -161,6 +206,9 @@ export default function GrowOak({ label, skipLabel, beats, className }: GrowOakP
         for (const tag of tags) {
           if (last || Number(tag.dataset.year) === beat.year) tag.setAttribute("data-grown", "");
         }
+        // The rail follows the show: the last stop at or before this year.
+        const held = rail.stops.findLastIndex((s) => s.year <= years[i]);
+        setStop(last ? rail.stops.length - 1 : Math.max(0, held));
         document.dispatchEvent(
           new CustomEvent("origin-story-beat", { detail: { kind: beat.kind, year: beat.year, storm: beat.storm, weather: beat.weather } }),
         );
@@ -195,6 +243,46 @@ export default function GrowOak({ label, skipLabel, beats, className }: GrowOakP
       >
         {caption}
       </p>
+      {/* The year rail: a slider along a length of twine, one stop per year a
+          skill took root. Press or drag a year, or use the arrow keys, Home
+          and End. Hidden, like the button, under reduced motion and with JS
+          off: the grown oak is the end state. */}
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label={rail.label}
+        aria-valuemin={rail.stops[0].year}
+        aria-valuemax={rail.stops[last].year}
+        aria-valuenow={rail.stops[stop].year}
+        aria-valuetext={rail.stops[stop].text}
+        data-rail=""
+        className="mt-3 motion-reduce:hidden [html:not([data-motion])_&]:hidden"
+        onKeyDown={(event) => {
+          const to = { ArrowLeft: stop - 1, ArrowDown: stop - 1, ArrowRight: stop + 1, ArrowUp: stop + 1, Home: 0, End: last }[event.key];
+          if (to === undefined) return;
+          event.preventDefault();
+          hold(to);
+        }}
+        onPointerDown={(event) => {
+          dragging.current = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          hold(stopAt(event));
+        }}
+        onPointerMove={(event) => {
+          if (dragging.current) {
+            const i = Math.max(0, Math.min(last, stopAt(event)));
+            if (i !== stop) hold(i);
+          }
+        }}
+        onPointerUp={() => (dragging.current = false)}
+        onPointerCancel={() => (dragging.current = false)}
+      >
+        {rail.stops.map((s, i) => (
+          <span key={s.year} aria-hidden="true" data-on={i === stop ? "" : undefined}>
+            <i>{s.year}</i>
+          </span>
+        ))}
+      </div>
       {calendar && (
         <div
           aria-hidden="true"

@@ -1,5 +1,5 @@
 import { careerEntries, profile } from "@/content/portfolio";
-import { buildTickets } from "@/lib/highlights";
+import { buildSkills } from "@/lib/skills";
 import { totalTechnologies } from "@/lib/knowledge-tree";
 
 /**
@@ -9,7 +9,7 @@ import { totalTechnologies } from "@/lib/knowledge-tree";
  * the guided tour — and both are only allowed to say things that are already
  * true on the page. This is the one function that computes those things, so
  * every spoken number is counted off the same tags the Journey hangs
- * (`buildTickets()`, which HangingTags.tsx renders) and the same records,
+ * (`buildSkills()`, which HangingTags.tsx renders) and the same records,
  * rather than a second, independently-typed guess at it. Through round 20 the
  * Journey's margin rail printed these counts too; round 21 dropped the rail
  * with the board, so the oak and the records are what they must agree with
@@ -26,7 +26,7 @@ export interface CompanionFacts {
     readonly organization: string;
   };
   /**
-   * The Journey's own counts: the tags on its oak (`tags`, one per ticket, as
+   * The Journey's own counts: the tags on its oak (`tags`, one per skill, as
    * `HangingTags.tsx` hangs them), the technologies the Record's rows list
    * across every entry, and the entries themselves with their
    * `work`/`learning`/`milestone` split. Round 22 retired the drawn tree, and
@@ -63,7 +63,7 @@ export function buildCompanionFacts(): CompanionFacts {
       organization: currentRole?.organization ?? "",
     },
     tree: {
-      tags: buildTickets().length,
+      tags: buildSkills().length,
       technologies: totalTechnologies(),
       entries: careerEntries.length,
       work: countOf("work"),

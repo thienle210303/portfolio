@@ -510,6 +510,31 @@ export interface RecordCopy {
 }
 
 /** The Journey's authored lines (`journey` in the content layer). Not indexed. */
+/** The skills the oak's tags name (round 35). Each paper and ink drawing is
+ *  keyed by `id`. */
+export type SkillId = "next" | "scraping" | "fullstack" | "agents" | "models" | "teaching";
+
+/**
+ * Where I've used a skill, as a stamp on its tag: an entry (its case study
+ * when it has a shown one, else its Diary page), a project (likewise), a
+ * receipt item's live site, or a link on this page.
+ */
+export type SkillPlace = { readonly label: string } & (
+  | { readonly entry: string }
+  | { readonly project: string }
+  | { readonly now: string }
+  | { readonly href: `#${string}` }
+);
+
+export interface SkillTag {
+  readonly id: SkillId;
+  /** One or two words. */
+  readonly name: string;
+  /** Three, each named by one of its entries or by `skillCategories`. */
+  readonly tools: readonly string[];
+  readonly where: readonly SkillPlace[];
+}
+
 export interface JourneyCopy {
   readonly heading: string;
   readonly lead: string;
@@ -517,6 +542,12 @@ export interface JourneyCopy {
   /** The same button while the show plays: it ends the show. */
   readonly skip: string;
   readonly tagsLabel: string;
+  /** The year rail's name, before its year: "The oak in 2023". */
+  readonly rail: string;
+  /** The rail's own name, said once before its value: "The oak's years". */
+  readonly railLabel: string;
+  /** The oak's tags (round 35): a skill each, Next first. */
+  readonly skills: readonly SkillTag[];
   readonly vignette: { readonly morning: string; readonly evening: string };
   /** Bé Nhi on the oak's swing; the same drawing walks with mini-Thien. */
   readonly swing: {

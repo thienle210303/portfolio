@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="1440" />
+    <title>Watch it grow, as a story in years</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 35 v2: Watch it grow tells the years. The oak builds itself the
+       * way it grew: roots and a sapling first, then each limb and twig the
+       * year a skill on it took root, its tag dropping on its twine, its
+       * stamps inking on. The year rail scrubs it by hand. The weather, the
+       * lịch bloc, the caption and the cats' narration are round 23's; the
+       * caption's words come from growBeats(), never typed per year.
+       */
+      .wrap { width: 1280px; margin: 0 auto; padding: 56px 0 60px; }
+      .frames { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 30px; }
+      .frame { display: grid; gap: 10px; }
+      .frame svg { width: 100%; height: auto; border: 1.5px dashed color-mix(in srgb, var(--fg-muted) 40%, transparent); border-radius: 2px; background: color-mix(in srgb, var(--surface) 25%, transparent); }
+      .bark { fill: none; stroke: var(--scene-bark); stroke-linecap: round; }
+      .leaf { fill: var(--scene-moss); opacity: 0.55; }
+      .tag { fill: color-mix(in srgb, var(--color-kraft) 50%, var(--color-manila)); }
+      .tag.new { stroke: var(--accent); stroke-width: 8; }
+      .tag-name { font: 700 46px var(--font-display); fill: var(--color-ink); }
+      .twine { stroke: var(--twine); stroke-width: 4; }
+      .yr { font: 700 var(--step-1) / 1 var(--font-mono); }
+      .rail { display: flex; position: relative; width: 640px; margin-top: 18px; }
+      .rail::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; border-top: 1.5px solid var(--twine); }
+      .rail span { position: relative; flex: 1; display: grid; place-items: center; min-height: 44px; font: 400 12px / 1 var(--font-mono); color: var(--fg-muted); }
+      .rail span::before { content: ""; position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-muted); translate: -50% -50%; }
+      .rail span i { font-style: normal; translate: 0 17px; }
+      .rail span.beat::before { width: 11px; height: 11px; background: var(--accent); }
+      .rail span.on { color: var(--fg); font-weight: 700; }
+      .rail span.on::before { width: 17px; height: 17px; background: var(--surface); box-shadow: 0 0 0 2px var(--fg); }
+      .note li { margin-bottom: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h2 class="heading">Watch it grow: five of its beats</h2>
+      <p class="aside" style="margin-top: 8px">Each frame is the oak as it stood at the end of that year. The newest tag is outlined.</p>
+      <div class="rail"><span class="beat"><i>2018</i></span><span><i>’19</i></span><span><i>’20</i></span><span><i>’21</i></span><span class="beat"><i>2022</i></span><span class="beat on"><i>2023</i></span><span><i>’24</i></span><span class="beat"><i>2025</i></span><span class="beat"><i>2026</i></span></div>
+      <p class="data muted" style="margin-top: 22px">The rail at 2023: the oak as it stood then (third frame). Press a year, drag along the twine or use the arrow keys; Watch it grow plays them in order.</p>
+      <div class="frames" id="frames"></div>
+      <ol class="note data muted" style="margin-top: 40px; padding-left: 1.2em">
+        <li>2018, planted: the roots come up and a sapling stands; nothing hangs yet. The years with no new skill (2019 to 2021, 2024) are quick beats: the trunk thickens, a ring is added, the weather passes.</li>
+        <li>A skill’s year: its limb and twig draw on, the tag drops on its twine and settles with one swing, then its stamps ink on one at a time. The caption says the year and the skill ("2022: Scraping, at USC research").</li>
+        <li>2026 ends on the whole oak, and Next’s bud opens last at the crown’s tip. The show never starts under reduced motion or without JavaScript: the grown oak is its end state, and the rail is hidden.</li>
+        <li>Scrubbing by hand is new: the rail is a slider (role="slider", years as its values); moving it shows the oak at that year without playing the weather.</li>
+      </ol>
+    </div>
+    <script>
+      const TAGS = [
+        { id: "scraping", y: 2022, x: 382, top: 790, w: 176, h: 250, tie: [470, 770], twig: "M496 704 C 500 730, 486 754, 470 770" },
+        { id: "fullstack", y: 2023, x: 583, top: 716, w: 178, h: 310, tie: [672, 694], twig: "M650 638 C 668 660, 676 676, 672 694" },
+        { id: "teaching", y: 2023, x: 1122, top: 650, w: 164, h: 240, tie: [1204, 628], twig: "M1170 556 C 1186 576, 1200 600, 1204 628" },
+        { id: "models", y: 2025, x: 942, top: 734, w: 156, h: 240, tie: [1020, 712], twig: "M1000 572 C 1014 610, 1028 660, 1020 712" },
+        { id: "agents", y: 2026, x: 763, top: 666, w: 170, h: 270, tie: [848, 644], twig: "M820 596 C 836 610, 846 626, 848 644" },
+        { id: "next", y: 2026, x: 1190, top: 212, w: 200, h: 290, tie: [1290, 192], twig: "M1268 164 C 1280 172, 1288 180, 1290 192" },
+      ];
+      const NAME = { scraping: "Scraping", fullstack: "Full stack", teaching: "Teaching", models: "Models", agents: "Agents", next: "Next" };
+      const FRAMES = [
+        [2018, "Planted"],
+        [2022, "Scraping"],
+        [2023, "Full stack, Teaching"],
+        [2025, "Models"],
+        [2026, "Agents, then Next"],
+      ];
+      const html = FRAMES.map(([year, words]) => {
+        const k = { 2018: 0, 2022: 1, 2023: 2, 2025: 3, 2026: 4 }[year];
+        const trunk = year === 2018 ? '<path class="bark" stroke-width="26" d="M302 1150 C 296 1080, 310 1020, 306 960"/><path class="leaf" d="M306 960c-40-20-70-10-80 10 30 20 60 15 80-10zM306 960c30-30 70-30 84-12-26 26-60 26-84 12z"/>'
+          : '<path class="bark" stroke-width="' + [26, 44, 54, 60, 64][k] + '" d="M302 1150 C 286 1020, 330 900, 312 780"/>';
+        const roots = '<path class="bark" stroke-width="' + (k ? 14 : 6) + '" d="M292 1130 C 240 1150, 170 1160, 90 1178"/><path class="bark" stroke-width="' + (k ? 10 : 5) + '" d="M318 1128 C 380 1150, 470 1162, 560 1176"/>';
+        const limbs = [
+          k >= 1 ? `<path class="bark" stroke-width="${[0, 14, 20, 24, 26][k]}" d="M318 790 C 420 720, ${k >= 2 ? "760 600, 1000 572" : "520 680, 560 660"}"/>` : "",
+          k >= 2 ? '<path class="bark" stroke-width="8" d="M990 574 C 1150 560, 1300 548, 1440 540"/>' : "",
+          k >= 3 ? '<path class="bark" stroke-width="12" d="M322 770 C 380 620, 480 500, 640 420 C 780 352, 920 330, 1060 300"/>' : "",
+          k >= 4 ? '<path class="bark" stroke-width="5" d="M1050 302 C 1150 260, 1240 180, 1320 128"/><path class="bark" stroke-width="16" d="M300 820 C 230 774, 140 756, 40 708"/>' : "",
+          k >= 4 ? '<g class="leaf"><ellipse cx="640" cy="380" rx="90" ry="38"/><ellipse cx="820" cy="330" rx="80" ry="32"/><ellipse cx="1000" cy="300" rx="70" ry="28"/><ellipse cx="170" cy="560" rx="70" ry="34"/><ellipse cx="1350" cy="110" rx="60" ry="24"/></g>' : k >= 2 ? '<g class="leaf"><ellipse cx="700" cy="600" rx="80" ry="28"/><ellipse cx="1300" cy="520" rx="60" ry="22"/></g>' : "",
+        ].join("");
+        const tags = TAGS.filter((t) => t.y <= year).map((t) => {
+          const isNew = t.y === year;
+          return `<path class="bark" stroke-width="5" d="${t.twig}"/><path class="twine" d="M${t.tie[0]} ${t.tie[1]}L${t.x + t.w / 2} ${t.top + 16}"/>
+            <rect class="tag${isNew ? " new" : ""}" x="${t.x}" y="${t.top}" width="${t.w}" height="${t.h}" rx="6"/>
+            <text class="tag-name" x="${t.x + 14}" y="${t.top + 70}">${NAME[t.id].split(" ")[0]}</text>`;
+        }).join("");
+        return `<div class="frame"><svg viewBox="0 0 1440 1180" aria-hidden="true">${roots}${trunk}${limbs}${tags}</svg><p class="yr">${year}</p><p class="data muted">${words}</p></div>`;
+      }).join("");
+      document.getElementById("frames").innerHTML = html;
+    </script>
+  </body>
+</html>
