@@ -1190,10 +1190,10 @@ export function DiaryBook({
               onClick={() => pick(tab.id)}
               className={cn(
                 "diary-tab inline-flex min-h-11 min-w-11 items-center justify-center border border-rule font-mono text-[length:var(--step--1)] transition-colors duration-(--dur-quick) max-sm:text-[length:var(--step--2)]",
-                pressed ? "border-fg bg-fg text-fg-inverse" : "bg-surface text-fg-muted hover:border-fg-muted hover:text-fg",
+                pressed ? "border-fg bg-surface font-semibold text-fg" : "bg-surface text-fg-muted hover:border-fg-muted hover:text-fg",
               )}
             >
-              {dot ? <KindDot kind={dot} className={pressed ? "ring-1 ring-fg-inverse" : undefined} /> : null}
+              {dot ? <KindDot kind={dot} /> : null}
               {tab.label}
               {/* Leaves the row before the row would wrap (the stylesheet),
                   and stays in the tab's name. */}

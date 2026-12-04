@@ -4496,6 +4496,76 @@ html[data-menu-open] [data-companion] {
     mask: url(/scenery/diary-ribbon.svg) no-repeat 0 0 / 100% 100%;
     transform-origin: 50% 0;
   }
+  /* Round 33: the book as one object under one light from the top left.
+     The boards have a thickness (a darker lip under them) and overhang the
+     block; the block sits on them with a contact shadow; the leaves' edges
+     are uneven, never ruled, and darken toward the boards they sit on. */
+  .diary-frame {
+    --board: 0.625rem;
+  }
+  .diary-cover {
+    box-shadow:
+      0 2px 0 -0.5px color-mix(in srgb, var(--bark-outer) 70%, black),
+      0 3px 1px -1px rgb(30 40 35 / 0.3),
+      var(--paper-shadow);
+  }
+  .diary-book {
+    box-shadow:
+      0 1px 1px rgb(30 40 35 / 0.18),
+      0 2px 5px -1px rgb(30 40 35 / 0.16);
+  }
+  .diary-stack {
+    background:
+      linear-gradient(to bottom, rgb(30 40 35 / 0.06), transparent 18% 82%, rgb(30 40 35 / 0.1)),
+      repeating-linear-gradient(to right, transparent 0 2.3px, rgb(30 40 35 / 0.07) 2.3px 2.8px, transparent 2.8px 5.1px),
+      repeating-linear-gradient(to right, var(--surface) 0 1px, var(--diary-edge) 1px 1.5px);
+  }
+  .diary-stack-read {
+    box-shadow: inset -3px 0 4px -2px rgb(30 40 35 / 0.28);
+    clip-path: polygon(0.5px 0.6%, 100% 0, 100% 100%, 0 99.3%, 1px 62%, 0 31%);
+  }
+  .diary-stack-left {
+    box-shadow: inset 3px 0 4px -2px rgb(30 40 35 / 0.28);
+    clip-path: polygon(0 0, calc(100% - 0.5px) 0.4%, 100% 37%, calc(100% - 1px) 71%, 100% 99.5%, 0 100%);
+  }
+  .diary-book::after {
+    height: 4px;
+    background:
+      linear-gradient(to right, rgb(30 40 35 / 0.12), transparent 8% 92%, rgb(30 40 35 / 0.12)),
+      linear-gradient(var(--diary-edge) 0 1px, var(--surface) 1px 1.6px, var(--diary-edge) 1.6px 2.2px, var(--surface) 2.2px 3.1px, var(--diary-edge) 3.1px 4px);
+    clip-path: polygon(0.4% 0, 99.7% 0, 99.2% 100%, 0.9% 85%);
+    box-shadow: inset 0 -2px 2px -1px rgb(30 40 35 / 0.25);
+  }
+  /* The index tabs are cardstock dividers bound in with the leaves: heavier
+     than a page, a softer edge, shaded where they go in between the pages and
+     lit along their free edge. The open one is pulled a little further out. */
+  .diary-tab {
+    border-color: var(--diary-edge);
+    background-image:
+      linear-gradient(to top, rgb(30 40 35 / 0.13), transparent 45%),
+      linear-gradient(to bottom, color-mix(in srgb, var(--surface) 60%, white) 0 1px, transparent 1px);
+    box-shadow: 0 -1px 2px rgb(30 40 35 / 0.08);
+  }
+  .diary-tab[aria-pressed="true"] {
+    border-color: var(--fg);
+    border-bottom-color: transparent;
+    box-shadow: 0 -2px 4px rgb(30 40 35 / 0.14);
+  }
+  @media (width >= 80rem) {
+    .diary-tab {
+      background-image:
+        linear-gradient(to right, rgb(30 40 35 / 0.14), transparent 45%),
+        linear-gradient(to left, color-mix(in srgb, var(--surface) 60%, white) 0 1px, transparent 1px);
+      box-shadow: 1px 1px 2px rgb(30 40 35 / 0.1);
+    }
+    .diary-tab:nth-child(2) { margin-left: -1px; }
+    .diary-tab:nth-child(3) { margin-left: 1px; }
+    .diary-tab[aria-pressed="true"] {
+      border-bottom-color: var(--fg);
+      border-left-color: transparent;
+      box-shadow: 2px 1px 4px rgb(30 40 35 / 0.16);
+    }
+  }
   @media (width >= 64rem) {
     .diary-cover {
       border-radius: 0.625rem;
