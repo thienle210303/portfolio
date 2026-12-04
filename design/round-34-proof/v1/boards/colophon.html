@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,768,1440" />
+    <title>Work, a fifth sheet: this page</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="work.css" />
+    <link rel="stylesheet" href="exhibits.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 34 v1, idea 1: the page is its own case study. A fifth sheet in
+       * Work, under the four, as wide as both columns from 640. Every figure
+       * on it is read from a committed file a script writes from the repo and
+       * the last perf / e2e run (see the review page); none is typed here in
+       * the build. The figures below are the real ones on 2026-12-03.
+       */
+      .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 18px 0 30px; }
+      .four { display: grid; gap: 18px; list-style: none; margin: 0 0 44px; padding: 0; }
+      @media (width >= 40rem) { .four { grid-template-columns: 1fr 1fr; gap: 18px 28px; } }
+      .four .art { min-height: 64px; }
+
+      .self { position: relative; }
+      .self .body { display: grid; gap: 18px; }
+      @media (width >= 40rem) {
+        .self .body { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 18px 36px; align-items: start; }
+        .self .words { grid-column: 1 / -1; }
+      }
+      @media (width >= 64rem) {
+        .self .body { grid-template-columns: 19rem minmax(0, 1fr) minmax(0, 16rem); }
+        .self .words { grid-column: 3; grid-row: 1; align-self: end; }
+      }
+
+      /* The slice: one ring a week since the first commit, as thick as that
+         week's commits; a week with none is a hairline (the dry weeks). */
+      .slice { display: grid; gap: 8px; justify-items: center; }
+      .slice svg { width: 100%; max-width: 17rem; height: auto; overflow: visible; }
+      .slice .ring { fill: none; stroke: var(--fg-muted); }
+      .slice .ring.dry { stroke-dasharray: 2 3; }
+      .slice .ring.now { stroke: var(--accent); stroke-width: 2.5; }
+      .slice .bark { fill: color-mix(in srgb, var(--fg-muted) 10%, transparent); stroke: var(--fg-muted); stroke-width: 3; }
+      .slice .pith { fill: var(--fg); }
+      .slice text { font: 400 11px var(--font-mono); fill: var(--fg-muted); }
+      .slice .legend { font: 400 12px / 1.35 var(--font-mono); color: var(--fg-muted); text-align: center; }
+      .ring { animation: ring 0.5s var(--ease-ink) both; animation-delay: calc(var(--i) * 70ms); }
+      @keyframes ring { from { opacity: 0; scale: 0.92; } }
+
+      /* The ledger: what checks the page, each as a small drawing. */
+      .checks { display: grid; gap: 14px; margin: 0; }
+      .checks > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px; align-items: center; }
+      .checks dt { font: 700 var(--step--2) / 1.25 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted); }
+      .checks dd { margin: 0; font: 400 12px / 1.35 var(--font-mono); color: var(--fg-muted); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+      .checks b { font: 700 var(--step-0) / 1 var(--font-mono); color: var(--accent); }
+      @media (width < 30rem) { .checks > div { grid-template-columns: 1fr; gap: 4px; } }
+
+      .okbar2 { flex: 1 1 8rem; height: 12px; border: 1.5px solid var(--fg); border-radius: 1px; position: relative; }
+      .okbar2 i { position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, var(--accent) 0 2px, transparent 2px 5px); transform-origin: left; animation: fill 1.2s var(--ease-ink) both 0.3s; }
+      @keyframes fill { from { scale: 0 1; } }
+
+      .dials { display: flex; gap: 8px; }
+      .dial { display: grid; justify-items: center; gap: 2px; font-size: 11px; }
+      .dial svg { width: 30px; height: 30px; rotate: -90deg; }
+      .dial circle { fill: none; stroke-width: 3; }
+      .dial .track { stroke: var(--rule-color); }
+      .dial .score { stroke: var(--accent); stroke-dasharray: var(--s) 100; animation: dial 1s var(--ease-ink) both 0.5s; }
+      @keyframes dial { from { stroke-dasharray: 0 100; } }
+
+      .ruler { flex: 1 1 10rem; position: relative; height: 22px; border-bottom: 1.5px solid var(--fg); }
+      .ruler span { position: absolute; bottom: 0; width: 1.5px; height: 8px; background: var(--fg); }
+      .ruler span::after { content: attr(data-w); position: absolute; top: -16px; left: -9px; font-size: 11px; }
+      .ruler span:is(:nth-child(2),:nth-child(3),:nth-child(4),:nth-child(7))::after { content: ""; }
+
+      .level { flex: 0 0 5rem; height: 12px; border-bottom: 1.5px solid var(--accent); }
+
+      .words { display: grid; gap: 10px; }
+      .words .big { font: 700 var(--step-4) / 1 var(--font-mono); color: var(--accent); letter-spacing: -0.03em; }
+      .words .big small { font-size: var(--step--1); letter-spacing: 0; color: var(--fg-muted); }
+      .note { margin-top: 26px; font: 400 var(--step--1) / 1.45 var(--font-mono); color: var(--fg-muted); max-width: 46rem; }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 34 · v1 · Work, one more sheet</p>
+        <div class="head">
+          <h2 class="chapter">What I built.</h2>
+          <p class="aside">Press one to see how.</p>
+        </div>
+
+        <ul class="four" aria-label="The four sheets, as built">
+          <li class="art">Sheet 1 · The one-hour feasibility question (as built)</li>
+          <li class="art">Sheet 2 · Thirty scrapers in a week (as built)</li>
+          <li class="art">Sheet 3 · Three million records, unattended (as built)</li>
+          <li class="art">Sheet 4 · Taking the setup sheet off paper (as built)</li>
+        </ul>
+
+        <article class="sheet ex self" data-paper style="--tilt: 0.3deg">
+          <span class="pin" style="top: -10px; left: -10px">1</span>
+          <span class="clip" aria-hidden="true"></span>
+          <div class="block"><div><span class="k">This page · 2026</span></div><div><span class="k">5 of 5</span></div></div>
+          <div class="body">
+            <figure class="slice" aria-hidden="true" style="margin: 0; position: relative">
+              <span class="pin" style="top: 0; right: 0">2</span>
+              <svg viewBox="-110 -110 220 220" data-slice></svg>
+              <figcaption class="legend">one ring a week, as thick as its commits</figcaption>
+            </figure>
+
+            <dl class="checks" style="position: relative">
+              <span class="pin" style="top: -30px; left: -14px">3</span>
+              <div>
+                <dt>Tests</dt>
+                <dd><b>2,225</b> pass <span class="okbar2"><i></i></span> 0 failed</dd>
+              </div>
+              <div>
+                <dt>Widths</dt>
+                <dd>
+                  <span class="ruler">
+                    <span data-w="320" style="left: 0.0%"></span><span data-w="375" style="left: 3.4%"></span><span data-w="390" style="left: 4.4%"></span><span data-w="430" style="left: 6.9%"></span><span data-w="768" style="left: 28.0%"></span><span data-w="1024" style="left: 44.0%"></span><span data-w="1280" style="left: 60.0%"></span><span data-w="1440" style="left: 70.0%"></span><span data-w="1920" style="left: 99.5%"></span>
+                  </span>
+                  × day, night
+                </dd>
+              </div>
+              <div>
+                <dt>Lighthouse</dt>
+                <dd>
+                  <span class="dials">
+                    <span class="dial"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9" /><circle class="score" cx="18" cy="18" r="15.9" pathLength="100" style="--s: 95" /></svg>95</span>
+                    <span class="dial"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9" /><circle class="score" cx="18" cy="18" r="15.9" pathLength="100" style="--s: 100" /></svg>100</span>
+                    <span class="dial"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9" /><circle class="score" cx="18" cy="18" r="15.9" pathLength="100" style="--s: 100" /></svg>100</span>
+                    <span class="dial"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9" /><circle class="score" cx="18" cy="18" r="15.9" pathLength="100" style="--s: 100" /></svg>100</span>
+                  </span>
+                  on a phone
+                </dd>
+              </div>
+              <div>
+                <dt>Layout shift</dt>
+                <dd><b>0</b> <span class="level"></span> 215 KB of JS</dd>
+              </div>
+            </dl>
+
+            <div class="words" style="position: relative">
+              <span class="pin" style="top: -12px; right: 0">4</span>
+              <h3><a href="#">This page, built with agents</a></h3>
+              <p class="big">799 <small>commits, 17 weeks</small></p>
+              <p class="cap">Drawn on boards first, then built and checked.</p>
+              <span class="go">Read the code <span aria-hidden="true">↗</span></span>
+            </div>
+          </div>
+        </article>
+
+        <p class="note">Every figure on this sheet comes from the repo and its last checks, read on 2026-12-03: 799 commits since 2026-08-16; 1,096 unit and 1,129 browser tests; Lighthouse 95 / 100 / 100 / 100 on a phone; CLS 0; 214.7 KB of JavaScript at load. The four sheets above are unchanged.</p>
+      </div>
+    </section>
+
+    <script>
+      // Commits per ISO week, 2026-W33 to W49 (git log, 2026-12-03). The build
+      // would read these from a committed file, never from this list.
+      const weeks = [51, 105, 9, 18, 0, 0, 0, 145, 125, 106, 129, 55, 37, 0, 4, 4, 11];
+      const ns = "http://www.w3.org/2000/svg";
+      for (const svg of document.querySelectorAll("[data-slice]")) {
+        const max = Math.max(...weeks);
+        let r = 8;
+        const pith = document.createElementNS(ns, "circle");
+        pith.setAttribute("class", "pith");
+        pith.setAttribute("r", "5");
+        svg.append(pith);
+        weeks.forEach((n, i) => {
+          const w = n ? 1.1 : 0.6;
+          r += 1.6 + (n / max) * 11;
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("class", "ring" + (n ? "" : " dry") + (i === weeks.length - 1 ? " now" : ""));
+          c.setAttribute("r", r.toFixed(1));
+          c.setAttribute("stroke-width", w.toFixed(1));
+          c.style.setProperty("--i", i);
+          svg.append(c);
+        });
+        const lab = (t, y) => {
+          const tx = document.createElementNS(ns, "text");
+          tx.setAttribute("x", "0");
+          tx.setAttribute("y", y);
+          tx.setAttribute("text-anchor", "middle");
+          tx.textContent = t;
+          svg.append(tx);
+        };
+        const bark = document.createElementNS(ns, "circle");
+        bark.setAttribute("class", "bark");
+        bark.setAttribute("r", (r + 4).toFixed(1));
+        svg.prepend(bark);
+        lab("now", -(r + 12));
+      }
+    </script>
+  </body>
+</html>

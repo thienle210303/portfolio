@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,768,1440" />
+    <title>/work/dd-feasibility-agent: run it</title>
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="work.css" />
+    <link rel="stylesheet" href="exhibits.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 34 v1, idea 2: the feasibility case page's lead drawing runs.
+       * "Run it" steps through the five steps of `workflow.after`, and the
+       * story it tells is the project's own failureLesson: one strategy's
+       * blind spot reads like "no data"; the cross-check is what turns "I
+       * found nothing" into the right answer. Every label is from the content
+       * file. It is the workflow's shape, not a recorded run: no timings are
+       * on record, so the steps are even beats and the clock says only what
+       * the metric says (days → under an hour).
+       */
+      main { padding: calc(var(--header-h) + 20px) 0 96px; }
+      .story { max-width: 60rem; margin: 0 auto; }
+      .beat { padding: 22px 20px 24px; display: grid; gap: 16px; }
+      @media (width >= 40rem) { .beat { padding: 28px 34px 30px; } }
+      .beat h1 { font: 700 var(--step-4) / 1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+
+      .run { display: grid; gap: 18px; position: relative; }
+      @media (width >= 64rem) { .run { grid-template-columns: 15rem minmax(0, 1fr); gap: 32px; align-items: start; } }
+
+      /* The steps: a list you can read whole, and the control. */
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
+      .steps li { counter-increment: s; display: grid; grid-template-columns: 1.6rem 1fr; gap: 8px; align-items: baseline; padding: 6px 0; font: 400 var(--step--1) / 1.35 var(--font-mono); color: var(--fg-muted); }
+      .steps li::before { content: counter(s); font-weight: 700; }
+      .steps li.on { color: var(--fg); }
+      .steps li.on::before { color: var(--accent); }
+      .steps li.at { color: var(--fg); font-weight: 700; }
+      .now-line { display: none; font: 400 var(--step--1) / 1.35 var(--font-mono); color: var(--fg); min-height: 2.7em; }
+      /* Below 1024 the list is a row of five numbered stops; the current
+         step's words show once, under it. */
+      @media (width < 64rem) {
+        .steps { grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 1.5px solid var(--rule-color); }
+        .steps li { grid-template-columns: 1fr; justify-items: center; padding: 8px 0 0; }
+        .steps li span { display: none; }
+        .steps li.on { border-top: 3px solid var(--accent); margin-top: -2px; }
+        .now-line { display: block; }
+      }
+      .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+      .go-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--fg); border-radius: 2px; background: var(--surface); color: var(--fg); font: 600 var(--step--1) / 1 var(--font-sans); cursor: pointer; }
+      .step-btn { min-width: 44px; min-height: 44px; border: 1.5px solid var(--rule-color); border-radius: 2px; background: none; color: var(--fg); font: 600 var(--step-0) / 1 var(--font-mono); cursor: pointer; }
+
+      /* The drawing. */
+      .rig { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; font: 400 12px / 1.35 var(--font-mono); color: var(--fg-muted); min-height: 15rem; }
+      .node { padding: 6px 8px; border: 1.5px solid var(--fg); border-radius: 2px; background: var(--surface); color: var(--fg); white-space: nowrap; }
+      .lanes { display: grid; gap: 14px; position: relative; }
+      .lane { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+      .lane .k { text-align: right; }
+      .lane .wire { height: 0; border-top: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent); position: relative; }
+      .lane .wire i { position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); opacity: 0; }
+      .lane .find { padding: 3px 6px; border: 1.5px solid var(--rule-color); border-radius: 2px; background: var(--surface); color: var(--fg); opacity: 0; white-space: nowrap; }
+      .lane .find.none { color: var(--fg-muted); border-style: dashed; }
+      .xcheck { position: absolute; right: -2px; top: 6px; bottom: 6px; width: 10px; border: 1.5px solid var(--accent); border-left: 0; opacity: 0; }
+      .verdict { border-color: var(--accent); color: var(--accent); font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; rotate: -4deg; opacity: 0; }
+      .sign { grid-column: 3; justify-self: end; display: grid; gap: 2px; text-align: center; opacity: 0; }
+      .sign i { display: block; width: 6.5rem; border-bottom: 1.5px solid var(--fg); height: 22px; font: italic 500 var(--step-1) / 22px var(--font-serif, Georgia); color: var(--fg); }
+      .clock { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-top: 10px; border-top: 1px solid var(--rule-color); }
+      .clock .big { font: 700 var(--step-3) / 1 var(--font-mono); color: var(--accent); letter-spacing: -0.03em; opacity: 0.25; }
+      .clock s { color: var(--fg-muted); }
+      @media (width < 30rem) {
+        .rig { grid-template-columns: minmax(0, 1fr); }
+        .rig > .from { justify-self: start; }
+        .verdict, .sign { justify-self: end; grid-column: 1; }
+        .lane { grid-template-columns: 4.2rem minmax(0, 1fr) auto; }
+      }
+
+      /* The beats: data-step 1..5 on .run; each beat keeps what came before. */
+      .run[data-step] .wire i { transition: left 0.9s var(--ease-ink), opacity 0.2s; }
+      .run:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .wire i { left: calc(100% - 9px); opacity: 1; }
+      .run:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .find { opacity: 1; transition: opacity 0.3s 0.9s; }
+      .run:is([data-step="3"], [data-step="4"], [data-step="5"]) .xcheck { opacity: 1; transition: opacity 0.3s; }
+      .run:is([data-step="3"], [data-step="4"], [data-step="5"]) .find.none { text-decoration: line-through; }
+      .run:is([data-step="4"], [data-step="5"]) .verdict { opacity: 1; animation: stamp 0.35s var(--ease-ink) both; }
+      .run:is([data-step="4"], [data-step="5"]) .clock .big { opacity: 1; transition: opacity 0.4s; }
+      .run[data-step="5"] .sign { opacity: 1; transition: opacity 0.4s; }
+      html[data-still] .run *, html[data-still] .run { transition: none !important; animation: none !important; }
+      @media (prefers-reduced-motion: reduce) { .run * { transition: none !important; animation: none !important; } }
+      .note { margin-top: 26px; font: 400 var(--step--1) / 1.45 var(--font-mono); color: var(--fg-muted); max-width: 46rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="shell">
+        <p class="label" style="margin-bottom: 18px">Round 34 · v1 · /work/dd-feasibility-agent, the lead drawing</p>
+        <div class="story">
+          <article class="sheet" data-paper style="padding: 0">
+            <span class="clip" aria-hidden="true"></span>
+            <div class="block"><div><span class="k">DoorDash · 2026</span></div><div><span class="k">1 of 4</span></div></div>
+            <div class="beat">
+              <h1>The one-hour feasibility question</h1>
+
+              <div class="run" data-run data-step="5">
+                <span class="pin" style="top: -12px; left: -12px">1</span>
+                <div style="display: grid; gap: 12px; position: relative">
+                  <ol class="steps" data-steps>
+                    <li><span>Point the workflow at the retailer</span></li>
+                    <li><span>Strategies run in parallel</span></li>
+                    <li><span>Findings cross-checked against each other</span></li>
+                    <li><span>Feasibility judgement with evidence attached</span></li>
+                    <li><span>Human reviews and commits the launch decision</span></li>
+                  </ol>
+                  <p class="now-line" data-now aria-live="polite"></p>
+                  <div class="ctl">
+                    <span class="pin" style="top: -12px; right: -6px">2</span>
+                    <button class="go-btn" type="button" data-go>Run it</button>
+                    <button class="step-btn" type="button" data-prev aria-label="Step back">←</button>
+                    <button class="step-btn" type="button" data-next aria-label="Next step">→</button>
+                  </div>
+                </div>
+
+                <div class="rig" aria-hidden="true">
+                  <span class="pin" style="top: -12px; right: 40%">3</span>
+                  <span class="node from">retailer</span>
+                  <div class="lanes">
+                    <div class="lane"><span class="k">source</span><span class="wire"><i></i></span><span class="find none">nothing</span></div>
+                    <div class="lane"><span class="k">network</span><span class="wire"><i></i></span><span class="find">calls</span></div>
+                    <div class="lane"><span class="k">sitemap</span><span class="wire"><i></i></span><span class="find">pages</span></div>
+                    <div class="lane"><span class="k">browser</span><span class="wire"><i></i></span><span class="find">calls fire</span></div>
+                    <span class="xcheck"></span>
+                  </div>
+                  <span class="node verdict">feasible</span>
+                  <div class="sign"><i>a human</i><span>signs the date</span></div>
+                  <div class="clock" style="position: relative">
+                    <span class="pin" style="top: -12px; left: 40%">4</span>
+                    <s>days, by hand</s><span class="big">&lt; 1 h</span><span>end to end</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <p class="note">The shape of the workflow, from its own steps; not a recorded run. "nothing" on the source lane, and "calls fire" in the browser, are the project's lesson drawn out: one strategy's blind spot looks like no data until another sees it. Shown here at the end (step 5), as with reduced motion or no JavaScript. Press Run it to play.</p>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const run = document.querySelector("[data-run]");
+      const items = [...document.querySelectorAll("[data-steps] li")];
+      const now = document.querySelector("[data-now]");
+      let step = 5, timer;
+      const show = (n) => {
+        step = Math.max(1, Math.min(5, n));
+        run.dataset.step = step;
+        items.forEach((li, i) => { li.classList.toggle("on", i < step); li.classList.toggle("at", i === step - 1); });
+        now.textContent = step + ". " + items[step - 1].textContent;
+      };
+      show(5);
+      document.querySelector("[data-go]").onclick = () => {
+        clearInterval(timer);
+        show(1);
+        timer = setInterval(() => (step < 5 ? show(step + 1) : clearInterval(timer)), 1400);
+      };
+      document.querySelector("[data-prev]").onclick = () => { clearInterval(timer); show(step - 1); };
+      document.querySelector("[data-next]").onclick = () => { clearInterval(timer); show(step + 1); };
+    </script>
+  </body>
+</html>

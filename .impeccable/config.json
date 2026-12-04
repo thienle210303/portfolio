@@ -41,6 +41,15 @@
         "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
         "createdAt": "2026-12-03T23:11:52.408Z",
         "reason": "Claude, 2026-12-03 audit: the same tag swing as written in globals.css"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "design/round-34-proof/v1/index.html"
+        ],
+        "createdAt": "2026-12-04T04:14:55.162Z",
+        "reason": "Claude: review-page scaffolding under design/, never shipped; the site's palette is the tokens"
       }
     ]
   }

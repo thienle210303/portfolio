@@ -2484,3 +2484,19 @@ Thien asked how to make the site "a more outstanding personal portfolio showcase
 - Checked: `pnpm verify` (1,096 unit tests; the one standing lint warning); the full e2e suite on a fresh dev server, **1,129 passed, 0 failed** (2,504 skipped by design). Two earlier runs against a dev server left hung by a concurrent `pnpm build` failed on connection errors only. The built card's eyelets and h1 line breaks were measured from its pixels, and every link in both READMEs answers.
 - Not run: `pnpm perf` and `pnpm shots`. Image routes add no JavaScript to the page and change nothing on it. The final render was checked by measurement, not by eye (the image viewer was down); the first full render was looked at.
 - The shell's default Node here is 20.20.2, below `engines` (≥ 22.12): Vitest's jsdom 30 won't start on it, so the checks ran on nvm's 24.22.1.
+
+## Round 34: proof that runs (2026-12-03)
+
+Thien asked for ideas to make readers say wow. I proposed proof over more scenery. He approved two on the boards (`design/round-34-proof/v1`, "Approve, build", A and D as recommended). While I was building he added: "We don't want to expose to much internal work! Careful on that!"
+
+- **Work's fifth sheet, about this page** (`ThisPage.tsx`, full width under the four): the repo as a tree slice (one ring a week since 2026-08-16, spaced by its commits; the dry weeks dashed), the checks as small drawings (tests, the nine shot widths × two themes, Lighthouse, layout shift and JS at load), 799 commits in 17 weeks, and a title link to the public repo. Every number is `src/content/colophon.json` from `pnpm colophon` (git, the unit tests, `.e2e/last.json`, a clean `pnpm perf` of `/`, Lighthouse by flag). The file is committed because Vercel's clone is shallow; `tests/lib/colophon.test.ts` fails once HEAD is 40 commits past it.
+- **Run it** on `/work/dd-feasibility-agent` (`RunIt.tsx`, a client island): the five steps of `workflow.after`, four lanes, the cross-check, the verdict and a human sign-off. At rest it shows the last step (also what no JS or reduced motion shows). ← and → step through by hand, and a polite live region says each step. Following Thien's note, the lanes carry no findings: it shows only what the page already publishes.
+- Checked: `pnpm verify` (1,119 unit tests); the full e2e suite, 1,707 passed and **1 failed**: `contact.spec.ts:718` at 320, where the email line is 235.45px against a 236px floor. It fails the same way with this round's CSS set aside, so it is already in `62512ee` or earlier. `pnpm shots r34` looked at for Work at 1440, 390 and 768 night; Run it stepped through at 1440 and 390.
+- Lighthouse in `colophon.json` is still the 2026-11-01 live run; the sheet says so ("Lighthouse 1 November 2026").
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 34, `/` (fifth sheet) | 215.5 KB | 215.5 KB | 39.7 KB | 115.1 KB | 0 | 2191 |
+| Round 34, `/work/dd-feasibility-agent` (Run it) | 193.1 KB | 159.8 KB | 39.7 KB | 86.4 KB | 0 | 277 |
+
+JS at load on `/` is +0.8 KB on round 32's row (the sheet is server-rendered; the data rides in the page). The feasibility page is +1.6 KB on round 32's other case page, which is Run it. 0 skipped responses on both.

@@ -280,7 +280,18 @@ motion or with JS off). `/work/<id>` is the same story at length: the lead
 drawing, the rest of its figures and numbers, its `workflow` as a before and an
 after, three of my calls as taped notes, and every word of the write-up closed
 under "The long version". Every figure a showcase shows is in its project's own
-metrics or proof or its entry's impact (`tests/lib/showcase.test.ts`). Server
+metrics or proof or its entry's impact (`tests/lib/showcase.test.ts`).
+Round 34 adds a fifth, full-width sheet about this page (`ThisPage.tsx`): the
+repo as a tree slice (one ring a week, spaced by its commits), the checks
+(tests, the nine widths, Lighthouse, layout shift, JS at load) and the commit
+count. Every number is `src/content/colophon.json`, written by `pnpm colophon`
+from git and the last unit, `pnpm test:e2e` (`.e2e/last.json`), `pnpm perf` of
+`/` (`.perf/last.json`) and `--lighthouse` runs. It is committed because Vercel's clone is shallow,
+and `tests/lib/colophon.test.ts` fails once HEAD is 40 commits past it. On an
+agents case page the lead drawing runs (`RunIt.tsx`, the page's one client island):
+`workflow.after` step by step, at rest on the last step. **It shows nothing
+the page does not already publish** (Thien, 2026-12-03: "We don't want to
+expose to much internal work"): no per-lane findings, no trace, no timings. Server
 only, plain `<a>`s. No section ids on a `/work` page) and Contact
 (`#contact`, round 21's postcard: my business card beside a postcard whose
 address side is the lead form, always visible, and the chat at `#ask`. From

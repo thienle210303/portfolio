@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round 34 v1 · Proof that runs</title>
+    <style>
+      body { margin: 0; padding: 40px 24px 80px; font: 16px/1.5 system-ui, sans-serif; color: #1d2520; background: #f3f1ea; }
+      main { max-width: 1200px; margin: 0 auto; }
+      h1 { font-size: 30px; margin: 0 0 6px; }
+      h2 { font-size: 22px; margin: 48px 0 10px; }
+      p, li { max-width: 72ch; }
+      .row { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-top: 16px; }
+      .row figure { margin: 0; }
+      .row img { display: block; border: 1px solid #ccc; max-width: 100%; }
+      figcaption { font: 13px/1.4 ui-monospace, monospace; color: #555; margin-top: 4px; }
+      ol.pins li { margin-bottom: 4px; }
+      .q { background: #fff; border: 1px solid #d8d4c8; padding: 14px 18px; margin: 10px 0; max-width: 72ch; }
+      .q b { display: block; }
+      code { font-size: 0.92em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Round 34 · v1 · Proof that runs</h1>
+      <p>Two ideas from 2026-12-03, for the audience Thien named (software engineering and AI agent work): the page is a case study of its own, and the feasibility agent's drawing runs. Both are shown, not told. Each number comes from the repo or the content file, and each animation has a still end state. Boards: <a href="boards/colophon.html">colophon.html</a>, <a href="boards/replay.html">replay.html</a> (add <code>?theme=night</code> or <code>?pins=off</code>).</p>
+
+      <h2>1 · A fifth sheet: this page</h2>
+      <div class="row">
+        <figure><img src="previews/colophon-1440.png" width="720" alt="" /><figcaption>1440, day</figcaption></figure>
+        <figure><img src="previews/colophon-390-night.png" width="230" alt="" /><figcaption>390, night</figcaption></figure>
+      </div>
+      <ol class="pins">
+        <li><b>The sheet.</b> Under the four case-study sheets and as wide as both columns from 640; below that it stacks. The four sheets don't change.</li>
+        <li><b>The repo as a tree slice.</b> One ring for each week since the first commit (2026-08-16), spaced by that week's commits. The dry weeks are dashed and close together, and this week is the green ring. It echoes the Diary's slice.</li>
+        <li><b>What checks it.</b> Tests passed (2,225, 0 failed), the nine widths in both themes, Lighthouse on a phone (95 / 100 / 100 / 100), layout shift 0, and 215 KB of JS at load. Each one is a small drawing, not a sentence.</li>
+        <li><b>The words.</b> A title, 799 commits in 17 weeks, and one line. "Read the code ↗" goes to the public repo.</li>
+      </ol>
+
+      <h2>2 · The feasibility drawing runs</h2>
+      <div class="row">
+        <figure><img src="previews/replay-1440.png" width="720" alt="" /><figcaption>1440, day, at the end (step 5)</figcaption></figure>
+        <figure><img src="previews/replay-390-night.png" width="230" alt="" /><figcaption>390, night</figcaption></figure>
+      </div>
+      <ol class="pins">
+        <li><b>Five steps,</b> taken as they are from <code>workflow.after</code>. From 1024 they're a list you can read whole. Below that they're a row of five stops, with the current step's words under it (read out politely to screen readers).</li>
+        <li><b>Run it, ← and →.</b> 44px targets. Run it plays the steps in even beats, about 1.4 s each. The arrows step through by hand. At rest, without JavaScript, and under reduced motion, it shows step 5.</li>
+        <li><b>The story is the project's own lesson.</b> The source lane finds "nothing" and the browser sees "calls fire". At step 3 the cross-check strikes out the "nothing", the verdict stamps at step 4, and a human signs at step 5.</li>
+        <li><b>The clock</b> says only what the metric says: "days, by hand" struck through, then &lt; 1 h.</li>
+      </ol>
+
+      <h2>Yours to decide</h2>
+      <div class="q"><b>A. Where the colophon's numbers come from.</b> Recommended: a script (<code>pnpm colophon</code>) writes <code>src/content/colophon.json</code> from git and the last perf and e2e runs, the file is committed, and a test fails when it falls behind HEAD's commit count. Vercel's clone is shallow, so the build itself can't count commits. Alternative: count at build and accept wrong numbers on Vercel.</div>
+      <div class="q"><b>B. "Built with agents".</b> The title says this page was built with AI agents (Claude Code). That's true here, and it's the point for this audience, but it's your claim to make. Keep it, or use "This page, start to finish"?</div>
+      <div class="q"><b>C. A real trace for the replay?</b> The board shows the workflow's shape, labelled as such. If you have a run you can share (redacted: no retailer name, no endpoints), the beats could use its real relative timings and its real findings. Otherwise it stays the shape.</div>
+      <div class="q"><b>D. Run it on the Work sheet too?</b> Recommended: no. The sheet already draws itself once when it's seen, and Run it lives on the case page, where the reader chose to look.</div>
+      <p>Not decided by these boards: the colophon's place in the chat's index (recommended: leave it out; the numbers go stale) and the ring's hover labels (none in v1).</p>
+    </main>
+  </body>
+</html>

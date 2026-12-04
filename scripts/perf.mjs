@@ -19,6 +19,7 @@
  *     event, i.e. what blocks the page becoming interactive. Same counting
  *     and skipped-response rules as JS.
  */
+import { mkdirSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -155,5 +156,12 @@ console.log(
 );
 console.log("LCP element: " + metrics.lcpEl);
 console.log(JSON.stringify({ bytes, loadScriptBytes, headerBytes, skipped, noContentLength, ...metrics }, null, 2));
+// The last run, for `pnpm colophon` (round 34): it takes JS at load and CLS
+// from here only when nothing was skipped.
+mkdirSync(".perf", { recursive: true });
+writeFileSync(
+  ".perf/last.json",
+  JSON.stringify({ url: targetUrl, asOf: new Date().toLocaleDateString("en-CA"), loadScriptBytes, skipped, cls: metrics.cls }, null, 2) + "\n",
+);
 
 await browser.close();

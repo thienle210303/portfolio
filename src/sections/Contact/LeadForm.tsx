@@ -73,7 +73,7 @@ const FIELD_CLASS =
 /** The bracket that ties the email and phone lines: a rule down their left
  *  side with a short tick at its head and its foot, drawn by the box itself. */
 const PAIR_BRACKET =
-  "relative flex flex-col gap-1 border-l-[1.5px] border-fg-muted py-1 pl-3.5 before:absolute before:top-0 before:left-0 before:w-2 before:border-t-[1.5px] before:border-fg-muted before:content-[''] after:absolute after:bottom-0 after:left-0 after:w-2 after:border-t-[1.5px] after:border-fg-muted after:content-['']";
+  "relative flex flex-col gap-1 border-l-[1.5px] border-fg-muted py-1 pl-3 before:absolute before:top-0 before:left-0 before:w-2 before:border-t-[1.5px] before:border-fg-muted before:content-[''] after:absolute after:bottom-0 after:left-0 after:w-2 after:border-t-[1.5px] after:border-fg-muted after:content-['']";
 
 /** Same messages as the server's schema; length caps are the inputs' `maxLength`. */
 function check(lead: Required<Lead>, emailMalformed: boolean): FieldErrors {

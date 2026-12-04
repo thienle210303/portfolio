@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import colophon from "@/content/colophon.json";
 import { work } from "@/content/portfolio";
 import { SHOWN } from "@/lib/showcase";
 import { caseStudyAnchorId } from "@/sections/CareerTree/anchors";
@@ -15,7 +16,7 @@ describe("Work (round 32)", () => {
     const section = document.getElementById("work")!;
     expect(section.tagName).toBe("SECTION");
     expect(within(section).getByRole("heading", { level: 2, name: work.heading })).toBeInTheDocument();
-    const items = section.querySelectorAll("ul.work-sheets > li");
+    const items = section.querySelectorAll("ul.work-sheets > li[id]");
     expect([...items].map((li) => li.id)).toEqual(SHOWN.map((p) => caseStudyAnchorId(p.id)));
     for (const item of items) {
       // The fragment lands on the untilted item; the tilted sheet inside it plays its drawing when seen.
@@ -38,6 +39,18 @@ describe("Work (round 32)", () => {
       expect(sheet).toHaveTextContent(`${i + 1} of ${SHOWN.length}`);
       for (const drawing of sheet.querySelectorAll(".work-draw")) expect(drawing).toHaveAttribute("aria-hidden", "true");
     }
+  });
+
+  it("ends on a fifth sheet about this page, its numbers the colophon's", () => {
+    render(<Work />);
+    const sheet = document.querySelector("ul.work-sheets > li.work-self-item")!;
+    const links = within(sheet as HTMLElement).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", work.self.href);
+    expect(links[0]).toHaveAttribute("target", "_blank");
+    expect(sheet).toHaveTextContent(colophon.repo.commits.toLocaleString("en-US"));
+    expect(sheet).toHaveTextContent((colophon.unit.passed + colophon.e2e.passed).toLocaleString("en-US"));
+    expect(sheet.querySelectorAll(".self-slice circle[style]")).toHaveLength(colophon.repo.weeks.length);
   });
 
   it("ships no client code", () => {
@@ -65,5 +78,31 @@ describe("a case study's page (round 32)", () => {
     expect(within(ring).getAllByRole("link").map((a) => a.getAttribute("href"))).toContain("/#contact");
     // None of the page's section ids: the nav, its scrollspy and the cats key off them.
     for (const id of SECTION_IDS) expect(document.getElementById(id), id).toBeNull();
+  });
+});
+
+describe("Run it (round 34)", () => {
+  const project = SHOWN.find((p) => p.showcase.drawing?.kind === "agents" && p.workflow)!;
+
+  it("rests on the last step and steps through the workflow's own steps", () => {
+    render(<CaseStudy project={project} />);
+    const run = document.querySelector(".run-it")!;
+    const steps = project.workflow!.after.map((s) => s.label);
+    expect(run).toHaveAttribute("data-step", String(steps.length));
+    expect(screen.getByRole("list", { name: work.run.steps })).toHaveTextContent(steps.join(""));
+    fireEvent.click(screen.getByRole("button", { name: work.run.back }));
+    expect(run).toHaveAttribute("data-step", String(steps.length - 1));
+    expect(run.querySelector("[aria-live]")).toHaveTextContent(steps[steps.length - 2]!);
+  });
+
+  it("plays from the first step when run", () => {
+    vi.useFakeTimers();
+    render(<CaseStudy project={project} />);
+    const run = document.querySelector(".run-it")!;
+    fireEvent.click(screen.getByRole("button", { name: work.run.go }));
+    expect(run).toHaveAttribute("data-step", "1");
+    act(() => vi.advanceTimersByTime(1400 * 10));
+    expect(run).toHaveAttribute("data-step", String(project.workflow!.after.length));
+    vi.useRealTimers();
   });
 });

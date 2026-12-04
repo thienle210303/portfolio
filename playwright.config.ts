@@ -57,7 +57,8 @@ export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  reporter: "list",
+  // The JSON report is what `pnpm colophon` counts (round 34).
+  reporter: [["list"], ["json", { outputFile: ".e2e/last.json" }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",

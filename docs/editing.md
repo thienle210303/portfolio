@@ -321,3 +321,18 @@ something has leaked into the initial bundle.
 cross-check beside its own totals. A run reporting any skipped responses is
 under-reported — re-run it rather than recording the number. The table lives
 in [feedback-tracker.md](feedback-tracker.md).
+
+## The numbers on Work's fifth sheet (round 34)
+
+The sheet about this page reads `src/content/colophon.json` and nothing else.
+Refresh it after a round, once e2e and perf have run:
+
+```
+pnpm test:e2e                         # writes .e2e/last.json
+PERF_URL=http://localhost:3100/ pnpm perf   # writes .perf/last.json (only a clean run of / is used)
+pnpm colophon                         # git + unit tests now, the rest from those files
+pnpm colophon --lighthouse 95,100,100,100 --lighthouse-date 2026-12-03   # after a Lighthouse run
+```
+
+Commit the file. `tests/lib/colophon.test.ts` fails once HEAD is 40 commits
+past the commit it counted.

@@ -17,6 +17,7 @@
     "design:tokens": "node scripts/design-tokens.mjs",
     "resume:preview": "node scripts/resume-preview.mjs",
     "perf": "node scripts/perf.mjs",
+    "colophon": "node scripts/colophon.mjs",
     "lag": "node scripts/lag.mjs",
     "test": "vitest run",
     "test:watch": "vitest",

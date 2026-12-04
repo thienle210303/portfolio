@@ -5,6 +5,7 @@ import { work } from "@/content/portfolio";
 import { SHOWN, shownPlace, workHref, type ShownProject } from "@/lib/showcase";
 import { caseStudyAnchorId } from "@/sections/CareerTree/anchors";
 import { ShowDrawing, ShowFigureView } from "./Exhibit";
+import ThisPage from "./ThisPage";
 
 const HEADING_ID = "work-heading";
 
@@ -37,6 +38,10 @@ export default function Work() {
             <WorkSheet project={project} n={i + 1} total={SHOWN.length} tilt={TILTS[i % TILTS.length]!} />
           </li>
         ))}
+        {/* Round 34: the page itself, as wide as both columns. */}
+        <li className="work-self-item">
+          <ThisPage />
+        </li>
       </ul>
     </Section>
   );

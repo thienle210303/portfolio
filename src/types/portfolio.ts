@@ -585,6 +585,43 @@ export interface WorkCopy {
     readonly next: string;
     readonly tools: string;
   };
+  /** Round 34: the fifth sheet, about this page. Its numbers are
+   *  `src/content/colophon.json` (`pnpm colophon`); these are only words. */
+  readonly self: {
+    readonly place: string;
+    /** The title block's right cell, where a case study says "2 of 4". */
+    readonly tag: string;
+    readonly title: string;
+    readonly href: string;
+    readonly caption: string;
+    readonly more: string;
+    readonly slice: string;
+    /** "{weeks}" is the slice's ring count. */
+    readonly commits: string;
+    readonly tests: string;
+    readonly pass: string;
+    readonly failed: string;
+    readonly widths: string;
+    readonly themes: string;
+    readonly lighthouse: string;
+    /** The four scores' names, read aloud only, in Lighthouse's order. */
+    readonly scores: readonly [string, string, string, string];
+    readonly phone: string;
+    readonly shift: string;
+    readonly js: string;
+    /** "{checked}" and "{lighthouse}" are dates. */
+    readonly checked: string;
+  };
+  /** Round 34: a case page's lead drawing that runs, step by step. */
+  readonly run: {
+    readonly go: string;
+    readonly back: string;
+    readonly next: string;
+    /** The steps' list, read aloud. */
+    readonly steps: string;
+    readonly sign: string;
+    readonly signNote: string;
+  };
 }
 
 /** Bé Nhi's faces (`MiniNhi.tsx`), each from a photo of her. */

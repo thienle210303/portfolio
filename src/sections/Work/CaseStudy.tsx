@@ -3,6 +3,7 @@ import { careerEntryById, contactCopy, work } from "@/content/portfolio";
 import { neighbours, shownPlace, SHOWN, workHref, type ShownProject } from "@/lib/showcase";
 import { resolved, type WorkflowDiagram } from "@/types/portfolio";
 import { ShowDrawing, ShowFigureView } from "./Exhibit";
+import RunIt from "./RunIt";
 
 /**
  * A case study's page, `/work/<id>` (round 32): the work shown as a story of
@@ -47,10 +48,15 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
               {showcase.big}
               {showcase.small ? <small> {showcase.small}</small> : null}
             </p>
-            <div className="work-draw">
-              {showcase.drawing ? <ShowDrawing drawing={showcase.drawing} /> : null}
-              {lead ? <ShowFigureView figure={lead} /> : null}
-            </div>
+            {/* Round 34: an agents workflow runs, step by step, on its page. */}
+            {showcase.drawing?.kind === "agents" && project.workflow ? (
+              <RunIt steps={project.workflow.after.map((s) => s.label)} lanes={showcase.drawing.lanes} verdict={showcase.drawing.verdict} />
+            ) : (
+              <div className="work-draw">
+                {showcase.drawing ? <ShowDrawing drawing={showcase.drawing} /> : null}
+                {lead ? <ShowFigureView figure={lead} /> : null}
+              </div>
+            )}
             <p className="font-mono text-[length:var(--step-0)] leading-snug text-fg-muted">{showcase.caption}</p>
           </div>
         </article>
