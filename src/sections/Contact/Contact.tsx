@@ -131,7 +131,7 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
 
         {/* Three named places, so the Tết can sit under the card on a laptop
             and under the postcard on the board without being written twice. */}
-        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-y-8 [grid-template-areas:'postcard'_'card'_'tet'_'ask'] lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(2.5rem,4.8vw,4.375rem)] lg:gap-y-5 lg:[grid-template-areas:'postcard_card'_'postcard_tet'_'ask_ask'] xl:grid-cols-[minmax(0,740fr)_minmax(20.5rem,430fr)] xl:grid-rows-[auto_1fr_auto] xl:gap-x-0 xl:gap-y-6 xl:[grid-template-areas:'postcard_card'_'postcard_ask'_'tet_ask']">
+        <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-start gap-y-8 [grid-template-areas:'postcard'_'card'_'tet'_'ask'] lg:grid-cols-[minmax(0,1fr)_21rem] lg:grid-rows-[auto_1fr_auto] lg:gap-x-[clamp(2.5rem,4.8vw,4.375rem)] lg:gap-y-5 lg:[grid-template-areas:'postcard_card'_'postcard_tet'_'ask_ask'] xl:grid-cols-[minmax(0,740fr)_minmax(20.5rem,430fr)] xl:grid-rows-[auto_auto_1fr] xl:gap-x-0 xl:gap-y-6 xl:[grid-template-areas:'postcard_card'_'postcard_ask'_'tet_ask']">
           <div className="min-w-0 [grid-area:postcard]">
             <Postcard emailDeliveryConfigured={emailDeliveryConfigured} />
           </div>
@@ -143,7 +143,7 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
           <div className="@container/card relative z-10 min-w-0 pt-6 [grid-area:card] lg:pt-5 xl:-ml-10">
             <BusinessCard bookingUrl={bookingUrl} />
           </div>
-          <div className="flex items-center justify-end gap-3 pr-1 [grid-area:tet] xl:self-start xl:justify-self-start xl:pt-10 xl:pl-6">
+          <div className="flex items-center justify-end gap-3 pr-1 [grid-area:tet] xl:self-start xl:justify-self-start xl:pt-4 xl:pl-6">
             <p className="font-serif text-[14px] text-fg-muted italic">{contactCopy.tet}</p>
             <Drawing name="banh-tet" className="h-[34px] w-[115px] shrink-0" />
           </div>
