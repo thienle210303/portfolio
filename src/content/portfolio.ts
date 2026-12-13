@@ -472,9 +472,9 @@ export const careerEntries = [
     impact: [
       "Re-engineered a major retailer's catalog scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero, plus hidden data the crawl never reached.",
       "Automated SKU retirement and recovery from merchant API signals, demand data and sales history: $13M GOV over 8 months.",
-      "Built a multi-agent LLM platform for API discovery, scraper generation and validation, supporting 240+ production scrapers across 80+ retailers in H2 2026.",
-      "Worked with engineering, integration and operations teams to onboard 80+ retailers in H2 2026: 30+ live, and many more connected as partners.",
-      "More than $11M GOV in 2026 from every merchant live on our scraping.",
+      "Built a multi-agent LLM platform for API discovery, scraper generation and validation, supporting 270+ production scrapers across 90+ retailers in H2 2026.",
+      "Worked with engineering, integration and operations teams to onboard 90+ retailers in H2 2026: 30+ live, and many more connected as partners.",
+      "More than $12M GOV in 2026 from every merchant live on our scraping.",
       "Brought every merchant a third-party vendor scraped in-house: 100% in-house scraping for 2027.",
       "40+ merchants and 20+ live integrations kept current on hours, holidays and location data.",
       "Reduced cancellations caused by stale hours and unreported closures.",
@@ -501,7 +501,7 @@ export const careerEntries = [
       bullets: [
         "Coverage 654 to 1,529 products, and failures 3.9% to zero.",
         "SKU retirement and recovery: $13M GOV in 8 months.",
-        "In H2 2026: 240+ production scrapers, and 80+ retailers onboarded with the team.",
+        "In H2 2026: 270+ production scrapers, and 90+ retailers onboarded with the team.",
         "Onboarded merchants from 2 to 25 a month.",
       ],
       figure: { kind: "before-after", caption: "One catalog scraper's runtime", before: { label: "17 hours", value: 1020 }, after: { label: "3 minutes", value: 3 } },
@@ -1201,7 +1201,7 @@ export const projects = [
 
   {
     id: "dd-scraper-platform",
-    title: "240 scrapers, all in-house",
+    title: "270 scrapers, all in-house",
     tagline:
       "Turning one-off collection scripts into a standardised delivery system — and taking a legacy scraper from 17 hours to 3 minutes along the way.",
     careerEntryId: "doordash",
@@ -1261,7 +1261,7 @@ export const projects = [
       {
         label: "Production scrapers delivered",
         before: "Built one by one",
-        after: "240+, on the multi-agent LLM platform I built",
+        after: "270+, on the multi-agent LLM platform I built",
         source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
       {
@@ -1273,13 +1273,13 @@ export const projects = [
       {
         label: "Retailers onboarded, with the team",
         before: "Vendor scraping",
-        after: "80+, 30+ live; 100% in-house for 2027",
+        after: "90+, 30+ live; 100% in-house for 2027",
         source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
       },
     ],
     proof: [
       "Re-engineered a legacy scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero.",
-      "In H2 2026, 240+ production scrapers built on the standard and its tooling, and 80+ retailers onboarded with the team, Adidas, AutoZone, Harbor Freight, Levi's and JCPenney among them.",
+      "In H2 2026, 270+ production scrapers built on the standard and its tooling, and 90+ retailers onboarded with the team, Adidas, AutoZone, Harbor Freight, Levi's and JCPenney among them.",
       "20+ live retailer integrations kept current on hours, holidays and location data.",
     ],
 
@@ -1310,11 +1310,11 @@ export const projects = [
       ],
     },
     showcase: {
-      big: "240+",
+      big: "270+",
       small: "scrapers",
       caption: "Adidas, AutoZone, Harbor Freight, Levi's, JCPenney and more.",
       figures: [
-        { kind: "count", caption: "240+ production scrapers in H2 2026, on the multi-agent LLM platform I built", total: 240, per: 10 },
+        { kind: "count", caption: "270+ production scrapers in H2 2026, on the multi-agent LLM platform I built", total: 270, per: 10 },
         {
           kind: "before-after",
           caption: "One legacy scraper's runtime, to scale",
@@ -1808,7 +1808,7 @@ export const skillCategories = [
       "Fuzzy matching",
     ],
     evidence:
-      "3M+ records at USC; 240+ scrapers and 80+ retailers at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
+      "3M+ records at USC; 270+ scrapers and 90+ retailers at DoorDash; Damerau–Levenshtein matching over 1M+ records at Schaeffler.",
   },
   {
     id: "ai",
