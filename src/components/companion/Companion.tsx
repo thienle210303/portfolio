@@ -59,6 +59,7 @@ import {
   initRide,
   ramp,
   REFERENCE_FRAME_MS,
+  MIN_STEP_MS,
   rideStep,
   trailBehind,
   detourAround,
@@ -994,8 +995,16 @@ function stepOffText(
 }
 
 function paint(node: HTMLElement | null, pos: Spot): void {
-  if (node) node.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+  if (!node) return;
+  const want = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+  // A still cat is painted every frame too; an unchanged write still costs a
+  // style pass. Compared with what was written, not read back (the browser
+  // reserializes it).
+  if (painted.get(node) === want && node.style.transform !== "") return;
+  painted.set(node, want);
+  node.style.transform = want;
 }
+const painted = new WeakMap<HTMLElement, string>();
 
 /**
  * The duet's speech bubble, clamped to the viewport: it sits at the speaking
@@ -2218,6 +2227,13 @@ export function Companion({ facts }: CompanionProps) {
     /** When `step` last ran, idle ticks included; 0 after `stop`. Only the
      *  tail's sway reads it — see `swayFrames` in `step`. */
     let lastStepAt = 0;
+    /** The scroll offset the last step saw: a step is only skipped
+     *  (`MIN_STEP_MS`) while it has not moved. */
+    let lastScrollX = 0;
+    let lastScrollY = 0;
+    /** Whether the last step was still riding: the ride settles for a while
+     *  after the scroll stops, and holds its clearances every frame of it. */
+    let rodeLastStep = false;
 
     const stop = () => {
       running = false;
@@ -2555,6 +2571,18 @@ export function Companion({ facts }: CompanionProps) {
     function step() {
       frameId = 0;
       if (!running) return;
+      if (
+        lastFrameAt !== 0 &&
+        !rodeLastStep &&
+        performance.now() - lastFrameAt < MIN_STEP_MS &&
+        window.scrollX === lastScrollX &&
+        window.scrollY === lastScrollY
+      ) {
+        frameId = requestAnimationFrame(step);
+        return;
+      }
+      lastScrollX = window.scrollX;
+      lastScrollY = window.scrollY;
       // `readScroll` runs after `step` in a frame, so mid-scroll the ground
       // would be one scroll step stale for every check below. `syncGround` is
       // absolute (live minus recorded offset), so doing it in both is safe.
@@ -2618,6 +2646,7 @@ export function Companion({ facts }: CompanionProps) {
        */
       rideRef.current ??= initRide(window.scrollX, window.scrollY);
       const ride = rideStep(rideRef.current, window.scrollX, window.scrollY, now);
+      rodeLastStep = ride.riding;
       if (ride.dx !== 0 || ride.dy !== 0) {
         grey.pos.x += ride.dx;
         grey.pos.y += ride.dy;

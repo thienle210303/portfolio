@@ -102,6 +102,17 @@ export const REFERENCE_FRAME_MS = 1000 / 60;
 export const MAX_FRAME_STEP = 3;
 
 /**
+ * The shortest gap between two steps while the page holds still. On a 120Hz
+ * or faster display the loop skips every other frame: every rate is already
+ * spent through `frameStep`, so the pace is the same, and each step it skips
+ * is a style write, a forced layout and a re-layering of the whole page.
+ * Under 90Hz nothing is skipped. A scroll, and the ride settling after it, is
+ * never throttled: the cats ride the page, and riding at half its rate would
+ * judder against it (and loosen the clearances the ride holds every frame).
+ */
+export const MIN_STEP_MS = 10;
+
+/**
  * How many reference frames `elapsedMs` is worth — the multiplier every rate
  * below is scaled by.
  *
