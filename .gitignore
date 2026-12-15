@@ -76,3 +76,6 @@ next-env.d.ts
 # the last e2e and perf runs, read by `pnpm colophon`
 /.e2e/
 /.perf/
+
+# Local screenshot dumps from design rounds
+/.claude/r24-shots/
