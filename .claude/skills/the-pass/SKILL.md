@@ -72,6 +72,7 @@ Record each as a narrow exception with a reason; never "fix" it.
 | Impeccable `nested-cards` on the business card's seal (`p.flex.h-[66px]`, `BusinessCard.tsx`) | My red name seal stamped on the card; a mark on paper, not a card in a card. The rule takes no value, so a page scan still lists it |
 | Hallmark 30a (`↗` / `→` as an icon) on links (`ChapterTags.tsx`, `ThisPage.tsx`, `HangingTags.tsx`) | A typed arrow after a link's words is the site's link mark, set in the text's own mono, `aria-hidden`; an external link also says "(opens in a new tab)" to assistive tech. Hallmark 26a on those files is noise: the ring is `*:focus-visible` in `globals.css` |
 | Impeccable `bounce-easing` `cubic-bezier(0.34, 1.56, 0.64, 1)` | The hung tags swing and overshoot like a pendulum; reduced motion has no swing. Recorded in `.impeccable/config.json` |
+| Impeccable `organic-clip-path` (15-vertex `polygon()` on `[data-manila][data-kind="next"]`, `globals.css`) | The Next skill tag is the unfinished one, torn along its foot (round 35); the tear is the object, not a blob. The rule takes no value, so a page scan still lists it |
 | Impeccable `codex-grid-background`, `repeating-stripes-gradient` | Graph paper (Work sheets) and ruled paper (library card, Diary, notepad): objects. Ignored for `globals.css` in `.impeccable/config.json`; a page scan still lists them, since these rules take no value |
 
 Exceptions: `npx impeccable ignores add-value <rule> <value> --file <path>
