@@ -570,7 +570,13 @@ export interface NowItem {
   readonly status: string;
   /** Two or three words, never a sentence. */
   readonly line: string;
+  /** Round 36: the ticket's role or stack, a few words: "Rust · Python". */
+  readonly role: string;
+  /** "YYYY-MM": when it started (the ticket's "Oct 2025 –"). */
+  readonly since: string;
   readonly link?: { readonly href: string; readonly label: string };
+  /** A shown case study's id: the ticket links to its sheet on Work. */
+  readonly project?: string;
 }
 export interface NowCopy {
   /** "YYYY-MM": when the list was last true (the chat's source line). */
@@ -583,6 +589,19 @@ export interface NowCopy {
 /** The Work section's and the case pages' authored lines (round 32). Not
  *  indexed by the chat. */
 export interface WorkCopy {
+  /** Round 36: Work opens with what I am doing now, tickets on the pass. */
+  readonly now: {
+    readonly heading: string;
+    readonly lead: string;
+    /** A ticket's number: "No. {n}". */
+    readonly no: string;
+    /** A ticket's link to its case study's sheet below. */
+    readonly see: string;
+    /** A ticket with nowhere to go yet. */
+    readonly none: string;
+    /** The hero receipt's back: its one link, down to the tickets. */
+    readonly pointer: string;
+  };
   readonly heading: string;
   /** Under the heading, in my italic: what pressing a sheet does. */
   readonly lead: string;

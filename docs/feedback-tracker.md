@@ -2501,3 +2501,13 @@ Thien asked for ideas to make readers say wow. I proposed proof over more scener
 | Round 35, `/` (skills on the oak, the year rail) | 216.0 KB | 216.0 KB | 40.5 KB | 115.1 KB | 0 | 2245 |
 
 JS at load on `/` is +0.8 KB on round 32's row (the sheet is server-rendered; the data rides in the page). The feasibility page is +1.6 KB on round 32's other case page, which is Run it. 0 skipped responses on both.
+
+## Round 36: on the pass now (2026-12-16)
+
+- **Work opens with what I am doing now** (`NowPass.tsx`): one kitchen order ticket per `now.items` entry under a steel rail (number, since when, name, role or stack, a few words, a status stamp, one link), Game Studio added as the fifth. The hero's receipt is five names; its back points to the tickets. Board: `design/round-36-now/`.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 36, `/` (on the pass now) | 216.3 KB | 216.3 KB | 40.9 KB | 114.7 KB | 0 | 2310 |
+
+JS at load on `/` is +0.3 KB on round 35's row (the tickets are server-rendered; the receipt lost its dot leaders and per-item links). 0 skipped responses.

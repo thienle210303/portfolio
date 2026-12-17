@@ -2,10 +2,9 @@
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Drawing } from "@/components/scenery/Drawing";
-import { ExternalLink } from "@/components/ui/ExternalLink";
 import { cn } from "@/lib/cn";
 import type { Chapter, ChapterId } from "@/lib/hero";
-import { NOW_ID } from "@/lib/now";
+import { NOW_ID, NOW_PASS_ID } from "@/lib/now";
 
 /**
  * Each tag tilts a little about the point where its string meets the line,
@@ -110,13 +109,11 @@ function Front({ kind, year, place, front, drawing, now }: { readonly kind: Chap
               actions off a 1024×768 screen). */}
           <span className="sr-only">{now.title}</span>
           <span data-receipt-items="" className="mt-1.5 block font-mono text-[length:var(--step--1)] leading-[1.3] @max-[10rem]/receipt:text-[length:var(--step--2)] @max-[10rem]/receipt:leading-[1.15] lg:text-[length:var(--step--2)]">
+            {/* Round 36: names only, one line each; the status and the rest
+                are on Work's tickets, where the back points. */}
             {now.items.map((item) => (
-              // On a narrow receipt (the laptop band's) the name takes its own
-              // line and the leader and status run under it, as a till slip does.
-              <span key={item.id} data-receipt-item="" className="flex flex-wrap items-baseline gap-x-1 py-0.5 @max-[10rem]/receipt:py-0">
-                <span className="font-bold whitespace-nowrap @max-[10rem]/receipt:basis-full">{item.name}</span>{" "}
-                <span aria-hidden="true" data-receipt-leader="" />
-                <span className="text-[length:var(--step--2)] tracking-[0.04em] whitespace-nowrap text-fg-muted uppercase">{item.status}</span>
+              <span key={item.id} data-receipt-item="" className="block py-0.5 font-bold whitespace-nowrap @max-[10rem]/receipt:py-0">
+                {item.name}
               </span>
             ))}
           </span>
@@ -208,25 +205,16 @@ export default function ChapterTags({
                       {line}
                       {" "}<span className="sr-only">(turn the tag back)</span>
                     </button>
-                    {/* The receipt's back links to what is on it (round 30); "Read
-                        this part" would open one of its four, DoorDash's page.
-                        Its height is the hero's: a taller back pushes the
-                        actions off a 1024×768 screen. */}
+                    {/* The receipt's back points down to Work's tickets (round 36),
+                        where each item has its own link; "Read this part" would
+                        open one of its five, DoorDash's page. */}
                     {now ? (
-                      now.items.flatMap((item, i, all) =>
-                        item.link ? (
-                          <ExternalLink
-                            key={item.id}
-                            href={item.link.href}
-                            className={cn(
-                              "-my-1.5 inline-flex min-h-11 items-center self-start font-mono text-[length:var(--step--1)] text-accent underline underline-offset-3",
-                              !all.slice(0, i).some((x) => x.link) && "mt-auto",
-                            )}
-                          >
-                            {item.name}, {item.link.label} <span aria-hidden="true">↗</span>
-                          </ExternalLink>
-                        ) : [],
-                      )
+                      <a
+                        href={`#${NOW_PASS_ID}`}
+                        className="mt-auto inline-flex min-h-11 items-center self-start font-mono text-[length:var(--step--1)] text-accent underline underline-offset-3"
+                      >
+                        {now.pointer} <span aria-hidden="true">&nbsp;↓</span>
+                      </a>
                     ) : (
                       <a href={href} className="mt-auto inline-flex min-h-11 items-center self-start font-semibold underline underline-offset-4">
                         Read this part

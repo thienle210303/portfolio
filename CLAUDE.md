@@ -175,8 +175,8 @@ library card, a receipt; two clothespinned to the line, two on strings; the
 `[data-chapter-paper]` in globals.css). Every front reads the same way (round
 30): the year first and top-left in one mono, the place, a few words
 (`hero.chapterFronts`), the drawing. The receipt is "2025 – now", what I am
-doing now: `now` as line items (name, dot leader, status), `#now` on its `li`,
-and on its back its own links (Wordification, Stocent) in place of "Read this
+doing now: `now` as its names, one a line, `#now` on its `li`, and on its back
+one link down to Work's tickets (`#work-now`, round 36) in place of "Read this
 part", because a front is a button. It is as wide as the others; where it is
 narrow an item breaks under its name. Its title is read aloud only. **The
 receipt must be no taller than its neighbours**: the hero is as tall as its
@@ -267,7 +267,12 @@ four bullets, a small chart drawn from `diary.figure`, a fun fact on a sticky
 note); the ones with little to say share a page, three at most. The tabs
 (All / Work / Study / Milestones) re-bind the book to one kind and recount the
 pages. The case studies are not in the Diary: the featured ones are Work, below),
-Work (`#work`, round 32, right after About: Thien, on text cards first drawn for
+Work (`#work`, round 32, right after About; since round 36 it opens with "On the
+pass now.", `NowPass.tsx`: one kitchen order ticket per `now.items` entry under
+a steel rail, number, since when, name, role or stack, a few words, a status
+stamp and one link, no figures; DoorDash leads, the full row on a phone and two
+columns from 640, and under 20rem of rail one ticket a row; "What I built."
+heads the case studies under it. Thien, on text cards first drawn for
 it, "I want to show case instead of bunch of text… Nobody is read it". Each
 `featured` project with a `showcase` is one sheet of computation paper (`bg-surface`,
 a binder clip, the pad's title block from its oak tag): a drawing computed from its

@@ -12,3 +12,6 @@ export function nowAsOfLabel(asOf: string = now.asOf): string {
 
 /** The receipt's fragment, "2025 – now" on the hero's line (round 30). */
 export const NOW_ID = "now";
+
+/** Work's tickets, on the pass now (round 36): where the receipt's back points. */
+export const NOW_PASS_ID = "work-now";

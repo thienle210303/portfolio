@@ -2,7 +2,7 @@
  * The hero's chapters and field tag, as data. Facts are read from the content
  * layer; the only authored words are `hero` in `src/content/portfolio.ts`.
  */
-import { careerEntries, companions, hero, now, origin, profile, socialLinks } from "@/content/portfolio";
+import { careerEntries, companions, hero, now, origin, profile, socialLinks, work } from "@/content/portfolio";
 import type { NowItem } from "@/types/portfolio";
 
 export type ChapterId = "origin" | "eastside-high" | "usc-degree" | "doordash";
@@ -18,8 +18,9 @@ export interface Chapter {
   readonly entryId: string | null;
   /** The receipt has no drawing: its height is the list's (round 30). */
   readonly drawing: "tag-rice" | "tag-flytrap" | "tag-book" | null;
-  /** The receipt only: what I am doing now, its title and line items. */
-  readonly now: { readonly title: string; readonly items: readonly NowItem[] } | null;
+  /** The receipt only: what I am doing now, its title, line items and the
+   *  back's pointer down to Work's tickets (round 36). */
+  readonly now: { readonly title: string; readonly items: readonly NowItem[]; readonly pointer: string } | null;
 }
 
 const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -87,7 +88,7 @@ export function buildChapters(): readonly Chapter[] {
       line: hero.chapterLines.doordash,
       entryId: doordash.id,
       drawing: null,
-      now: { title: now.label, items: now.items },
+      now: { title: now.label, items: now.items, pointer: work.now.pointer },
     },
   ];
 }

@@ -287,6 +287,14 @@ export const journey = {
 /** The Work section's and the case pages' words (round 32). Not indexed by the
  *  chat. The pages' part labels follow the type's own arc. */
 export const work = {
+  now: {
+    heading: "On the pass now.",
+    lead: "What I'm making. A ticket comes down when it ships.",
+    no: "No. {n}",
+    see: "See the work",
+    none: "No link yet",
+    pointer: "On the pass, in Work",
+  },
   heading: "What I built.",
   lead: "Press one to see how.",
   more: "See how it works",
@@ -351,22 +359,51 @@ export const now = {
   asOf: "2026-12",
   label: "What I'm doing now",
   items: [
-    { id: "doordash", name: "DoorDash", status: "scraping", line: "Retail data" },
+    {
+      id: "doordash",
+      name: "DoorDash",
+      status: "scraping",
+      line: "Retail data",
+      role: "Software Engineer · Web scraping",
+      since: "2025-10",
+      project: "dd-scraper-platform",
+    },
     {
       id: "wordification",
       name: "Wordification",
       status: "building",
       line: "Spelling game, continued",
-      link: { href: "https://wordification.scholastechnology.com", label: "site" },
+      role: "Software Engineer",
+      since: "2026-10",
+      link: { href: "https://wordification.scholastechnology.com", label: "Site" },
     },
     {
       id: "tradecorp",
       name: "TradeCorps",
       status: "testing",
       line: "AI trading agents",
+      role: "Rust · Python",
+      since: "2026-08",
       link: { href: "https://stocent.vercel.app", label: "Stocent" },
     },
-    { id: "3d-printing", name: "3D Product Studio", status: "prototyping", line: "AI 3D printing" },
+    {
+      id: "3d-printing",
+      name: "3D Studio",
+      status: "prototyping",
+      line: "AI 3D printing",
+      role: "Python · Rust · Blender",
+      since: "2026-11",
+      link: { href: "https://3dproductstudio.vercel.app", label: "Site" },
+    },
+    {
+      id: "game-studio",
+      name: "Game Studio",
+      status: "building",
+      line: "Cross-platform games",
+      role: "Godot · GDScript",
+      since: "2026-11",
+      link: { href: "https://thienle-games.vercel.app", label: "Site" },
+    },
   ],
 } satisfies NowCopy;
 
@@ -472,11 +509,11 @@ export const careerEntries = [
     impact: [
       "Re-engineered a major retailer's catalog scraper from HTML crawling to a direct API: runtime 17 hours to 3 minutes, coverage 654 to 1,529 products, failures 3.9% to zero, plus hidden data the crawl never reached.",
       "Automated SKU retirement and recovery: $12M+ GOV over 10 months.",
-      "Built a multi-agent AI scraping platform supporting 264 production scrapers across 88 retailers.",
-      "Launched 79 merchants with the team: 20K+ stores and 2M+ SKUs, including ABG, Adidas, AutoZone, Harbor Freight, Oniverse and Guitar Center.",
+      "Built a multi-agent AI scraping platform supporting 264 production scrapers across 88 retailers. It finds data sources, gets past bot checks, writes the code and validates it.",
+      "Launched 79 merchants with the team: 20K+ stores and 2M+ SKUs, including ABG, Adidas, AutoZone, Harbor Freight and Oniverse.",
       "Rebuilt Rural King's inventory pipeline: 10x the SKUs, 83% less runtime, 49% fewer requests and 7x the GOV overnight.",
-      "Built Databricks pipelines for 6K+ shipping-only SKUs in DoorDash's affiliate shipping program.",
-      "Unblocked $164K GOV by fixing image ingestion and automating image rehosting.",
+      "Built Best Buy's API integration, DoorDash's first affiliate shipping: $37K+ GOV.",
+      "Unblocked $164K+ GOV by fixing image ingestion and automating image rehosting.",
       "Brought every merchant a third-party vendor scraped in-house: 100% in-house scraping for 2027.",
       "40+ merchants and 20+ live integrations kept current on hours, holidays and location data.",
       "Reduced cancellations caused by stale hours and unreported closures.",
@@ -598,8 +635,8 @@ export const careerEntries = [
   },
   {
     // Round 18 date fix. `D:\Project\Portfolio-v2`'s own experience data
-    // records this role as starting August 2022; the résumé's "August 2023"
-    // is the later revision and the earlier one is right. The site was
+    // records this role as starting August 2022; the résumé said "August 2023"
+    // until December 2026, when it was corrected to August 2022 too. The site was
     // understating a year of research — and it is the year the CS switch
     // happened, which makes it the year the two halves of the story meet.
     id: "usc-scraping",
@@ -1315,7 +1352,7 @@ export const projects = [
     showcase: {
       big: "264",
       small: "scrapers",
-      caption: "Adidas, AutoZone, Harbor Freight, Guitar Center and more.",
+      caption: "Adidas, AutoZone, Harbor Freight, Oniverse and more.",
       figures: [
         { kind: "count", caption: "264 scrapers across 88 retailers · one dot for ten", total: 264, per: 10 },
         {

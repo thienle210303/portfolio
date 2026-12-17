@@ -323,7 +323,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
     query: "What did you build at DoorDash?",
     expect: [
       "Built an agent-driven onboarding workflow",
-      "Built Databricks pipelines for 6K+ shipping-only SKUs",
+      "Built Best Buy's API integration",
       "Re-engineered a major retailer's catalog scraper",
       "supporting 264 production scrapers across 88 retailers",
       "264 production scrapers built on the standard",

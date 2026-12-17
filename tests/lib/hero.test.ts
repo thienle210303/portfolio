@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildChapters, buildFieldTag, shortPlace } from "@/lib/hero";
 import { currentEntry } from "@/lib/content";
 import { buildDocuments } from "@/lib/answer-corpus";
-import { careerEntries, companions, hero, now, origin, profile } from "@/content/portfolio";
+import { careerEntries, companions, hero, now, origin, profile, work } from "@/content/portfolio";
 
 describe("hero chapters", () => {
   const chapters = buildChapters();
@@ -23,7 +23,7 @@ describe("hero chapters", () => {
 
   it("ends in what I am doing now: the receipt carries the list and its title", () => {
     expect(chapters.slice(0, 3).every((c) => c.now === null)).toBe(true);
-    expect(chapters[3].now).toEqual({ title: now.label, items: now.items });
+    expect(chapters[3].now).toEqual({ title: now.label, items: now.items, pointer: work.now.pointer });
   });
 
   it("takes the Taylors line from the entry's own headline", () => {

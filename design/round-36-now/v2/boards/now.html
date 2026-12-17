@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,768,1024,1440" />
+    <title>On the pass now</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 36 v1 (Thien, 2026-12-16: "for those current in stack … have it
+       * clearly more highlight on the page"). Work opens with what I am doing
+       * now: kitchen order tickets tucked under the pass's rail, the object the
+       * site is named for (a chef's pass holds the orders still being made; a
+       * ticket comes down when it ships). Five tickets, from `now.items`; the
+       * case studies follow under "What I built." unchanged.
+       */
+      .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 18px 0 8px; }
+
+      /* The rail: one steel bar per row of tickets, so a ticket never hangs
+         from nothing. Tickets tuck under it and hang a little crooked. */
+      .box { container: pass / inline-size; }
+      .pass { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 34px 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @media (width >= 40rem) { .pass { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 18px; } }
+      @media (width >= 80rem) { .pass { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+      .pass > li { position: relative; padding-top: 12px; }
+      /* The day job leads: the full row on a phone, two columns from 640, so no
+         row is left with one ticket; one of five from 1280. */
+      .pass > li:first-child { grid-column: 1 / -1; }
+      @media (width >= 40rem) { .pass > li:first-child { grid-column: span 2; } }
+      @media (width >= 80rem) { .pass > li:first-child { grid-column: auto; } }
+      /* v2, as built: under 20rem of rail (a 320 phone) one ticket a row. */
+      @container pass (width < 20rem) { .pass { grid-template-columns: minmax(0, 1fr); } }
+      .pass > li::before { /* the rail, run on across the gap to the next ticket */
+        content: ""; position: absolute; top: 0; left: -8px; right: -8px; height: 7px; border-radius: 4px;
+        background: linear-gradient(var(--rule-color), color-mix(in srgb, var(--fg-muted) 55%, transparent));
+        box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 20%, transparent);
+      }
+
+      .ticket { position: relative; display: grid; gap: 6px; align-content: start; min-height: 100%;
+        padding: 14px 14px 16px; background: var(--surface); color: var(--fg); rotate: var(--tilt, 0deg);
+        transform-origin: top center; box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--fg) 45%, transparent);
+        /* a till's torn foot */
+        mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+              conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
+      }
+      .ticket::before { /* the top tucked under the rail */
+        content: ""; position: absolute; inset: 0 0 auto; height: 8px;
+        background: color-mix(in srgb, var(--fg) 12%, transparent); }
+      .no { margin-top: 4px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; white-space: nowrap;
+        font: 700 11px / 1.2 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted);
+        padding-bottom: 6px; border-bottom: 1.5px dashed var(--rule-color); }
+      .name { margin: 2px 0 0; font: 650 var(--step-2) / 1.05 var(--font-sans); letter-spacing: var(--tracking-display); }
+      .role { margin: 0; font: 400 var(--step--1) / 1.3 var(--font-mono); color: var(--fg-muted); }
+      .what { margin: 0; font: italic 400 var(--step-0) / 1.3 var(--font-serif); }
+      .stamp { justify-self: start; margin-top: 6px; padding: 3px 7px 2px; border: 1.5px solid currentColor; border-radius: 2px;
+        font: 700 12px / 1.2 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; rotate: -2deg; }
+      .go { margin-top: 4px; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600;
+        color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+      .go.none { color: var(--fg-muted); text-decoration: none; font: 400 var(--step--1) / 1.3 var(--font-mono); }
+
+      .then { margin-top: 56px; }
+      .then .art { min-height: 70px; }
+
+      /* The hero's receipt, beside: the same five, names only, one line each. */
+      .receipt-wrap { margin-top: 64px; display: grid; gap: 22px; }
+      @media (width >= 64rem) { .receipt-wrap { grid-template-columns: 17rem 1fr; align-items: start; } }
+      .receipt { position: relative; padding: 14px 16px 18px; background: var(--surface); color: var(--fg); rotate: 1deg; max-width: 17rem;
+        font: 400 13px / 1.5 var(--font-mono);
+        mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+              conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x; }
+      .receipt .yr { font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin: 0 0 8px; }
+      .receipt ol { list-style: none; margin: 0; padding: 0; }
+      .receipt li { font-weight: 700; }
+      .receipt .back { margin: 10px 0 0; padding-top: 8px; border-top: 1.5px dashed var(--rule-color); color: var(--fg-muted); }
+      .why { margin: 0; font: 400 var(--step--1) / 1.5 var(--font-mono); color: var(--fg-muted); max-width: 40rem; }
+      .why b { color: var(--fg); }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 36 · v2 · as built</p>
+        <div class="head" style="position: relative">
+          <span class="pin" style="top: -8px; left: -12px">1</span>
+          <h2 class="chapter">On the pass now.</h2>
+          <p class="aside">What I'm making. A ticket comes down when it ships.</p>
+        </div>
+
+        <div class="box"><ul class="pass" aria-label="What I'm doing now">
+          <li>
+            <article class="ticket" data-paper style="--tilt: -0.8deg">
+              <span class="pin" style="top: 10px; right: -10px">2</span>
+              <p class="no"><span>No. 01</span><span>Oct 2025 –</span></p>
+              <h3 class="name">DoorDash</h3>
+              <p class="role">Software Engineer · Web scraping</p>
+              <p class="what">Retail data</p>
+              <span class="stamp">Scraping</span>
+              <a class="go" href="#">See the work ↓</a>
+            </article>
+          </li>
+          <li>
+            <article class="ticket" data-paper style="--tilt: 0.6deg">
+              <p class="no"><span>No. 02</span><span>Oct 2026 –</span></p>
+              <h3 class="name">Wordification</h3>
+              <p class="role">Software Engineer</p>
+              <p class="what">Spelling game, continued</p>
+              <span class="stamp">Building</span>
+              <a class="go" href="#">Site ↗</a>
+            </article>
+          </li>
+          <li>
+            <article class="ticket" data-paper style="--tilt: -0.4deg">
+              <p class="no"><span>No. 03</span><span>Aug 2026 –</span></p>
+              <h3 class="name">TradeCorps</h3>
+              <p class="role">Rust · Python</p>
+              <p class="what">AI trading agents</p>
+              <span class="stamp">Testing</span>
+              <a class="go" href="#">Stocent ↗</a>
+            </article>
+          </li>
+          <li>
+            <article class="ticket" data-paper style="--tilt: 0.9deg">
+              <span class="pin" style="top: 10px; right: -10px">3</span>
+              <p class="no"><span>No. 04</span><span>Nov 2026 –</span></p>
+              <h3 class="name">3D Product Studio</h3>
+              <p class="role">Python · Rust · Blender</p>
+              <p class="what">AI 3D printing</p>
+              <span class="stamp">Prototyping</span>
+              <span class="go none">No link yet</span>
+            </article>
+          </li>
+          <li>
+            <article class="ticket" data-paper style="--tilt: -0.6deg">
+              <p class="no"><span>No. 05</span><span>Nov 2026 –</span></p>
+              <h3 class="name">Game Studio</h3>
+              <p class="role">Godot · GDScript</p>
+              <p class="what">Cross-platform games</p>
+              <span class="stamp">Building</span>
+              <span class="go none">No link yet</span>
+            </article>
+          </li>
+        </ul></div>
+
+        <div class="then" style="position: relative">
+          <span class="pin" style="top: -10px; left: -12px">4</span>
+          <div class="head"><h2 class="chapter" style="font-size: var(--step-3)">What I built.</h2><p class="aside">Press one to see how.</p></div>
+          <div class="art">The five case-study sheets, unchanged (as built)</div>
+        </div>
+
+        <div class="receipt-wrap">
+          <div class="receipt" data-paper style="position: relative">
+            <span class="pin" style="top: -10px; right: -10px">5</span>
+            <p class="yr">2025 – now</p>
+            <ol>
+              <li>DoorDash</li>
+              <li>Wordification</li>
+              <li>TradeCorps</li>
+              <li>3D Product Studio</li>
+              <li>Game Studio</li>
+            </ol>
+            <p class="back">Back: "On the pass, in Work ↓"</p>
+          </div>
+          <div class="why">
+            <p><b>1</b> Work's first heading. "What I built." moves down to the case studies; the nav's Work stop lands here.</p>
+            <p><b>2</b> One ticket per thing I'm doing now: number, since when, name, role or stack, a few words, a status stamp, one link. No figures (they live on the sheets below).</p>
+            <p><b>3</b> (v2) Under 20rem of rail, one ticket a row, so no name is cut; a narrow ticket puts its date under its number. Five across from 1280. Below, DoorDash leads: two columns beside Wordification from 640, then three; on a phone the full row, then two by two. Every row of tickets has its own rail.</p>
+            <p><b>4</b> The case studies, unchanged, under their own heading.</p>
+            <p><b>5</b> The hero's receipt keeps its place on the line but drops the status words: five names, one line each, so it is <i>shorter</i> than today's eight lines. Its back points here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { careerEntries, hero, now, profile } from "../src/content/portfolio";
+import { careerEntries, hero, profile } from "../src/content/portfolio";
 import { buildFieldTag } from "../src/lib/hero";
 import { oncePerEngine } from "./once";
 
@@ -185,8 +185,8 @@ test.describe("hero", () => {
           link: el.tagName === "A",
         }));
       });
-      // The line and "Read this part"; the receipt's back has the line and its own links (round 30).
-      expect(boxes).toHaveLength(i === 3 ? 1 + now.items.filter((item) => item.link).length : 2);
+      // The line and "Read this part"; the receipt's back, the line and its pointer to Work (round 36).
+      expect(boxes).toHaveLength(2);
       for (const b of boxes) {
         if (b.link) expect(b.tall, `${b.name}: a 44px target`).toBeGreaterThanOrEqual(44);
         expect(b.parent, b.name).toBe(true);

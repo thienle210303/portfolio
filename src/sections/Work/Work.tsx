@@ -5,9 +5,11 @@ import { work } from "@/content/portfolio";
 import { SHOWN, shownPlace, workHref, type ShownProject } from "@/lib/showcase";
 import { caseStudyAnchorId } from "@/sections/CareerTree/anchors";
 import { ShowDrawing, ShowFigureView } from "./Exhibit";
+import NowPass from "./NowPass";
 import ThisPage from "./ThisPage";
 
 const HEADING_ID = "work-heading";
+const BUILT_ID = "work-built-heading";
 
 /** Each sheet lies a little crooked, never the same way twice (like the
  *  oak's `TAG_LOOKS`: authored, not random). */
@@ -27,10 +29,20 @@ const TILTS = ["-0.5deg", "0.6deg", "0.4deg", "-0.7deg"] as const;
 export default function Work() {
   return (
     <Section id="work" labelledBy={HEADING_ID} tone="base" className="relative">
-      <SectionHeading id={HEADING_ID} size="chapter" lead={<span className="font-serif italic">{work.lead}</span>}>
-        {work.heading}
+      {/* Round 36: what I am doing now opens the section; the case studies
+          follow under their own heading. */}
+      <SectionHeading id={HEADING_ID} size="chapter" lead={<span className="font-serif italic">{work.now.lead}</span>}>
+        {work.now.heading}
       </SectionHeading>
-      <ul className="work-sheets mt-10 lg:mt-12">
+      <NowPass headingId={HEADING_ID} />
+      <h2
+        id={BUILT_ID}
+        className="mt-20 font-display text-[length:var(--step-3)] leading-[1.15] font-semibold tracking-(--tracking-display) text-fg lg:mt-24"
+      >
+        {work.heading}
+      </h2>
+      <p className="mt-3 font-serif text-[length:var(--step-1)] leading-relaxed text-fg-muted italic">{work.lead}</p>
+      <ul aria-labelledby={BUILT_ID} className="work-sheets mt-10 lg:mt-12">
         {SHOWN.map((project, i) => (
           // The id is on the untilted item, not the tilted sheet: a browser lands
           // a fragment on the box it sees, and Safari sees the tilted one.

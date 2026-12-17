@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import ChapterTags from "@/sections/Hero/ChapterTags";
 import { buildChapters } from "@/lib/hero";
 import { hero, now } from "@/content/portfolio";
-import { NOW_ID } from "@/lib/now";
+import { NOW_ID, NOW_PASS_ID } from "@/lib/now";
 
 const HREFS = ["#tree", "#journey-entry-eastside-high", "#journey-entry-usc-degree", "#journey-entry-doordash"];
 const NAMES = [/^2003\s+Kiên Giang/, /^Dec 2018\s+Taylors/, /^2021\s+USC/, /^2025 – now\s+What I'm doing now/];
@@ -132,16 +132,16 @@ describe("ChapterTags", () => {
     }
   });
 
-  it("the receipt is what I am doing now: #now, the list as line items, its links on the back", async () => {
+  it("the receipt is what I am doing now: #now, the names one a line, its back pointing to Work's tickets", async () => {
     const user = userEvent.setup();
     const { tag } = setup();
     const { li, front, back } = tag(3);
     expect(li).toHaveAttribute("id", NOW_ID);
     const rows = Array.from(front.querySelectorAll("[data-receipt-item]"));
-    expect(rows.map((r) => r.textContent!.replace(/\s+/g, " ").trim())).toEqual(now.items.map((i) => `${i.name} ${i.status}`));
+    expect(rows.map((r) => r.textContent!.replace(/\s+/g, " ").trim())).toEqual(now.items.map((i) => i.name));
     expect(front.querySelector("a")).toBeNull();
     await user.click(front);
-    const links = within(back).getAllByRole("link").filter((a) => a.getAttribute("target") === "_blank");
-    expect(links.map((a) => a.getAttribute("href"))).toEqual(now.items.flatMap((i) => (i.link ? [i.link.href] : [])));
+    const links = within(back).getAllByRole("link");
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([`#${NOW_PASS_ID}`]);
   });
 });
