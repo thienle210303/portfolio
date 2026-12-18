@@ -15,3 +15,19 @@ export const NOW_ID = "now";
 
 /** Work's tickets, on the pass now (round 36): where the receipt's back points. */
 export const NOW_PASS_ID = "work-now";
+
+/** Round 37 (Thien: "distinguished between each current work"): a receipt
+ *  line's status as a till prints it, short enough to share the line with the
+ *  name at 150px of paper. The full word is read aloud. */
+const TILL_CODES: Readonly<Record<string, string>> = {
+  scraping: "SCRAPE",
+  building: "BUILD",
+  testing: "TEST",
+  prototyping: "PROTO",
+};
+
+export function tillCode(status: string): string {
+  const code = TILL_CODES[status];
+  if (!code) throw new Error(`now: no till code for status "${status}"`);
+  return code;
+}

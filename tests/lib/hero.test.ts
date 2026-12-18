@@ -10,7 +10,7 @@ describe("hero chapters", () => {
   it("are the four stops, in order", () => {
     expect(chapters.map((c) => c.id)).toEqual(["origin", "eastside-high", "usc-degree", "doordash"]);
     expect(chapters.map((c) => c.year)).toEqual(["2003", "Dec 2018", "2021", "2025 – now"]);
-    expect(chapters.map((c) => c.place)).toEqual(["Kiên Giang", "Taylors", "USC", "DoorDash"]);
+    expect(chapters.map((c) => c.place)).toEqual(["Việt Nam", "Taylors", "USC", "DoorDash"]);
     expect(chapters.map((c) => c.drawing)).toEqual(["tag-rice", "tag-flytrap", "tag-book", null]);
     expect(chapters.map((c) => c.front)).toEqual([
       hero.chapterFronts.origin,

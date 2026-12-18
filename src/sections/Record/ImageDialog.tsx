@@ -26,6 +26,7 @@ export function ImageDialog({
   meta,
   image,
   className,
+  level = 4,
   children,
 }: {
   readonly id: string;
@@ -33,9 +34,12 @@ export function ImageDialog({
   readonly meta: string;
   readonly image: RecordImage;
   readonly className?: string;
+  /** The dialog title's heading level: 4 on a Diary page, 3 under a section's h2 (round 37). */
+  readonly level?: 3 | 4;
   /** The button's face. Its text is the button's name. */
   readonly children: ReactNode;
 }) {
+  const Title = level === 3 ? "h3" : "h4";
   return (
     <>
       <button type="button" aria-haspopup="dialog" data-image-dialog={id} className={className} {...invoke(id, "show-modal")}>
@@ -49,9 +53,9 @@ export function ImageDialog({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h4 id={`${id}-title`} className="font-display text-[length:var(--step-1)] font-semibold leading-snug">
+            <Title id={`${id}-title`} className="font-display text-[length:var(--step-1)] font-semibold leading-snug">
               {title}
-            </h4>
+            </Title>
             <p className="mt-1 font-mono text-[length:var(--step--1)] text-fg-muted">{meta}</p>
           </div>
           <button

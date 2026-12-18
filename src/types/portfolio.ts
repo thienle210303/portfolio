@@ -501,6 +501,13 @@ export interface RecordCopy {
   readonly pressed: { readonly heading: string; readonly lead: string; readonly slice: string };
   readonly contents: { readonly heading: string; readonly note: string };
   readonly certificates: string;
+  /** Round 37: the album section's words (`#certificates`). */
+  readonly album: {
+    readonly heading: string;
+    readonly lead: string;
+    /** The Diary's stamps page's link up to the album. */
+    readonly link: string;
+  };
   /** The sticky note's label. */
   readonly funFactLabel: string;
   /** The book's accessible name, and the index tabs'. */

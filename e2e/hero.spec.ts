@@ -9,7 +9,7 @@ import { oncePerEngine } from "./once";
 
 const WIDE = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
-const PLACES = ["Kiên Giang", "Taylors", "USC", "DoorDash"];
+const PLACES = ["Việt Nam", "Taylors", "USC", "DoorDash"];
 const PRIMARY = "See what I've built";
 // The test server runs without BOOKING_URL, so the quiet action names the postcard.
 const QUIET = "Send me a postcard";
@@ -69,7 +69,7 @@ test.describe("hero", () => {
 
   test("the tags turn over, one at a time", async ({ page }) => {
     await open(page);
-    const kien = front(page, "Kiên Giang");
+    const kien = front(page, "Việt Nam");
     await kien.click();
     await expect(kien).toHaveAttribute("aria-expanded", "true");
     await expect(back(page, 0).getByText("Where I start")).toBeVisible();
@@ -77,7 +77,7 @@ test.describe("hero", () => {
     await expect(read).toBeVisible();
     await expect(read).toHaveAttribute("href", "#tree");
 
-    // Kiên Giang's front is inert while it is open; DoorDash's is not.
+    // Việt Nam's front is inert while it is open; DoorDash's is not.
     await front(page, "DoorDash").click();
     await expect(kien).toHaveAttribute("aria-expanded", "false");
     await expect(page.locator("#about").getByRole("button", { expanded: true })).toHaveCount(1);
@@ -104,7 +104,7 @@ test.describe("hero", () => {
   }) => {
     test.fixme(browserName === "webkit", "WebKit on macOS moves Tab to links only with Option+Tab (Full Keyboard Access off)");
     await open(page);
-    await front(page, "Kiên Giang").click();
+    await front(page, "Việt Nam").click();
     await expect.poll(() => focused(page)).toContain(hero.chapterLines.origin);
     await page.keyboard.press("Tab");
     expect(await focused(page)).toBe("Read this part");
@@ -118,7 +118,7 @@ test.describe("hero", () => {
 
   test("after a turn, the focused element has a box and is visible", async ({ page }) => {
     await open(page);
-    const kien = front(page, "Kiên Giang");
+    const kien = front(page, "Việt Nam");
     await kien.click();
     await page.waitForTimeout(1000); // the turn (--dur-settle) finishes
     const opened = await page.evaluate(() => {
@@ -144,7 +144,7 @@ test.describe("hero", () => {
   test("the switch path: Enter on another front opens it and closes the first", async ({ page, browserName }) => {
     test.fixme(browserName === "webkit", "WebKit on macOS moves Tab to links only with Option+Tab (Full Keyboard Access off)");
     await open(page);
-    const kien = front(page, "Kiên Giang");
+    const kien = front(page, "Việt Nam");
     await kien.click();
     await expect.poll(() => focused(page)).toContain(hero.chapterLines.origin);
     for (let i = 0; i < 4; i++) await page.keyboard.press("Tab"); // Read this part, Taylors, USC, DoorDash
@@ -156,7 +156,7 @@ test.describe("hero", () => {
 
   test("Escape outside the open tag does nothing", async ({ page }) => {
     await open(page);
-    const kien = front(page, "Kiên Giang");
+    const kien = front(page, "Việt Nam");
     await kien.click();
     await page.getByRole("link", { name: PRIMARY }).focus();
     await page.keyboard.press("Escape");
@@ -394,7 +394,7 @@ test.describe("hero", () => {
   /** What holds at every width below 1024, whatever the band's arrangement. */
   function expectYard(m: YardShape, passOf: readonly number[]) {
     // DOM order is reading order: my words, the hint, 2003 → 2025, my field tag.
-    expect(m.order.map((o) => o.replace(/^[\s\S]*?(Kiên Giang|Taylors|USC|DoorDash)[\s\S]*$/, "$1"))).toEqual([
+    expect(m.order.map((o) => o.replace(/^[\s\S]*?(Việt Nam|Taylors|USC|DoorDash)[\s\S]*$/, "$1"))).toEqual([
       "h1",
       "intro",
       "meta-actions",
@@ -676,7 +676,7 @@ test.describe("hero", () => {
 
   test("print with a tag open shows only the fronts", async ({ page }) => {
     await open(page);
-    await front(page, "Kiên Giang").click();
+    await front(page, "Việt Nam").click();
     await page.emulateMedia({ media: "print" });
     for (let i = 0; i < PLACES.length; i++) {
       await expect(back(page, i)).toBeHidden();

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,768,1024,1440" />
+    <title>Receipt and certificates</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 37 v1 (Thien, 2026-12-17).
+       * A: "the 2025-Now I would make that more interesting and distinguished
+       *    between each current work" → each item a receipt line, its status
+       *    where a price goes. Same five lines, so no taller.
+       * B: "I previously have certificates and stuff, could we have a page" →
+       *    /certificates, a stamp album; the Diary's stamps page links to it.
+       */
+      .row { display: grid; gap: 28px; margin-top: 22px; }
+      @media (width >= 64rem) { .row { grid-template-columns: auto 1fr; align-items: start; } }
+      .why { margin: 0; font: 400 var(--step--1) / 1.5 var(--font-mono); color: var(--fg-muted); max-width: 40rem; }
+      .why b { color: var(--fg); }
+
+      /* ---- A: the receipt ------------------------------------------------ */
+      .pair { display: flex; flex-wrap: wrap; gap: 28px; align-items: start; }
+      .neighbour { width: 15rem; height: 22rem; }
+      .receipt { position: relative; width: 9.5rem; padding: 18px 18px 22px; background: var(--surface); color: var(--fg); rotate: 1deg;
+        font: 400 12.9px / 1.45 var(--font-mono); padding-inline: 14px;
+        mask: linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
+              conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x; }
+      .receipt.narrow { width: 7.625rem; }
+      .receipt .yr { font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; margin: 0 0 10px; color: var(--fg-muted); }
+      .receipt ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+      .receipt li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 4px; line-height: 1.1; }
+      .receipt li + li + li { border-top: 1px dotted var(--rule-color); }
+      .receipt .st { margin-left: auto; }
+      .receipt .n { color: var(--fg-muted); font-size: 11px; }
+      .receipt .nm { font-weight: 700; }
+      .receipt .lead { flex: 1 1 1rem; min-width: 1rem; border-bottom: 1.5px dotted var(--rule-color); translate: 0 -4px; }
+      .receipt .st { font-size: 11px; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted); }
+      /* The day job: set apart like the first line of a ticket, ruled under. */
+      .receipt li.job { padding-bottom: 7px; border-bottom: 1.5px dashed var(--rule-color); }
+      .receipt li.job .nm { font-size: 15px; }
+      .receipt li.job .st { color: var(--fg); border: 1.5px solid currentColor; padding: 1px 5px 0; rotate: -3deg; }
+      /* Narrow (below 1280): the leader goes, the status drops under its name,
+         indented, so a line is two short lines but still no taller than the
+         boarding stub beside it. */
+      .receipt.narrow li + li + li { border-top: 0; }
+      .receipt .foot { margin: 12px 0 0; padding-top: 8px; border-top: 1.5px dashed var(--rule-color);
+        display: flex; justify-content: space-between; font-weight: 700; letter-spacing: var(--tracking-caps); text-transform: uppercase; font-size: 11px; color: var(--fg-muted); }
+
+      /* ---- B: the album -------------------------------------------------- */
+      .album { margin-top: 18px; padding: 26px 22px 34px; background: var(--surface); color: var(--fg); border-radius: 3px;
+        box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--fg) 55%, transparent); container: album / inline-size; }
+      .album h3 { margin: 0; font: 650 var(--step-3) / 1.05 var(--font-sans); letter-spacing: var(--tracking-display); }
+      .album .sub { margin: 6px 0 0; font: italic 400 var(--step-0) / 1.3 var(--font-serif); color: var(--fg-muted); }
+      .album h4 { margin: 28px 0 12px; font: 700 12px / 1.2 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted);
+        display: flex; gap: 10px; align-items: center; }
+      .album h4::after { content: ""; flex: 1; border-bottom: 1.5px dashed var(--rule-color); }
+      .sheet { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      @container album (width >= 36rem) { .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @container album (width >= 60rem) { .sheet { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .sheet li { display: grid; gap: 6px; justify-items: center; text-align: center; }
+      /* A stamp under a glassine hinge: perforated edge, drawing, short name. */
+      .stamp { position: relative; width: 100%; max-width: 9rem; aspect-ratio: 4 / 5; display: grid; place-items: center; padding: 12px;
+        background: var(--surface); border: 1.5px solid var(--fg-muted); rotate: var(--t, 0deg);
+        outline: 6px dotted var(--surface); outline-offset: -3px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fg) 8%, transparent); }
+      .stamp::before { content: ""; position: absolute; top: -9px; left: 50%; translate: -50% 0; width: 46%; height: 16px;
+        background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent); }
+      .stamp .ink { font: 400 11px / 1.2 var(--font-mono); color: var(--fg-muted); }
+      .stamp .short { position: absolute; bottom: 8px; left: 0; right: 0; font: 700 11px / 1 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+      .stamp.blank { border-style: dashed; box-shadow: none; outline: none; }
+      .stamp.blank::before { display: none; }
+      .cap { margin: 0; font: 600 var(--step--1) / 1.25 var(--font-sans); }
+      .cap small { display: block; font: 400 11px / 1.4 var(--font-mono); color: var(--fg-muted); }
+      .back { display: inline-flex; min-height: 44px; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
+      .phone { max-width: 390px; }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 37 · v2 · A — the receipt, as built</p>
+        <h2 class="chapter">2025 – now, till lines.</h2>
+
+        <div class="row">
+          <div class="pair">
+            <div class="art neighbour">USC library card (as built), for height</div>
+            <div class="receipt" data-paper>
+              <span class="pin" style="top: -10px; right: -10px">1</span>
+              <p class="yr">2025 – now</p>
+              <ol>
+                <li class="job"><span class="nm">DoorDash</span><span class="st">SCRAPE</span></li>
+                <li><span class="nm">Wordification</span><span class="st">BUILD</span></li>
+                <li><span class="nm">TradeCorps</span><span class="st">TEST</span></li>
+                <li><span class="nm">3D Studio</span><span class="st">PROTO</span></li>
+                <li><span class="nm">Game Studio</span><span class="st">BUILD</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="why">
+            <p><b>1</b> As built: the receipt is as wide as its neighbours (about 150px, since round 36), so each line is a name and its status as a till code (BUILD, TEST, PROTO, SCRAPE; the full word read aloud). No numbers, leader or foot. A name too long to share the line (Wordification) puts its code under it, flush right, and faint dotted rules part the lines so a code never reads as the next line's.</p>
+            <p>DoorDash, the day job, is a size up, ruled off under, its code boxed like a stamp. Never taller than the stub or the library card beside it at the nine widths.</p>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 40px">
+          <div class="pair">
+            <div class="receipt narrow" data-paper>
+              <span class="pin" style="top: -10px; right: -10px">2</span>
+              <p class="yr">2025 – now</p>
+              <ol>
+                <li class="job"><span class="nm">DoorDash</span><span class="st">SCRAPE</span></li>
+                <li><span class="nm">Wordification</span><span class="st">BUILD</span></li>
+                <li><span class="nm">TradeCorps</span><span class="st">TEST</span></li>
+                <li><span class="nm">3D Studio</span><span class="st">PROTO</span></li>
+                <li><span class="nm">Game Studio</span><span class="st">BUILD</span></li>
+              </ol>
+            </div>
+          </div>
+          <div class="why">
+            <p><b>2</b> On the narrowest paper (a 320 phone) every code drops under its name, so the rules go; the pattern is the same on every line.</p>
+            <p>The back is unchanged: one link down to Work's tickets.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 37 · v2 · B — /certificates, as built</p>
+        <h2 class="chapter">A stamp album, on the home page.</h2>
+
+        <div class="row">
+          <div>
+            <p class="why" style="margin-bottom:8px">Header from 1024: … Contact ☀ · <b>Résumé</b> PDF · <b>Certificates</b> · Let's talk</p>
+            <div class="album" data-paper>
+              <span class="pin" style="top: 12px; right: 12px">3</span>
+              <h3>Stamps I've collected.</h3>
+              <p class="sub">Certificates and awards, each under a hinge. Press one to see the real thing.</p>
+
+              <h4>Certificates · 5</h4>
+              <ul class="sheet">
+                <li><div class="stamp" style="--t:-1.5deg"><span class="ink">[stamp-bank]</span><span class="short">JPMorgan</span></div><p class="cap">Software Engineering Virtual Experience<small>via Forage · Feb 2023</small></p></li>
+                <li><div class="stamp" style="--t:1deg"><span class="ink">[stamp-card]</span><span class="short">Visa</span></div><p class="cap">Token Service Technology<small>via Forage · Feb 2023</small></p></li>
+                <li><div class="stamp" style="--t:-0.5deg"><span class="ink">[stamp-code]</span><span class="short">HKUST</span></div><p class="cap">Software Engineering Specialization<small>via Coursera · Jun 2023</small></p></li>
+                <li><div class="stamp" style="--t:1.5deg"><span class="ink">[stamp-cart]</span><span class="short">Walmart</span></div><p class="cap">Advanced Software Engineering<small>via Forage · Feb 2024</small></p></li>
+                <li><div class="stamp blank"><span class="ink">no scan yet</span><span class="short">AT&amp;T</span></div><p class="cap">Technology Academy<small>AT&amp;T</small></p></li>
+              </ul>
+
+              <span class="pin" style="position: relative; display: inline-block; margin-top: 18px">4</span>
+              <h4>Awards · 4</h4>
+              <ul class="sheet">
+                <li><div class="stamp" style="--t:1deg"><span class="ink">[award scan]</span><span class="short">Best Design</span></div><p class="cap">CockyHacks, ACM@USC<small>Apr 2024</small></p></li>
+                <li><div class="stamp" style="--t:-1deg"><span class="ink">[award scan]</span><span class="short">2nd Place</span></div><p class="cap">Code to Give, Morgan Stanley<small>Apr 2023</small></p></li>
+                <li><div class="stamp blank"><span class="ink">no scan</span><span class="short">Magellan</span></div><p class="cap">Magellan Research Award — TRIO<small>USC · 2024 – 2025</small></p></li>
+                <li><div class="stamp blank"><span class="ink">no scan</span><span class="short">Dean's List</span></div><p class="cap">Dean's List<small>USC · 2021 – 2025</small></p></li>
+              </ul>
+            </div>
+          </div>
+          <div class="why">
+            <p><b>3</b> As built: a section of the home page right after Work, <code>#certificates</code> (Thien: "This is achievement, nothing to hide!"). Every entry in <code>certifications</code> and <code>achievements</code>; a stamp with a scan opens it in the Diary's own dialog, one without is a dashed empty mount, not a button. A taped Certificates slip beside the Résumé from 1024, and in the phone menu.</p>
+            <p><b>4</b> Two sheets, Certificates then Awards, counts computed. As built: scans first, then the empty mounts; five a row from 960px of album, four from 704, three from 576, two on a phone. An award with a scan carries the podium drawing.</p>
+            <p>The Diary keeps its stamps page; under the stamps, "The whole album ↑" links up to it. Not a nav stop (the nav is the five sections it was).</p>
+            <p><b>To add:</b> send me any certificate files you have (the old site's folder is not on this Mac) and the AT&amp;T scan if there is one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

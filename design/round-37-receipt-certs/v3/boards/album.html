@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,1024,1440" />
+    <title>Certificates, pinned up</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 37 v3 (Thien, 2026-12-17, on v2 as built: "It looks dog shit").
+       * What was wrong: a big flat white box under Work's big sheet; stamps that
+       * hid the real certificate behind a small icon; three empty mounts.
+       * Now: no box. The six real scans are prints taped straight onto the
+       * sky, each its own paper, a little crooked, at its own shape. The three
+       * with no scan are not empty frames: they are rosette ribbons on a short
+       * line under the prints, text only.
+       */
+      .head { margin: 18px 0 0; }
+      .head .chapter { font-size: var(--step-chapter, clamp(2rem, 1.4rem + 3vw, 3.5rem)); }
+      .wall { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 44px 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; container: wall / inline-size; }
+      @media (width >= 48rem) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .wall > li { display: grid; gap: 10px; justify-items: start; }
+      .wall > li:nth-child(3n + 2) { margin-top: 26px; }   /* not a grid of tiles: the rows step */
+      .print { position: relative; display: block; width: 100%; padding: 8px 8px 8px; background: var(--surface);
+        rotate: var(--t, 0deg); box-shadow: 0 10px 20px -12px color-mix(in srgb, #000 70%, transparent); }
+      .print img { display: block; width: 100%; height: auto; filter: saturate(0.85); }
+      .print::before { /* washi tape across the top edge */
+        content: ""; position: absolute; top: -10px; left: 50%; width: 38%; height: 20px; translate: -50% 0; rotate: var(--tape, -3deg);
+        background: color-mix(in srgb, var(--twine, #b8a27a) 55%, transparent); }
+      .award .print { outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); outline-offset: -6px; }
+      .cap { margin: 0; padding-left: 2px; }
+      .cap b { display: block; font: 650 var(--step-0) / 1.15 var(--font-sans); color: var(--fg); }
+      .cap span { display: block; margin-top: 3px; font: 400 var(--step--1) / 1.35 var(--font-mono); color: var(--fg-muted); }
+      .cap .kind { display: inline-block; margin-right: 6px; padding: 1px 5px 0; border: 1.5px solid currentColor; font: 700 11px / 1.3 var(--font-mono);
+        letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--accent); }
+
+      /* The ones with no scan: rosettes on a short line, words only. */
+      .ribbons { margin: 56px 0 0; display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: start; list-style: none; padding: 0; }
+      .ribbons > li { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; max-width: 18rem; }
+      .rosette { width: 44px; height: 58px; position: relative; }
+      .rosette::before { content: ""; position: absolute; inset: 0 0 14px; border-radius: 50%; background: var(--surface);
+        box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px var(--accent); }
+      .rosette::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 22px; background: var(--accent);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%); }
+      .ribbons b { display: block; font: 650 var(--step-0) / 1.15 var(--font-sans); }
+      .ribbons span { display: block; font: 400 var(--step--1) / 1.35 var(--font-mono); color: var(--fg-muted); }
+
+      .why { margin: 48px 0 0; font: 400 var(--step--1) / 1.55 var(--font-mono); color: var(--fg-muted); max-width: 44rem; }
+      .why b { color: var(--fg); }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 37 · v3 · the album, redrawn</p>
+        <div class="head" style="position: relative">
+          <span class="pin" style="top: -6px; left: -14px">1</span>
+          <h2 class="chapter">Stamps I've collected.</h2>
+          <p class="aside">The real ones. Press one to read it.</p>
+        </div>
+
+        <ul class="wall">
+          <li><span class="print" data-paper style="--t:-1.6deg"><img src="img/jpmorgan.jpg" alt="" /></span>
+            <p class="cap"><b>JPMorgan Chase</b><span>Software Engineering · Feb 2023</span></p></li>
+          <li class="award"><span class="print" data-paper style="--t:1.2deg; --tape: 4deg"><span class="pin" style="top: -12px; right: -12px">2</span><img src="img/cockyhacks.jpg" alt="" /></span>
+            <p class="cap"><b><span class="kind">Best Design</span>CockyHacks</b><span>MentorHub · Apr 2024</span></p></li>
+          <li><span class="print" data-paper style="--t:-0.6deg"><img src="img/hkust-software-engineering.jpg" alt="" /></span>
+            <p class="cap"><b>HKUST</b><span>Software Engineering, 3 courses · Jun 2023</span></p></li>
+          <li><span class="print" data-paper style="--t:0.9deg; --tape: 2deg"><img src="img/visa.jpg" alt="" /></span>
+            <p class="cap"><b>Visa</b><span>Token Service Technology · Feb 2023</span></p></li>
+          <li class="award"><span class="print" data-paper style="--t:-1.1deg"><img src="img/code-to-give.jpg" alt="" /></span>
+            <p class="cap"><b><span class="kind">2nd Place</span>Code to Give</b><span>Morgan Stanley · Apr 2023</span></p></li>
+          <li><span class="print" data-paper style="--t:1.5deg; --tape: -5deg"><img src="img/walmart.jpg" alt="" /></span>
+            <p class="cap"><b>Walmart Global Tech</b><span>Advanced Software Engineering · Feb 2024</span></p></li>
+        </ul>
+
+        <ul class="ribbons" style="position: relative">
+          <span class="pin" style="top: -14px; left: -14px">3</span>
+          <li><span class="rosette" aria-hidden="true"></span><p style="margin:0"><b>Dean's List</b><span>USC · 2021 – 2025</span></p></li>
+          <li><span class="rosette" aria-hidden="true"></span><p style="margin:0"><b>Magellan Research Award</b><span>TRIO, USC · 2024 – 2025</span></p></li>
+          <li><span class="rosette" aria-hidden="true"></span><p style="margin:0"><b>AT&amp;T Technology Academy</b><span>AT&amp;T</span></p></li>
+        </ul>
+
+        <div class="why">
+          <p><b>1</b> No box: the section is the sky like the Journey. The heading at chapter size, one short line under it. The count is gone (the eye sees nine).</p>
+          <p><b>2</b> Each scan is the thing itself, a print taped onto the sky at its own shape, a little crooked; the rows step so it is not a tile grid. Certificates and awards mixed, newest wins nothing; an award carries its place ("Best Design", "2nd Place") as a small inked tag. A print is a button: it opens the full scan in the Diary's dialog, as now. The prints are small images (next/image's resized file, lazy), no new JS.</p>
+          <p><b>3</b> The three with no scan are rosettes on one line under the prints: name and when, words only, not buttons. No empty frames, no "No scan yet".</p>
+          <p>Phone: two prints a row, the same steps; the rosettes stack. The header's Certificates slip and the Diary's link land here as now.</p>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

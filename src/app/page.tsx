@@ -1,6 +1,7 @@
 import Hero from "@/sections/Hero/Hero";
 import CareerTree from "@/sections/CareerTree/CareerTree";
 import Work from "@/sections/Work/Work";
+import Certificates from "@/sections/Certificates/Certificates";
 import Record from "@/sections/Record/Record";
 import Contact from "@/sections/Contact/Contact";
 import { askLiveModeConfigured } from "@/lib/ask-live-config";
@@ -29,7 +30,7 @@ export default function Home() {
   return (
     <>
       {/*
-        Five sections, in the order a visitor needs them: who I am, what I
+        Six sections (five nav stops), in the order a visitor needs them: who I am, what I
         built, where I have been, everything I have done, how to reach me.
 
         Work (round 32) is the case studies, right after About and shown, not
@@ -53,6 +54,10 @@ export default function Home() {
       */}
       <Hero bookingUrl={bookingUrl} />
       <Work />
+      {/* Round 37: the certificates and awards, an album right after Work
+          (Thien: "This is achievement, nothing to hide!"). Not a nav stop: the
+          header's Certificates slip, beside the Résumé, lands on it. */}
+      <Certificates />
       <CareerTree />
       <Record />
       <Contact

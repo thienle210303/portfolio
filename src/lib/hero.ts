@@ -53,7 +53,8 @@ export function buildChapters(): readonly Chapter[] {
     {
       id: "origin",
       year: origin.born.slice(0, 4),
-      place: shortPlace(origin.from),
+      // The tag names the country (Thien, 2026-12-17); the province stays in origin.from.
+      place: origin.from.split(",").at(-1)!.trim(),
       front: hero.chapterFronts.origin,
       line: hero.chapterLines.origin,
       entryId: null,

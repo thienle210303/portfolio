@@ -5134,6 +5134,69 @@ html[data-menu-open] [data-companion] {
   .record-dialog::backdrop {
     background: rgb(10 14 13 / 0.6);
   }
+
+  /* Round 37 v3: the certificates, prints taped onto the sky. Each print is
+     its own paper at its own shape, a little crooked, a strip of tape across
+     its top edge; the rows step so the wall is not a grid of tiles. */
+  .album-wall > li:nth-child(even) {
+    margin-top: 1.5rem;
+  }
+  @media (width >= 48rem) {
+    .album-wall > li:nth-child(even) {
+      margin-top: 0;
+    }
+    .album-wall > li:nth-child(3n + 2) {
+      margin-top: 1.75rem;
+    }
+  }
+  [data-album-paper] {
+    position: relative;
+    rotate: var(--tilt, 0deg);
+    box-shadow: var(--paper-shadow);
+    transition: translate 200ms var(--ease-ink, ease), rotate 200ms var(--ease-ink, ease);
+  }
+  [data-album-paper]::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 38%;
+    height: 20px;
+    translate: -50% 0;
+    rotate: var(--tape, -3deg);
+    background: color-mix(in srgb, var(--twine) 55%, transparent);
+  }
+  .album-print:hover [data-album-paper] {
+    translate: 0 -2px;
+    rotate: 0deg;
+  }
+  .album-print:focus-visible {
+    outline-offset: 6px;
+  }
+  /* An award with no scan: a rosette, its ring and tails in the accent. */
+  .album-rosette {
+    position: relative;
+    width: 40px;
+    height: 54px;
+  }
+  .album-rosette::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 14px;
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px currentColor;
+  }
+  .album-rosette::after {
+    content: "";
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    bottom: 0;
+    height: 20px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 72%, 0 100%);
+  }
 }
 
 /* The Diary's tabs (`DiaryBook.tsx`): a page with no entry of the kind is

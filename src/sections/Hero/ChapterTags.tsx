@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { Drawing } from "@/components/scenery/Drawing";
 import { cn } from "@/lib/cn";
 import type { Chapter, ChapterId } from "@/lib/hero";
-import { NOW_ID, NOW_PASS_ID } from "@/lib/now";
+import { NOW_ID, NOW_PASS_ID, tillCode } from "@/lib/now";
 
 /**
  * Each tag tilts a little about the point where its string meets the line,
@@ -109,11 +109,32 @@ function Front({ kind, year, place, front, drawing, now }: { readonly kind: Chap
               actions off a 1024×768 screen). */}
           <span className="sr-only">{now.title}</span>
           <span data-receipt-items="" className="mt-1.5 block font-mono text-[length:var(--step--1)] leading-[1.3] @max-[10rem]/receipt:text-[length:var(--step--2)] @max-[10rem]/receipt:leading-[1.15] lg:text-[length:var(--step--2)]">
-            {/* Round 36: names only, one line each; the status and the rest
-                are on Work's tickets, where the back points. */}
-            {now.items.map((item) => (
-              <span key={item.id} data-receipt-item="" className="block py-0.5 font-bold whitespace-nowrap @max-[10rem]/receipt:py-0">
-                {item.name}
+            {/* Round 37: each line a till's, the name and its status code; the
+                day job first, a size up and ruled off, its code boxed like a
+                stamp. A long name's code drops under it, flush right, only on
+                the narrowest paper. */}
+            {now.items.map((item, i) => (
+              <span
+                key={item.id}
+                data-receipt-item=""
+                className={cn(
+                  "flex flex-wrap items-baseline justify-between gap-x-1 py-px whitespace-nowrap @max-[10rem]/receipt:py-0",
+                  i === 0 && "mb-1 border-b-[1.5px] border-dashed border-rule pb-1.5 @max-[10rem]/receipt:mb-0.5 @max-[10rem]/receipt:pb-1",
+                  i > 1 && "border-t border-dotted border-rule @max-[6rem]/receipt:border-0",
+                )}
+              >
+                <span className={cn("leading-[1.2] font-bold @max-[10rem]/receipt:leading-[1.1]", i === 0 && "text-[length:var(--step--1)]")}>{item.name}</span>
+                <span className="sr-only">, {item.status}</span>
+                <span
+                  aria-hidden="true"
+                  data-till-code=""
+                  className={cn(
+                    "ml-auto text-[11px] leading-none font-bold text-fg-muted",
+                    i === 0 && "-rotate-3 border-[1.5px] border-current px-1 text-fg",
+                  )}
+                >
+                  {tillCode(item.status)}
+                </span>
               </span>
             ))}
           </span>

@@ -104,6 +104,22 @@ export default function SiteHeader() {
             </a>
           ) : null}
 
+          {/* Round 37: my certificates and awards, a second slip from 1024,
+              beside the résumé (Thien: "Add it to the header beside Résumé").
+              The album is a section after Work, not a nav stop. */}
+          <a
+            href={`${HOME}#certificates`}
+            className="group pointer-events-auto relative mt-2 hidden min-h-11 items-center active:translate-y-px lg:inline-flex"
+          >
+            <span
+              data-paper=""
+              className="relative inline-flex h-9 rotate-1 items-baseline bg-surface px-3.5 pt-[9px] shadow-(--shadow-pinned) font-display text-[length:var(--step--1)] font-semibold text-fg transition-colors duration-150 group-hover:text-accent"
+            >
+              <span aria-hidden="true" className="nav-tape nav-tape-r" />
+              Certificates
+            </span>
+          </a>
+
           {/* A postage stamp, not a button: it shares every screen with the
               page, including Contact, whose send button is the one primary
               control (round 18, spec §4), so it is paper and ink and never

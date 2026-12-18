@@ -422,6 +422,12 @@ export const record = {
     note: "Every line is a link. Swipe, or turn a corner.",
   },
   certificates: "Certificates I've collected",
+  // Round 37: the album after Work, every certificate and award (v3: prints).
+  album: {
+    heading: "The real ones.",
+    lead: "My certificates and awards. Press one to read it.",
+    link: "The whole album",
+  },
   funFactLabel: "Fun fact",
   bookLabel: "My diary, one page at a time",
   tabsLabel: "Show pages of one kind",

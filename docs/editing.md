@@ -279,7 +279,7 @@ and the page numbers by itself.
 | A page's sentences, figure, bullets, chart, sticky note | `diary.blurb` or `context`; `highlights` or `diary.highlight`; `diary.bullets`, `diary.figure`, `diary.funFact` |
 | The tabs' counts | the entries' `type`s |
 | The contents | every entry, with the page it is on (the tab recounts them) |
-| A stamp | a `certifications` entry with a `stamp` (`short`, `drawing`, `image`). `drawing` is `bank`, `card`, `code` or `cart`; one without a stamp (AT&T) gets none, and stays on `/resume` |
+| A stamp | a `certifications` entry with a `stamp` (`short`, `drawing`, `image`). `drawing` is `bank`, `card`, `code` or `cart`; one without a stamp (AT&T) gets none in the Diary. Every certification and achievement is also in the album after Work (`#certificates`, round 37), a rosette without a scan; an achievement's scan is the `award` of the entry whose id it carries (`a-<entry id>`) |
 | An award button on a page | the entry's `award` image |
 | A recording | the entry's `recording` (loaded only when pressed) |
 | The page's words | `record` (not indexed by the chat) |

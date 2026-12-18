@@ -116,6 +116,30 @@ test.describe("interactive states", () => {
     // The Diary (round 23): turn to the page of an entry that has an award, and
     // open the award, so the audit sees a page, its figure and its dialog.
     await page.locator('#diary-contents a[href="#journey-entry-code-to-give"]').click();
+    // The link turns the book while the window glides to it. Clicking the
+    // award mid-glide makes Playwright's own scroll cut the glide short, and
+    // the window stops wherever it was: once, with a Diary link just under the
+    // header's slips (round 37). Wait for the leaves to come to rest (a page
+    // in the air takes the click, and Playwright scrolls about looking for the
+    // button) and the glide to land: the page's top at its scroll margin and
+    // still there (a still window alone can be the turn before the glide).
+    const diary = page.locator("#record [data-diary]");
+    await expect(diary).not.toHaveAttribute("data-flight");
+    await expect(page.locator("#record .diary-track")).not.toHaveAttribute("data-held");
+    await page.waitForFunction(
+      () => {
+        const target = document.getElementById("journey-entry-code-to-give");
+        if (!target) return false;
+        const top = target.getBoundingClientRect().top;
+        const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const w = window as unknown as { __axeY?: number; __axeYStable?: number };
+        const landed = Math.abs(top - margin) < 2 && w.__axeY === window.scrollY;
+        w.__axeYStable = landed ? (w.__axeYStable ?? 0) + 1 : 0;
+        w.__axeY = window.scrollY;
+        return w.__axeYStable >= 3;
+      },
+      { polling: 150, timeout: 10_000 },
+    );
     const trigger = page.locator("#journey-entry-code-to-give").getByRole("button", { name: "See the award" });
     await trigger.click();
     await expect(page.locator("dialog#award-code-to-give")).toBeVisible();
@@ -250,7 +274,7 @@ test.describe("hero tags", () => {
       await page.goto("/");
       await page.waitForLoadState("networkidle");
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      const tag = page.locator("#about").getByRole("button", { name: /Kiên Giang/ });
+      const tag = page.locator("#about").getByRole("button", { name: /Việt Nam/ });
       await tag.click();
       await expect(tag).toHaveAttribute("aria-expanded", "true");
       await page.waitForTimeout(1000); // the turn (--dur-settle) finishes

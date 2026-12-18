@@ -16,6 +16,8 @@ const MOBILE_PANEL_ID = "mobile-nav-panel";
 
 /** Where "Let's talk" goes: the header's stamp and the menu's point at it. */
 const TALK_SECTION_ID = "contact";
+/** Round 37: the certificates, a section after Work but not a nav stop. */
+const ALBUM_SECTION_ID = "certificates";
 
 function prefersReducedMotion(): boolean {
   return (
@@ -336,6 +338,19 @@ export default function SiteNav({ facts }: { readonly facts: Readonly<Record<str
                     <span className="nav-stamp-face border border-rule font-display text-[length:var(--step--1)] font-semibold tracking-[0.01em] text-fg transition-colors duration-150 group-hover:text-accent">
                       Let&rsquo;s talk
                     </span>
+                  </span>
+                </a>
+              </li>
+              <li>
+                {/* Round 37: the certificates and awards, after Work. */}
+                <a
+                  href={`/#${ALBUM_SECTION_ID}`}
+                  onClick={(event) => handleNavLinkClick(ALBUM_SECTION_ID)(event)}
+                  className="group relative inline-flex min-h-11 items-center active:translate-y-px"
+                >
+                  <span className="relative inline-flex h-9 -rotate-1 items-baseline bg-ground px-3.5 pt-[9px] shadow-(--shadow-pinned) font-display text-[length:var(--step--1)] font-semibold text-fg transition-colors duration-150 group-hover:text-accent">
+                    <span aria-hidden="true" className="nav-tape nav-tape-r" />
+                    Certificates
                   </span>
                 </a>
               </li>

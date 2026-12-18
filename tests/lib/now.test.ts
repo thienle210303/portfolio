@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { now } from "@/content/portfolio";
 import { answer } from "@/lib/answers";
-import { nowAsOfLabel } from "@/lib/now";
+import { nowAsOfLabel, tillCode } from "@/lib/now";
 
 describe("what I am doing now (round 30: the hero's receipt)", () => {
   it("is brief: a few words a line, no sentence, no figure", () => {
@@ -24,5 +24,12 @@ describe("what I am doing now (round 30: the hero's receipt)", () => {
       expect(top?.sectionId, question).toBe("about");
       expect(texts, question).toContain(top?.text);
     }
+  });
+});
+
+describe("tillCode (round 37)", () => {
+  it("gives every now item a code of six letters at most, and refuses an unknown status", () => {
+    for (const item of now.items) expect(tillCode(item.status)).toMatch(/^[A-Z]{1,6}$/);
+    expect(() => tillCode("napping")).toThrow(/napping/);
   });
 });

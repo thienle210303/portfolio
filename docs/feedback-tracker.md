@@ -2511,3 +2511,15 @@ JS at load on `/` is +0.8 KB on round 32's row (the sheet is server-rendered; th
 | Round 36, `/` (on the pass now) | 216.3 KB | 216.3 KB | 40.9 KB | 114.7 KB | 0 | 2310 |
 
 JS at load on `/` is +0.3 KB on round 35's row (the tickets are server-rendered; the receipt lost its dot leaders and per-item links). 0 skipped responses.
+
+## Round 37: till lines, Việt Nam, the real ones (2026-12-17)
+
+- **The first chapter says Việt Nam**; `origin.from` keeps the province for the résumé and the chat.
+- **The receipt's lines are a till's**: each name with its status as a code (BUILD, TEST, PROTO, SCRAPE), DoorDash a size up and ruled off; never taller than its neighbours.
+- **The certificates and awards are a section after Work** (`#certificates`, "The real ones."): the six real scans as prints taped onto the sky (next/image's resized files in a plain `<img>`, lazy), the three without a scan as rosettes; a Certificates slip beside the Résumé. Boards: `design/round-37-receipt-certs/`.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 37, `/` (till lines, the certificates section) | 216.6 KB | 216.6 KB | 41.3 KB | 114.7 KB | 0 | 2454 |
+
+JS at load on `/` is +0.3 KB on round 36's row (the section is server-rendered; the prints are images, not code). 0 skipped responses.

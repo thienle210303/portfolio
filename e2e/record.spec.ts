@@ -132,8 +132,8 @@ test.describe("the Diary", () => {
     await page.setViewportSize(WIDE);
     await open(page);
     const order = await page.evaluate(() => [...document.querySelectorAll("main > section")].map((s) => s.id));
-    // Round 32: Work came back after About.
-    expect(order).toEqual(["about", "work", "tree", "record", "contact"]);
+    // Round 32: Work came back after About. Round 37: the certificates follow it.
+    expect(order).toEqual(["about", "work", "certificates", "tree", "record", "contact"]);
     await expect(page.locator('header nav a[href="/#record"]').first()).toHaveText("Diary");
     await expect(page.locator("#record-heading")).toContainText(record.name);
     await expect(page.locator("#record-heading")).toContainText(record.pressed.heading);
@@ -1139,7 +1139,9 @@ test.describe("the Diary", () => {
     await page.setViewportSize(WIDE);
     const images: string[] = [];
     page.on("request", (r) => {
-      if (r.url().includes("certificates")) images.push(r.url());
+      // Round 37: the album's prints, after Work, are small resized files by
+      // design (w ≤ 828); the certificate in a dialog is not fetched before a press.
+      if (r.url().includes("certificates") && !/[?&]w=(384|640|828)&/.test(r.url())) images.push(r.url());
     });
     await open(page);
     // Scroll the whole page: nothing is fetched before a press.

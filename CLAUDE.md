@@ -163,7 +163,9 @@ settle.
 
 ## Changing what the site says
 
-The page is five sections, in this order: About (`#about` — the hero: my name line
+The page is five sections, in this order (six since round 37: the
+certificates album, `#certificates`, sits between Work and the Journey; it is
+not a nav stop, see below): About (`#about` — the hero: my name line
 (round 32: my name, title and `profile.specialty` over the h1; from 1024 it takes
 the row the hint had, and the hint ("This line runs…") moves up into the sky over
 the line it describes, so nothing under it moves and the first-screen e2e still
@@ -175,7 +177,10 @@ library card, a receipt; two clothespinned to the line, two on strings; the
 `[data-chapter-paper]` in globals.css). Every front reads the same way (round
 30): the year first and top-left in one mono, the place, a few words
 (`hero.chapterFronts`), the drawing. The receipt is "2025 – now", what I am
-doing now: `now` as its names, one a line, `#now` on its `li`, and on its back
+doing now: `now` as till lines (round 37: each name with its status as a till
+code, `tillCode` in `src/lib/now.ts`, the word read aloud; DoorDash first, a
+size up and ruled off, its code boxed; a long name's code drops under it, so
+dotted rules part the lines), `#now` on its `li`, and on its back
 one link down to Work's tickets (`#work-now`, round 36) in place of "Read this
 part", because a front is a button. It is as wide as the others; where it is
 narrow an item breaks under its name. Its title is read aloud only. **The
@@ -260,7 +265,8 @@ Page 1 is "Pressed, waiting to dry.", the lead, a tree slice whose
 rings link to their chapter and the five `featured` entries taped around it;
 page 2 the contents, each entry a link to its page with dotted leaders and its
 number; then each chapter's pages, newest first, 2018 – 2020 last as one
-chapter; then the certificates as stamps that open the real certificate in a
+chapter; then the certificates as stamps (ending in a link up to the album,
+`#certificates`) that open the real certificate in a
 native `<dialog>`. An entry with `diary.bullets` has a page of its own (its
 kind and dates, a sentence or two, the oak's highlight in `--accent`, two to
 four bullets, a small chart drawn from `diary.figure`, a fun fact on a sticky
@@ -306,8 +312,20 @@ below 1280 the chat is a strip under everything. The chat's sheet lays itself
 out by its own width (`@container/ask`). Where the postcard stacks, the address
 side comes first and the picture is a band under the form. By day the lanterns
 are unlit paper, so the screen's reds are the flag stamp and my seal).
+Certificates (`#certificates`, round 37, Thien: "This is achievement, nothing
+to hide!"): `src/sections/Certificates/Certificates.tsx` ("The real ones.", v3 after a
+white box of stamps was "dog shit"): on the sky, no box; each real scan is a
+print taped up at its own shape, newest first, an award's place an inked tag
+("2nd Place"), opening the scan in `ImageDialog`; the prints are
+next/image's resized files in a plain `<img>` (no next/image client code);
+one with no scan is a rosette and words under the prints, never an empty
+frame. An achievement's scan is the `award` of the entry `a-<entry id>`
+names. From 1024 a taped Certificates slip sits beside the
+Résumé slip (the phone menu has it too); the Diary's stamps page links up to
+it. The separate `/certificates` page drawn first was never shipped.
+
 `navItems` in `src/content/portfolio.ts` is the same five items in the same
-order; the nav doubles as the page's table of contents (and the cats' guided
+order (the album is not one of them); the nav doubles as the page's table of contents (and the cats' guided
 tour visits the same five). The header's strip carries them, and from 1024 a
 taped Résumé slip (the phone menu's own) sits between the strip and the stamp,
 outside the Primary nav (round 32); on a phone a stop is 56px so five fit with

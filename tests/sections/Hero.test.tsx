@@ -201,8 +201,8 @@ describe("Hero", () => {
     expect(yard.querySelector('[data-yard="hint"]')).toHaveTextContent(hero.hint);
     const tags = [...yard.querySelectorAll('[data-hero-step="line"] > li')];
     expect(tags).toHaveLength(4);
-    expect(tags.map((li) => li.querySelector("button")?.textContent?.match(/Kiên Giang|Taylors|USC|DoorDash/)?.[0])).toEqual([
-      "Kiên Giang",
+    expect(tags.map((li) => li.querySelector("button")?.textContent?.match(/Việt Nam|Taylors|USC|DoorDash/)?.[0])).toEqual([
+      "Việt Nam",
       "Taylors",
       "USC",
       "DoorDash",
