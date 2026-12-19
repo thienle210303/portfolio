@@ -64,6 +64,7 @@ const WORDS: BookWords = {
   tabs: record.tabsLabel,
   contents: record.contents.heading,
   contentsNote: record.contents.note,
+  contentsMore: record.contents.continued,
   certificates: record.certificates,
   previous: "Previous page",
   next: "Next page",
@@ -78,6 +79,8 @@ function drawPage(page: DiaryPage): { readonly node: ReactNode; readonly id: str
       return { node: <SummaryPage />, id: "diary-summary" };
     case "contents":
       return { node: null, id: "diary-contents" };
+    case "contents-more":
+      return { node: null, id: "diary-contents-more" };
     case "certificates":
       return { node: <CertificatesPage />, id: CERTIFICATES_PAGE_ID };
     case "entry": {

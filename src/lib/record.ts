@@ -6,7 +6,8 @@
  *
  * The slice is the approved board's arithmetic (NatRecordFinal in
  * `design/round-21-outdoors/v1/source/gen-nature.mjs`): same seed, same
- * wobble, same ring width (4.5 + 3.6 per entry), same card slots and strings.
+ * wobble, same ring width (4.5 + 3.6 per entry), same card slots (round 38
+ * took the strings off the page; the slots still aim each pressed dot).
  * It lives here rather than in `scripts/draw-scenery.mjs` because it is data,
  * not a drawing: a new entry re-cuts the slice without anyone re-drawing it.
  * Coordinates are the board's (a 1440×900 frame).
@@ -81,15 +82,11 @@ function rng(seed: number) {
 
 /** The slice's centre and the frame the left page's cards are placed in. */
 export const SLICE_CENTRE = { x: 255, y: 440 } as const;
-/** Board coordinates of the region under the left page's heading, inside
- *  its margins (the board's text starts at x 112 on a page from x 70). */
-export const PAGE_FRAME = { x: 100, y: 190, width: 612, height: 590 } as const;
 export const CARD_WIDTH = 192;
 
-/** Where each pressed card is taped, in board coordinates: two down the right
- *  of the slice, three across the bottom, each a little askew. Round 33
- *  (design/round-33-desk-and-slice): a clear gutter (18 units or more) between any
- *  two cards, and none over the slice. */
+/** Where each pressed card was taped on round 33's board, in board
+ *  coordinates. Since round 38 the cards are laid out in flow (no strings),
+ *  and a slot gives its card's tilt and the angle its dot sits at. */
 export const CARD_SLOTS = [
   { x: 440, y: 206, rot: -3, at: "left" },
   { x: 478, y: 386, rot: 2.5, at: "left" },
@@ -118,8 +115,6 @@ export interface Slice {
   /** Oldest (the heart) first. */
   readonly rings: readonly Ring[];
   readonly dots: readonly Dot[];
-  /** One per featured entry, in `featuredEntries()` order. */
-  readonly strings: readonly { readonly entryId: string; readonly d: string }[];
   /** The bark's outer radius. */
   readonly radius: number;
 }
@@ -158,7 +153,7 @@ export function buildSlice(entries: readonly CareerEntry[] = ENTRIES): Slice {
     radius = outer;
   });
 
-  const strings = featured.slice(0, CARD_SLOTS.length).map((entry, i) => {
+  featured.slice(0, CARD_SLOTS.length).forEach((entry, i) => {
     const sl = CARD_SLOTS[i];
     const ax = sl.at === "left" ? sl.x : sl.x + CARD_WIDTH / 2;
     const ay = sl.at === "left" ? sl.y + 46 : sl.y;
@@ -167,12 +162,9 @@ export function buildSlice(entries: readonly CareerEntry[] = ENTRIES): Slice {
     const dx = cx + mid * Math.cos(ang);
     const dy = cy + mid * Math.sin(ang);
     dots.push({ entryId: entry.id, kind: entry.type, x: f(dx), y: f(dy), featured: true });
-    // A straight thread out along the slice's radius (round 33): rays from
-    // one centre never cross, so no string runs behind a neighbouring card.
-    return { entryId: entry.id, d: `M${f(dx)} ${f(dy)}L${f(ax)} ${f(ay)}` };
   });
 
-  return { rings, dots, strings, radius };
+  return { rings, dots, radius };
 }
 
 /** Anchor id of a year on the right page; the rings link here. */
@@ -230,7 +222,9 @@ export function diaryChapters(entries: readonly CareerEntry[] = ENTRIES): readon
   return chapters;
 }
 
-export type DiaryPageKind = "summary" | "contents" | "entry" | "shared" | "certificates";
+/** `contents-more`: the contents, continued, on a page too narrow for its two
+ *  columns (round 38). The book shows it only then (`DiaryBook`). */
+export type DiaryPageKind = "summary" | "contents" | "contents-more" | "entry" | "shared" | "certificates";
 
 export interface DiaryPage {
   /** Unique; the id of the page's `<article>` is derived from it. */
@@ -287,6 +281,7 @@ export function diaryPages(entries: readonly CareerEntry[] = ENTRIES): readonly 
   return [
     { key: "summary", kind: "summary", entryIds: [] },
     { key: "contents", kind: "contents", entryIds: [] },
+    { key: "contents-more", kind: "contents-more", entryIds: [] },
     ...diaryChapters(entries).flatMap(chapterPages),
     { key: "certificates", kind: "certificates", entryIds: [] },
   ];

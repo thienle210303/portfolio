@@ -420,6 +420,7 @@ export const record = {
   contents: {
     heading: "Contents",
     note: "Every line is a link. Swipe, or turn a corner.",
+    continued: "Contents, continued",
   },
   certificates: "Certificates I've collected",
   // Round 37: the album after Work, every certificate and award (v3: prints).
@@ -1358,7 +1359,7 @@ export const projects = [
     showcase: {
       big: "264",
       small: "scrapers",
-      caption: "Adidas, AutoZone, Harbor Freight, Oniverse and more.",
+      caption: "ABG, Adidas, AutoZone, Harbor Freight, Oniverse and more.",
       figures: [
         { kind: "count", caption: "264 scrapers across 88 retailers · one dot for ten", total: 264, per: 10 },
         {
@@ -1903,6 +1904,7 @@ export const certifications = [
     name: "Technology Academy",
     issuer: "AT&T",
     date: undefined,
+    ribbon: "tower",
   },
   {
     id: "jpmorgan",
@@ -1994,12 +1996,14 @@ export const achievements = [
     title: "Magellan Research Award — TRIO",
     context: "University of South Carolina",
     date: "2024 — 2025",
+    ribbon: "compass",
   },
   {
     id: "a-deans",
     title: "Dean's List",
     context: "University of South Carolina",
     date: "2021 — 2025",
+    ribbon: "cap",
   },
 ] satisfies readonly Achievement[];
 

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,768,1000,1440" />
+    <title>The Diary, one height</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <style>
+      /*
+       * Round 38 v1 (Thien, 2026-12-18, on the Diary at 1000px: "It looks very
+       * still clumsy and the books is changing size when I paginating").
+       * Measured on the site the same day: one page shows below 1024, and the
+       * book is as tall as the page on show (round 25), so it jumps 464 → 1205
+       * as you turn; on the spread the book is page 1's height, 1411px, taller
+       * than a 900px window. Every entry page fits in 325–915px.
+       * Proposed: one height (the tallest entry page at that width), page 1
+       * and the contents laid out to fit it, and the spread from 48rem.
+       */
+      .head { margin-top: 18px; position: relative; }
+      .head .chapter { max-width: 15ch; }
+      .head .aside { margin-top: 10px; max-width: 40rem; }
+
+      /* ---- The chart: the book's height, page by page ---- */
+      .chart { margin-top: 36px; display: grid; gap: 22px; max-width: 60rem; position: relative; }
+      .chart h3 { font: 700 var(--step--2) / 1.2 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted); }
+      .row { display: grid; gap: 6px; }
+      .bars { display: flex; align-items: flex-end; gap: 3px; height: 96px; border-bottom: 1.5px solid var(--rule-color); position: relative; }
+      .bars span { flex: 1; background: color-mix(in srgb, var(--fg) 26%, transparent); min-width: 4px; }
+      .bars span.hi { background: var(--fg-muted); }
+      .bars .flat { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--accent); }
+      .bars .win { position: absolute; left: 0; right: 0; border-top: 1px dotted var(--fg-muted); }
+      .bars .win::after { content: attr(data-l); position: absolute; right: 0; bottom: 2px; font: 400 11px / 1 var(--font-mono); color: var(--fg-muted); }
+      .row p { font: 400 var(--step--1) / 1.45 var(--font-mono); color: var(--fg-muted); }
+      .row p b { color: var(--fg); font-weight: 700; }
+      .row p .accent { font-weight: 700; }
+
+      /* ---- The book ---- */
+      .stage { margin-top: 56px; position: relative; }
+      .tabs { display: flex; gap: 6px; margin-left: 18px; flex-wrap: wrap; }
+      .tabs span { background: var(--surface); color: var(--fg); padding: 9px 14px 7px; font: 700 13px / 1 var(--font-mono); border-radius: 4px 4px 0 0; box-shadow: 0 -1px 2px rgb(0 0 0 / 0.08); }
+      .tabs span.on { padding-bottom: 11px; }
+      .book { position: relative; background: var(--bark-outer, #6d5843); padding: 10px; border-radius: 6px;
+        box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.55); }
+      .leaves { display: grid; grid-template-columns: 1fr; height: var(--book-h, auto); background: var(--surface); color: var(--fg); position: relative; overflow: hidden; }
+      @media (width >= 48rem) {
+        .leaves { grid-template-columns: 1fr 1fr; }
+        .leaves::after { /* the gutter */
+          content: ""; position: absolute; inset: 0 auto 0 50%; width: 36px; translate: -50% 0; pointer-events: none;
+          background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--fg) 12%, transparent) 50%, transparent); }
+      }
+      .pg { container: pg / inline-size; position: relative; display: none; flex-direction: column; gap: 16px; padding: 32px 22px 64px; min-width: 0; }
+      .pg.show { display: flex; }
+      @media (width >= 40rem) { .pg { padding: 38px 36px 64px; } }
+      .pg .run { position: absolute; top: 14px; left: 22px; right: 22px; display: flex; justify-content: space-between; font: 400 12px / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--fg-muted); }
+      .pg .folio { position: absolute; bottom: 22px; font: 400 13px / 1 var(--font-mono); color: var(--fg-muted); }
+      .pg:nth-child(odd of .show) .folio { left: 70px; }
+      .pg:nth-child(even of .show) .folio { right: 70px; }
+      .corner { position: absolute; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; cursor: pointer;
+        background: color-mix(in srgb, var(--fg) 10%, var(--surface)); color: var(--fg); font: 700 18px / 1 var(--font-sans);
+        clip-path: polygon(0 100%, 100% 0, 100% 100%); padding: 14px 0 0 16px; z-index: 3; }
+      .corner.prev { left: 10px; clip-path: polygon(0 0, 100% 100%, 0 100%); padding: 14px 16px 0 0; }
+      .corner.next { right: 10px; }
+      .under { margin-top: 16px; display: flex; justify-content: center; gap: 18px; font: 400 var(--step--1) / 1 var(--font-mono); color: var(--fg-muted); }
+      .under b { color: var(--fg); font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+
+      .kind { display: flex; align-items: center; gap: 8px; font: 400 var(--step--1) / 1.3 var(--font-mono); color: var(--fg-muted); }
+      .kind i { width: 8px; height: 8px; border-radius: 50%; background: var(--fg); display: inline-block; }
+      .kind i.sq { border-radius: 0; background: var(--color-river, #3e6f8e); }
+      .kind i.di { border-radius: 0; rotate: 45deg; background: var(--twine); }
+      .role { font: 600 var(--step-2) / 1.1 var(--font-display); letter-spacing: var(--tracking-display); }
+      .org { color: var(--fg-muted); }
+      .big { font: 600 var(--step-4) / 1 var(--font-display); color: var(--accent); letter-spacing: var(--tracking-display-lg); }
+      .pg ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; line-height: 1.35; }
+      .duo { display: grid; gap: 18px; }
+      @container pg (width >= 34rem) { .duo { grid-template-columns: minmax(0, 1fr) 13rem; align-items: start; } }
+      .note { position: relative; align-self: end; margin-top: auto; max-width: 26rem; padding: 18px 18px 16px; rotate: -1deg; background: var(--surface); color: var(--fg);
+        box-shadow: 0 14px 22px -14px rgb(0 0 0 / 0.5); outline: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); }
+      .note p { font: italic 400 var(--step-0) / 1.4 var(--font-serif); }
+
+      /* Page 1: the slice and its five notes, laid out to the book's height. */
+      .p1 { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; align-items: start; }
+      .p1 .slice { grid-column: 1 / -1; justify-self: center; width: min(13rem, 70%); aspect-ratio: 1; border-radius: 50%; }
+      .p1 .n { padding: 10px 10px 9px; font-size: 13px; line-height: 1.25; rotate: var(--t, 0deg); }
+      .p1 .n b { display: block; font: 600 14px / 1.2 var(--font-display); margin-top: 3px; }
+      @container pg (width >= 27rem) {
+        .p1 { grid-template-columns: minmax(0, 1fr) 11.5rem; grid-template-rows: repeat(5, auto); column-gap: 20px; row-gap: 10px; }
+        .p1 .slice { grid-column: 1; grid-row: 1 / span 5; align-self: center; width: min(17rem, 100%); }
+        .p1 .n { grid-column: 2; }
+      }
+
+      /* Contents: two columns where the page is wide; on a phone, two pages. */
+      .toc { display: grid; gap: 4px 28px; align-content: start; }
+      @container pg (width >= 28rem) { .toc.two { grid-template-columns: 1fr 1fr; } }
+      .toc dl { margin: 0; break-inside: avoid; }
+      .toc dt { font: 700 12px / 1 var(--font-mono); letter-spacing: 0.08em; color: var(--fg-muted); margin: 10px 0 4px; }
+      .toc dd { margin: 0; display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: 14px; line-height: 1.3; padding: 3px 0; }
+      .toc dd i { width: 7px; height: 7px; border-radius: 50%; background: var(--fg); display: inline-block; }
+      .toc dd i.sq { border-radius: 0; background: var(--color-river, #3e6f8e); }
+      .toc dd i.di { border-radius: 0; rotate: 45deg; background: var(--twine); }
+      .toc dd span { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+      .toc dd em { font: 400 12px / 1 var(--font-mono); color: var(--fg-muted); font-style: normal; }
+      /* As built: the contents runs on wherever a page is under 28rem, the 768 spread too. */
+      @container pg (width >= 28rem) { .toc .phone-split { display: block; } }
+      @container pg (width < 28rem) { .toc .phone-split { display: none; } }
+      @media (width >= 64rem) { .pg.phone-only { display: none !important; } }
+
+      .shared { display: grid; gap: 22px; }
+      .shared article { display: grid; gap: 4px; padding-bottom: 18px; border-bottom: 1px dashed var(--rule-color); }
+      .shared article:last-child { border-bottom: 0; }
+      .shared .role { font-size: var(--step-1); }
+      .blank { margin-top: auto; font: italic 400 var(--step--1) / 1.4 var(--font-serif); color: var(--fg-muted); text-align: center; }
+
+      .why { margin-top: 56px; font: 400 var(--step--1) / 1.6 var(--font-mono); color: var(--fg-muted); max-width: 46rem; display: grid; gap: 10px; }
+      .why b { color: var(--fg); }
+    </style>
+  </head>
+  <body>
+    <section class="section">
+      <div class="shell">
+        <p class="label">Round 38 · v2 · the Diary, one height, as built</p>
+        <div class="head">
+          <h2 class="chapter">The book holds still.</h2>
+          <p class="aside">You turn the page; the book stays the same size. Short pages keep their blank paper at the foot, like a real notebook.</p>
+        </div>
+
+        <!-- 1: the measured heights, now and proposed. -->
+        <div class="chart">
+          <span class="pin" style="top: -10px; left: -14px">1</span>
+          <div class="row">
+            <h3>At 1000px · one page today</h3>
+            <div class="bars" data-h="464,1205,589,554,648,584,610,491,464,630,464,464,464,604,469,633,580,580" data-max="1411" data-flat="760" data-win="1100"></div>
+            <p><b>Now</b> 464 → 1205px as you turn (page 2, the contents, is the tallest). <span class="accent">Proposed</span>: a spread, one height, about 760px.</p>
+          </div>
+          <div class="row">
+            <h3>At 1440 × 900 · the spread today</h3>
+            <div class="bars" data-h="1411,1411,1411,1411,1411,1411,1411,1411,1411" data-max="1411" data-flat="700" data-win="900"></div>
+            <p><b>Now</b> 1411px every spread, set by page 1's slice: taller than the window. <span class="accent">Proposed</span>: about 700px (the tallest entry, CockyHacks, is 684), so a spread fits on screen.</p>
+          </div>
+          <div class="row">
+            <h3>At 390 × 844 · a phone</h3>
+            <div class="bars" data-h="1176,1410,809,609,866,779,822,475,585,914,404,628,356,784,454,709,710,578" data-max="1411" data-flat="914" data-win="844"></div>
+            <p><b>Now</b> 356 → 1410px. <span class="accent">Proposed</span>: 914px, the tallest entry (Code to Give); page 1 laid out to fit it and the contents on two pages.</p>
+          </div>
+        </div>
+
+        <!-- The book, as proposed. Turn it: it never changes size. -->
+        <div class="stage">
+          <span class="pin" style="top: 36px; left: -14px">2</span>
+          <div class="tabs"><span class="on">All 20</span><span>● Work 7</span><span>■ Study 4</span><span>◆ Milestones 9</span></div>
+          <div class="book">
+            <div class="leaves" id="leaves" data-paper>
+              <!-- p.1 -->
+              <section class="pg" data-k="summary">
+                <span class="pin" style="top: 46px; right: 18px">3</span>
+                <p class="label">Diary</p>
+                <h3 class="role" style="font-size: var(--step-3)">Pressed, waiting to dry.</h3>
+                <p class="aside" style="font-size: var(--step-0); margin-top: -8px">My best ones, pressed between the pages. Give them a few years.</p>
+                <div class="p1">
+                  <div class="art slice">tree slice<br />rings link to their chapter<br />(as built, smaller)</div>
+                  <div class="n paper flat" style="--t: 1deg"><span class="kind"><i></i>Work · 2025</span><b>Software Engineer</b>DoorDash, Inc.</div>
+                  <div class="n paper flat" style="--t: -1deg"><span class="kind"><i></i>Work · 2024</span><b>Software Engineer</b>Wordification</div>
+                  <div class="n paper flat" style="--t: 0.6deg"><span class="kind"><i></i>Work · 2024</span><b>Software Engineer Co-op</b>Schaeffler Group</div>
+                  <div class="n paper flat" style="--t: -0.8deg"><span class="kind"><i class="di"></i>Milestone · 2024</span><b>Best Design, MentorHub</b>CockyHacks</div>
+                  <div class="n paper flat" style="--t: 1.2deg"><span class="kind"><i></i>Work · 2022</span><b>Web Scraping Engineer</b>Univ. of South Carolina</div>
+                </div>
+                <span class="folio">1</span>
+              </section>
+              <!-- p.2 -->
+              <section class="pg" data-k="contents">
+                <span class="pin" style="top: 30px; right: 18px">4</span>
+                <h3 class="role">Contents</h3>
+                <p class="aside" style="font-size: var(--step--1); margin-top: -10px">Every line is a link. Swipe, or turn a corner.</p>
+                <div class="toc two">
+                  <div>
+                    <dl><dt>2025</dt>
+                      <dd><i></i><span>Software Engineer</span><em>3</em></dd>
+                      <dd><i class="di"></i><span>Graduated, B.S. CS</span><em>4</em></dd>
+                      <dd><i class="sq"></i><span>GenAI Capstone</span><em>4</em></dd>
+                      <dd><i class="sq"></i><span>LLM Reviewer Classification</span><em>4</em></dd></dl>
+                    <dl><dt>2024</dt>
+                      <dd><i></i><span>Software Engineer, Wordification</span><em>5</em></dd>
+                      <dd><i></i><span>Co-op, Schaeffler</span><em>6</em></dd>
+                      <dd><i class="di"></i><span>Best Design, MentorHub</span><em>7</em></dd>
+                      <dd><i class="di"></i><span>Magellan Research Award</span><em>8</em></dd>
+                      <dd><i class="di"></i><span>Webmaster, ACM@USC</span><em>8</em></dd></dl>
+                  </div>
+                  <div class="phone-split">
+                    <dl><dt>2023</dt>
+                      <dd><i></i><span>Undergraduate TA</span><em>9</em></dd>
+                      <dd><i class="di"></i><span>2nd Place, Food Route</span><em>10</em></dd>
+                      <dd><i></i><span>Honors TA</span><em>11</em></dd></dl>
+                    <dl><dt>2022</dt>
+                      <dd><i></i><span>Web Scraping Engineer</span><em>12</em></dd>
+                      <dd><i class="di"></i><span>Switched to computer science</span><em>13</em></dd></dl>
+                    <dl><dt>2021</dt>
+                      <dd><i class="sq"></i><span>B.S. Computer Science</span><em>14</em></dd>
+                      <dd><i class="di"></i><span>Dean's List</span><em>15</em></dd>
+                      <dd><i class="sq"></i><span>Chemical engineering</span><em>15</em></dd></dl>
+                    <dl><dt>2018 – 2020</dt>
+                      <dd><i class="sq"></i><span>High school, Eastside</span><em>16</em></dd>
+                      <dd><i></i><span>Chef and server, Fu of Kyoto</span><em>16</em></dd></dl>
+                  </div>
+                </div>
+                <span class="folio">2</span>
+              </section>
+              <!-- p.2b, a phone only: the contents, continued -->
+              <section class="pg phone-only" data-k="contents-2">
+                <p class="label">Contents, continued</p>
+                <div class="toc">
+                  <dl><dt>2023</dt>
+                    <dd><i></i><span>Undergraduate TA</span><em>9</em></dd>
+                    <dd><i class="di"></i><span>2nd Place, Food Route</span><em>10</em></dd>
+                    <dd><i></i><span>Honors TA</span><em>11</em></dd></dl>
+                  <dl><dt>2022</dt>
+                    <dd><i></i><span>Web Scraping Engineer</span><em>12</em></dd>
+                    <dd><i class="di"></i><span>Switched to computer science</span><em>13</em></dd></dl>
+                  <dl><dt>2021</dt>
+                    <dd><i class="sq"></i><span>B.S. Computer Science</span><em>14</em></dd>
+                    <dd><i class="di"></i><span>Dean's List</span><em>15</em></dd>
+                    <dd><i class="sq"></i><span>Chemical engineering</span><em>15</em></dd></dl>
+                  <dl><dt>2018 – 2020</dt>
+                    <dd><i class="sq"></i><span>High school, Eastside</span><em>16</em></dd>
+                    <dd><i></i><span>Chef and server, Fu of Kyoto</span><em>16</em></dd></dl>
+                </div>
+                <span class="folio">2</span>
+              </section>
+              <!-- p.3 -->
+              <section class="pg" data-k="entry-doordash">
+                <div class="run"><span>2025</span><span></span></div>
+                <span class="kind"><i></i>Work · October 2025 — Present</span>
+                <div><h3 class="role" style="font-size: var(--step-3)">Software Engineer</h3><p class="org">DoorDash, Inc.</p></div>
+                <p>Retail data — the pipelines and integrations that decide whether a retail partner can be represented accurately on the platform.</p>
+                <p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px"><span class="big">17h → 3m</span><span class="data muted">3.9% → 0% error<br />Scraper, rebuilt</span></p>
+                <div class="duo">
+                  <ul>
+                    <li>Coverage 654 to 1,529 products, and failures 3.9% to zero.</li>
+                    <li>SKU retirement and recovery: $12M+ GOV over 10 months.</li>
+                    <li>264 production scrapers across 88 retailers, and 79 merchant launches.</li>
+                    <li>Onboarded merchants from 2 to 25 a month.</li>
+                  </ul>
+                  <div class="art" style="height: 96px">before / after bars<br />(as built)</div>
+                </div>
+                <div class="note" data-paper><p class="label" style="margin-bottom: 6px">Fun fact</p><p>What did I build at DoorDash? A Scraping Bridge to Dashtination!</p></div>
+                <span class="folio">3</span>
+              </section>
+              <!-- p.4, a short page: blank paper at its foot -->
+              <section class="pg" data-k="shared-magellan">
+                <div class="run"><span></span><span>2024</span></div>
+                <div class="shared">
+                  <article><span class="kind"><i class="di"></i>Milestone · 2024 — 2025</span><h3 class="role">Magellan Research Award — TRIO</h3><p class="org">University of South Carolina</p><p>Undergraduate research award.</p></article>
+                  <article><span class="kind"><i class="di"></i>Milestone · 2024</span><h3 class="role">Webmaster</h3><p class="org">ACM@USC</p><p>Maintained the chapter's web presence.</p></article>
+                </div>
+                <p class="blank">(the rest of the page is paper)</p>
+                <span class="folio">4</span>
+              </section>
+            </div>
+            <button class="corner prev" type="button" aria-label="Previous page">‹</button>
+            <button class="corner next" type="button" aria-label="Next page">›</button>
+          </div>
+          <p class="under"><b>← Contents</b><span id="count">p. 1 of 18</span></p>
+        </div>
+
+        <div class="why">
+          <p><b>As built (v2)</b>: measured book heights, one per width: 923px at 390, 1052 at 768, 915 at 1000, 772 at 1440 (the tallest entry pages are 914, 953, 848 and 715; page 1 is the tallest page at each). The spread's switch is a named query, <code>BAND.spread</code> (48rem), not a fourth band. The contents runs on to "Contents, continued" wherever a page is under 28rem, the 768 spread too, and is one page with JavaScript off. On a wide page 1 the fifth note sits under the slice.</p>
+          <p><b>1</b> Today the book is as tall as the page on show (round 25), so it resizes on every turn below 1024, and on the spread it is page 1's height, 1411px, taller than a 900px window. Every entry page fits in 325–915px.</p>
+          <p><b>2</b> One height at each width: the tallest entry page there, measured once (the book already measures itself; <code>--page-h</code> becomes the height every page shares). A turn never resizes the book, and the window never jumps. A short page keeps blank paper at its foot; the folio and the corners stay at the foot. Resize the board and turn it: the stage never moves.</p>
+          <p><b>3</b> Page 1 fits that height: where the page is wide the slice sits left, smaller, with the five notes in a column beside it; on a phone the slice is on top and the notes two to a row under it. Strings from note to ring go (they need room the height no longer gives).</p>
+          <p><b>4</b> The contents: two columns where the page is wide, the year headings kept, each line shortened to the role (the place is on the page it links to). On a phone it runs on to a second page, "Contents, continued" (the folio stays 2: page numbers do not move between widths).</p>
+          <p><b>Spread from 48rem</b>, not 64rem: at 768 to 1023 the book shows two book-shaped pages (about 340–470px each) instead of one page 700–950px wide. Under 48rem it is one page, as now, curling from its corner.</p>
+          <p>Unchanged: the turn and curl, the tabs, the stamps and their dialogs, the reduced-motion track, print.</p>
+        </div>
+      </div>
+    </section>
+    <script>
+      // The chart: bars from the measured heights, a dashed line at the proposal.
+      for (const el of document.querySelectorAll(".bars")) {
+        const max = +el.dataset.max;
+        const hs = el.dataset.h.split(",").map(Number);
+        const top = Math.max(...hs);
+        el.innerHTML = hs.map((h) => `<span class="${h === top ? "hi" : ""}" style="height:${(h / max) * 100}%"></span>`).join("")
+          + `<i class="win" data-l="window ${el.dataset.win}" style="bottom:${Math.min(100, (+el.dataset.win / max) * 100)}%"></i>`
+          + `<i class="flat" style="bottom:${(+el.dataset.flat / max) * 100}%"></i>`;
+      }
+
+      // The book: one height (the tallest page at this width), set once per width.
+      const leaves = document.getElementById("leaves");
+      const wide = () => matchMedia("(width >= 48rem)").matches;
+      let at = 0;
+      // As built: the contents' second page shows wherever a page is under 28rem (to 1023 here).
+      function seq() { return [...leaves.querySelectorAll(".pg")].filter((p) => !p.classList.contains("phone-only") || !matchMedia("(width >= 64rem)").matches); }
+      function measure() {
+        leaves.style.setProperty("--book-h", "auto");
+        const all = seq();
+        for (const p of all) p.classList.add("show");
+        leaves.style.gridTemplateColumns = "1fr";
+        if (wide()) leaves.style.width = "50%";
+        const h = Math.max(...all.map((p) => p.scrollHeight));
+        leaves.style.width = ""; leaves.style.gridTemplateColumns = "";
+        leaves.style.setProperty("--book-h", h + "px");
+        show();
+      }
+      function show() {
+        const all = seq();
+        const step = wide() ? 2 : 1;
+        at = Math.max(0, Math.min(at - (at % step), all.length - 1));
+        all.forEach((p, i) => p.classList.toggle("show", i >= at && i < at + step));
+        for (const p of leaves.querySelectorAll(".pg")) if (!all.includes(p)) p.classList.remove("show");
+        document.getElementById("count").textContent = `p. ${at + 1} of 18`;
+      }
+      document.querySelector(".corner.next").onclick = () => { at += wide() ? 2 : 1; if (at >= seq().length) at = seq().length - 1; show(); };
+      document.querySelector(".corner.prev").onclick = () => { at -= wide() ? 2 : 1; if (at < 0) at = 0; show(); };
+      addEventListener("resize", measure);
+      document.fonts.ready.then(measure);
+      measure();
+    </script>
+  </body>
+</html>

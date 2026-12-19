@@ -27,6 +27,10 @@ describe("the certificates wall", () => {
       expect(img.getAttribute("src")).toMatch(/^\/_next\/image\?url=%2Fmedia%2Fcertificates%2F/);
     }
     for (const r of ribbons) expect(within(r as HTMLElement).queryByRole("button")).toBeNull();
+    // Each rosette carries its own drawing, none twice.
+    const drawn = [...ribbons].map((r) => r.querySelector("[data-scenery]")?.getAttribute("data-scenery"));
+    expect(drawn.every(Boolean)).toBe(true);
+    expect(new Set(drawn).size).toBe(drawn.length);
   });
 
   it("puts the newest first and gives an award its place", () => {

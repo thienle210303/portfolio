@@ -204,7 +204,8 @@ test.describe("the résumé route", () => {
 // on, and no scroller.
 test("the Diary prints its pages one under another, every one of them", async ({ page }) => {
   await page.emulateMedia({ media: "print" });
-  const slots = page.locator("#record .diary-slot:not(.diary-slot-blank)");
+  // (Not the contents' second page: on paper the contents is one page, round 38.)
+  const slots = page.locator('#record .diary-slot:not(.diary-slot-blank):not([data-page="contents-more"])');
   const count = await slots.count();
   expect(count).toBeGreaterThan(10);
   const tops: number[] = [];

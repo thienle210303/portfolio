@@ -2523,3 +2523,15 @@ JS at load on `/` is +0.3 KB on round 35's row (the tickets are server-rendered;
 | Round 37, `/` (till lines, the certificates section) | 216.6 KB | 216.6 KB | 41.3 KB | 114.7 KB | 0 | 2454 |
 
 JS at load on `/` is +0.3 KB on round 36's row (the section is server-rendered; the prints are images, not code). 0 skipped responses.
+
+## Round 38: the Diary holds one height (2026-12-18)
+
+- **Every page is the tallest page's height** at its width, one page or two, so a turn never resizes the book (it jumped 464 → 1205px at 1000px; round 25's per-page height is gone).
+- **The spread from 768** (`BAND.spread`, 48rem), not 1024.
+- **Page 1 and the contents fit that height**: no strings on page 1; the contents in two columns, the role only, and on a page under 28rem a second page, "Contents, continued". Boards: `design/round-38-diary/`.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 38, `/` (one-height Diary) | 216.9 KB | 216.9 KB | 41.2 KB | 114.7 KB | 0 | 2460 |
+
+JS at load on `/` is +0.3 KB on round 37's row (the split logic in `DiaryBook`). 0 skipped responses.

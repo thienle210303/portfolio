@@ -1514,6 +1514,23 @@ const STAMP_ART = {
         + `<circle cx="30" cy="33.5" r="3"/><circle cx="58" cy="33.5" r="3"/>`,
     ),
 };
+// Round 37: the album's rosettes, one drawing each, for a 40px disc.
+const RIBBON_ART = {
+  // Dean's List: a mortarboard and its tassel.
+  cap: () =>
+    line(`<path d="M20 9L36 16L20 23L4 16Z"/><path d="M11 19.5V26Q20 31 29 26V19.5"/><path d="M20 16L33 17.5V26"/><path d="M33 26L31.5 30H34.5Z"/>`, 2.2),
+  // Magellan: a compass, its north point inked.
+  compass: () =>
+    line(`<circle cx="20" cy="20" r="15"/><path d="M20 7L24 20L20 33L16 20Z"/><path d="M5 20H8M32 20H35"/>`, 2.2)
+    + `<path d="M20 7L24 20H16Z" fill="${K}"/>`,
+  // AT&T: a radio tower sending.
+  tower: () =>
+    line(
+      `<circle cx="20" cy="11" r="2"/><path d="M20 13L14 35M20 13L26 35M16.2 27H23.8M17.8 21H22.2M16.2 27L22.2 21M23.8 27L17.8 21"/>`
+        + `<path d="M14 6Q11 11 14 16M26 6Q29 11 26 16M9.5 3Q5 11 9.5 19M30.5 3Q35 11 30.5 19"/>`,
+      2.2,
+    ),
+};
 const DIARY_ART = {
   // Plants, a planted aquarium, trading, and money with a sprout on it.
   selftaught: () => {
@@ -1566,6 +1583,9 @@ function recordFiles() {
     "stamp-card": svg(STAMP_BOX, STAMP_ART.card()),
     "stamp-code": svg(STAMP_BOX, STAMP_ART.code()),
     "stamp-cart": svg(STAMP_BOX, STAMP_ART.cart()),
+    "ribbon-cap": svg("0 0 40 40", RIBBON_ART.cap()),
+    "ribbon-compass": svg("0 0 40 40", RIBBON_ART.compass()),
+    "ribbon-tower": svg("0 0 40 40", RIBBON_ART.tower()),
     "diary-selftaught": svg("0 0 130 142", DIARY_ART.selftaught()),
     "diary-cap": svg("0 0 120 80", DIARY_ART.cap()),
     "diary-podium": svg("0 0 140 80", DIARY_ART.podium()),

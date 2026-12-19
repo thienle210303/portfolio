@@ -452,6 +452,8 @@ export interface Certification {
     readonly drawing: "bank" | "card" | "code" | "cart";
     readonly image: RecordImage;
   };
+  /** With no stamp, its rosette's drawing on the album (`ribbon-<drawing>.svg`). */
+  readonly ribbon?: RibbonDrawing;
 }
 
 export interface Achievement {
@@ -460,7 +462,12 @@ export interface Achievement {
   readonly context: string;
   readonly date: Maybe<string>;
   readonly note?: string;
+  /** With no scan, its rosette's drawing on the album (`ribbon-<drawing>.svg`). */
+  readonly ribbon?: RibbonDrawing;
 }
+
+/** A rosette's drawing (round 37): a mortarboard, a compass, a radio tower. */
+export type RibbonDrawing = "cap" | "compass" | "tower";
 
 /* -------------------------------------------------------------------------- */
 /* Code highlighting                                                           */
@@ -499,7 +506,8 @@ export interface RecordCopy {
   /** The section's visible name. */
   readonly name: string;
   readonly pressed: { readonly heading: string; readonly lead: string; readonly slice: string };
-  readonly contents: { readonly heading: string; readonly note: string };
+  /** `continued` heads the contents' second page, where the page is narrow (round 38). */
+  readonly contents: { readonly heading: string; readonly note: string; readonly continued: string };
   readonly certificates: string;
   /** Round 37: the album section's words (`#certificates`). */
   readonly album: {

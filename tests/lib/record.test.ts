@@ -4,8 +4,6 @@ import { careerEntries, certifications, record } from "@/content/portfolio";
 import type { CareerEntry, Certification } from "@/types/portfolio";
 import {
   buildSlice,
-  CARD_SLOTS,
-  CARD_WIDTH,
   chapterPages,
   contentsChapters,
   diaryChapters,
@@ -17,7 +15,6 @@ import {
   pageKinds,
   recordYears,
   SHARED_PAGE_MAX,
-  SLICE_CENTRE,
   startYear,
 } from "@/lib/record";
 import { figureTokens, hasToken } from "./figures";
@@ -42,9 +39,9 @@ describe("the Record's content", () => {
     }
   });
 
-  it("AT&T gets nothing new: no stamp, no date, no image", () => {
+  it("AT&T gets nothing new: no stamp, no date, no image (only its rosette's drawing, round 37)", () => {
     const att = CERTS.find((c) => c.issuer === "AT&T");
-    expect(att).toEqual({ id: "att", name: "Technology Academy", issuer: "AT&T", date: undefined });
+    expect(att).toEqual({ id: "att", name: "Technology Academy", issuer: "AT&T", date: undefined, ribbon: "tower" });
   });
 
   it("the five pressed are the same five whatever a chapter does", () => {
@@ -100,27 +97,8 @@ describe("the slice", () => {
     }
   });
 
-  it("ties each pressed card to its dot", () => {
-    expect(slice.strings.map((s) => s.entryId)).toEqual(featuredEntries().map((e) => e.id));
-    for (const s of slice.strings) {
-      const dot = slice.dots.find((d) => d.entryId === s.entryId)!;
-      expect(dot.featured).toBe(true);
-      expect(s.d.startsWith(`M${dot.x} ${dot.y}L`)).toBe(true);
-    }
-  });
-
-  it("leaves a gutter between any two pressed cards, and none on the slice (round 33)", () => {
-    // Card boxes in board units, at a generous height for a four-line note.
-    const boxes = CARD_SLOTS.map((c) => ({ x: c.x, y: c.y, w: CARD_WIDTH, h: 120 }));
-    for (const [i, a] of boxes.entries()) {
-      for (const b of boxes.slice(i + 1)) {
-        const apart = a.x + a.w + 16 <= b.x || b.x + b.w + 16 <= a.x || a.y + a.h + 16 <= b.y || b.y + b.h + 16 <= a.y;
-        expect(apart, `${JSON.stringify(a)} and ${JSON.stringify(b)}`).toBe(true);
-      }
-      const nx = Math.max(a.x, Math.min(SLICE_CENTRE.x, a.x + a.w));
-      const ny = Math.max(a.y, Math.min(SLICE_CENTRE.y, a.y + a.h));
-      expect(Math.hypot(nx - SLICE_CENTRE.x, ny - SLICE_CENTRE.y)).toBeGreaterThan(slice.radius + 7);
-    }
+  it("puts each pressed entry's dot on the slice, marked featured", () => {
+    for (const e of featuredEntries()) expect(slice.dots.find((d) => d.entryId === e.id)?.featured, e.id).toBe(true);
   });
 
   it("is the same every time", () => {
@@ -141,7 +119,7 @@ describe("the Diary's chapters and pages", () => {
 
   it("number the pages: the summary, the contents, the chapters', the certificates", () => {
     const pages = diaryPages();
-    expect(pages.map((p) => p.kind).filter((k) => k === "summary" || k === "contents" || k === "certificates")).toEqual(["summary", "contents", "certificates"]);
+    expect(pages.map((p) => p.kind).filter((k) => k === "summary" || k === "contents" || k === "contents-more" || k === "certificates")).toEqual(["summary", "contents", "contents-more", "certificates"]);
     expect(new Set(pages.map((p) => p.key)).size).toBe(pages.length);
     expect(new Set(pages.map((p) => diaryPageId(p))).size).toBe(pages.length);
     for (const chapter of diaryChapters()) expect(chapterPages(chapter)[0].opens, chapter.id).toBe(chapter.id);
@@ -162,7 +140,7 @@ describe("the Diary's chapters and pages", () => {
     for (const page of diaryPages()) {
       const kinds = pageKinds(page);
       if (page.kind === "entry") expect(kinds).toHaveLength(1);
-      if (page.kind === "summary" || page.kind === "contents" || page.kind === "certificates") expect(kinds).toEqual([]);
+      if (page.kind === "summary" || page.kind === "contents" || page.kind === "contents-more" || page.kind === "certificates") expect(kinds).toEqual([]);
     }
   });
 

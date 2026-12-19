@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { achievements, careerEntries, certifications, record } from "@/content/portfolio";
-import { resolved, type Achievement, type Certification, type RecordImage } from "@/types/portfolio";
+import { Drawing } from "@/components/scenery/Drawing";
+import { resolved, type Achievement, type RibbonDrawing, type Certification, type RecordImage } from "@/types/portfolio";
 import { ImageDialog } from "@/sections/Record/ImageDialog";
 import { certificateMeta } from "@/sections/Record/Stamps";
 
@@ -29,6 +30,7 @@ interface Ribbon {
   readonly id: string;
   readonly name: string;
   readonly detail: string;
+  readonly drawing?: RibbonDrawing;
 }
 
 /** An achievement's scan is its career entry's `award`, by the `a-<entry id>` naming. */
@@ -57,7 +59,7 @@ export function buildWall(): { readonly prints: readonly Print[]; readonly ribbo
     if (c.stamp) {
       prints.push({ id: c.id, image: c.stamp.image, title: c.name, meta: certificateMeta(c), who: c.issuer, what: c.name, when: shortDate(date), at: when(date) });
     } else {
-      ribbons.push({ id: c.id, name: `${c.issuer} ${c.name}`, detail: c.issuer });
+      ribbons.push({ id: c.id, name: `${c.issuer} ${c.name}`, detail: c.issuer, drawing: c.ribbon });
     }
   }
   for (const a of awards) {
@@ -69,7 +71,7 @@ export function buildWall(): { readonly prints: readonly Print[]; readonly ribbo
       const meta = [a.context, date].filter(Boolean).join(" · ");
       prints.push({ id: a.id, image, title: a.title, meta, who: event.split(",")[0]!, what: built ?? event, place: a.title, when: shortDate(date), at: when(date) });
     } else {
-      ribbons.push({ id: a.id, name: a.title, detail: [a.context, date].filter(Boolean).join(" · ") });
+      ribbons.push({ id: a.id, name: a.title, detail: [a.context, date].filter(Boolean).join(" · "), drawing: a.ribbon });
     }
   }
   return { prints: prints.toSorted((x, y) => y.at - x.at), ribbons };
@@ -156,7 +158,9 @@ export default function Certificates() {
         <ul role="list" className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-5">
           {ribbons.map((r) => (
             <li key={r.id} data-album-ribbon="" className="flex max-w-[20rem] items-center gap-3">
-              <span aria-hidden="true" className="album-rosette shrink-0 text-accent" />
+              <span aria-hidden="true" className="album-rosette shrink-0 text-accent">
+                {r.drawing ? <Drawing name={`ribbon-${r.drawing}`} className="absolute top-1 left-1 z-[1] size-8" /> : null}
+              </span>
               <p>
                 <span className="block font-display text-[length:var(--step-0)] leading-tight font-semibold text-fg">{r.name}</span>
                 <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{r.detail}</span>

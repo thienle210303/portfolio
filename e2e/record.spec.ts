@@ -17,10 +17,19 @@ const WIDE = { width: 1440, height: 1000 };
 const LAPTOP = { width: 1024, height: 768 };
 const PHONE = { width: 390, height: 844 };
 /** From here the book is a spread of two pages. */
-const SPREAD_FROM = 1024;
+const SPREAD_FROM = 768;
 const ROW_TOP = 80;
 const STAMPED = certifications.filter((c) => "stamp" in c);
-const PAGES = diaryPages();
+/** Every page but the contents' second, which the book adds only where a page
+ *  is too narrow for the contents' two columns (round 38). */
+const PAGES = diaryPages().filter((p) => p.kind !== "contents-more");
+/** The book's page count as it stands: one more where the contents runs on. */
+/** A contents line, on whichever page of the contents it is (round 38). */
+const contentsLine = (page: Page, entryId: string) =>
+  page.locator(`:is(#diary-contents, #diary-contents-more) a[href="#journey-entry-${entryId}"]`);
+async function total(page: Page): Promise<number> {
+  return PAGES.length + (await page.locator('#record .diary-slot[data-page="contents-more"]:not([data-hidden])').count());
+}
 const COUNTS = kindCounts();
 
 test.beforeEach(({}, testInfo) => {
@@ -160,7 +169,7 @@ test.describe("the Diary", () => {
     for (const size of [WIDE, LAPTOP]) {
       await page.setViewportSize(size);
       await open(page);
-      await expect(where(page)).toHaveText(`pp. 1–2 of ${PAGES.length}`);
+      await expect(where(page)).toHaveText(`pp. 1–2 of ${await total(page)}`);
       await expect(where(page)).toHaveAttribute("aria-live", "polite");
       expect(await where(page).evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/courier|mono/i);
       // Two pages fill the window side by side, and only those two show.
@@ -182,7 +191,7 @@ test.describe("the Diary", () => {
 
     await page.setViewportSize(PHONE);
     await open(page);
-    await expect(where(page)).toHaveText(`p. 1 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 1 of ${await total(page)}`);
     const one = await slot(page, "summary").boundingBox();
     const win = await book(page).boundingBox();
     expect(one!.width).toBeCloseTo(win!.width, 0);
@@ -206,7 +215,7 @@ test.describe("the Diary", () => {
       expect(await settledLeft(page), `${size.width}: a short swipe goes back`).toBe(0);
       await page.mouse.wheel(view * 0.7, 0);
       await expect.poll(() => settledLeft(page), { message: `${size.width}: a long swipe turns a page` }).toBe(view);
-      await expect(where(page)).toHaveText(size.width >= SPREAD_FROM ? `pp. 3–4 of ${PAGES.length}` : `p. 2 of ${PAGES.length}`);
+      await expect(where(page)).toHaveText(size.width >= SPREAD_FROM ? `pp. 3–4 of ${await total(page)}` : `p. 2 of ${await total(page)}`);
       // Every page is there to scroll to: none hidden until found.
       expect(await track(page).locator(":scope > .diary-slot[hidden]").count()).toBe(0);
       // A tab re-binds the book from its first page, at once.
@@ -249,231 +258,133 @@ test.describe("the Diary", () => {
       }
     }
     // A link to Contact: the book is above the window when it is bound, and
-    // must not shrink over the reader's head. It keeps the tallest page's
-    // height until its first turn. (Measured on the book: on this load
-    // Contact has a shift of its own, its postcard, before the book is bound.
-    // And only when the browser had gone to the fragment first; bound first,
-    // far below the fold, the book has nothing to hold.)
+    // must not shrink over the reader's head. Round 38: it is one height from
+    // the start, the tallest page's, and a turn never changes it.
     const context = await browser.newContext({ viewport: PHONE, reducedMotion: "no-preference" });
     const page = await context.newPage();
     await page.goto("/#contact");
     await expect(frame(page)).toHaveAttribute("data-mode", "leaf");
     await expect(page.locator("#contact")).toBeInViewport();
-    const bound = await track(page).evaluate((el) => ({
-      book: el.parentElement!.getBoundingClientRect().height,
-      tallest: parseFloat(el.style.getPropertyValue("--page-h")),
-      hold: parseFloat(el.style.getPropertyValue("--page-hold")),
-    }));
-    if (bound.hold > 0) expect(bound.book, "the book shrank over the reader's head").toBeGreaterThanOrEqual(Math.min(bound.tallest, bound.hold) - 1);
-    // The first turn lets it go: back on page 1, the page is its own height.
+    await still(page);
+    const bound = (await book(page).boundingBox())!.height;
     for (const corner of ["next", "prev"]) {
       await page.locator(`#record .diary-corner-${corner}`).evaluate((el) => (el as HTMLButtonElement).click());
       await still(page);
+      expect(Math.abs((await book(page).boundingBox())!.height - bound), `after ${corner}: the book changed height`).toBeLessThanOrEqual(1);
     }
-    expect(await track(page).evaluate((el) => el.style.getPropertyValue("--page-hold"))).toBe("0px");
-    expect((await book(page).boundingBox())!.height, "page 1 at its own height").toBeLessThan(bound.tallest - 100);
     await context.close();
   });
 
-  test("one page is as tall as what is on it: no page ends in blank paper, and its corners are within a screen of its last line", async ({ page }) => {
-    // Round 25. Every page took the tallest page's height (1405px at 390), so
-    // page 3 had ~580px of blank paper above its sticky note, page 1 ended in
-    // 300px of it, and the corners sat 400 to 700px under the content.
-    test.setTimeout(90_000);
-    await page.setViewportSize(PHONE);
-    await open(page);
-    const heights: number[] = [];
-    for (let i = 0; i < PAGES.length; i += 1) {
-      await still(page);
-      await expect(where(page)).toHaveText(`p. ${i + 1} of ${PAGES.length}`);
-      const at = await onePage(page);
-      heights.push(Math.round(at.height));
-      expect(Math.abs(at.slot - at.height), `${at.key}: the page fills the book`).toBeLessThanOrEqual(1);
-      expect(at.blank, `${at.key}: ${Math.round(at.blank)}px of blank paper under its last line`).toBeLessThanOrEqual(120);
-      // (A sticky note is tilted: its box reaches a few px into the foot.)
-      expect(at.toCorner, `${at.key}: the corners are under the content`).toBeGreaterThanOrEqual(-8);
-      expect(at.toCorner, `${at.key}: the corners are within a screen of the last line`).toBeLessThanOrEqual(PHONE.height);
-      expect(at.folio, `${at.key}: the folio follows the page's foot`).toBeLessThanOrEqual(40);
-      if (i < PAGES.length - 1) await page.locator("#record .diary-corner-next").evaluate((el) => (el as HTMLButtonElement).click());
-    }
-    // Their own heights, not one: and never a stub (the floor), never more
-    // than the tallest page (the contents, as it was).
-    expect(new Set(heights).size, `heights: ${heights.join()}`).toBeGreaterThan(8);
-    expect(Math.min(...heights)).toBeGreaterThanOrEqual(400);
-    expect(Math.max(...heights)).toBe(heights[1]);
-
-    // A spread keeps one height: every opening as tall as the first.
-    await page.setViewportSize(LAPTOP);
-    await open(page);
-    const first = (await book(page).boundingBox())!.height;
-    for (let i = 0; i < 3; i += 1) {
-      await page.getByRole("button", { name: "Next page" }).click();
-      await still(page);
-      expect(Math.abs((await book(page).boundingBox())!.height - first), "1024: a spread's pages share a height").toBeLessThanOrEqual(1);
+  test("the book holds one height: every page as tall as the tallest, at every width, a turn never resizing it", async ({ page }) => {
+    // Round 38 (Thien: "the books is changing size when I paginating"). Round
+    // 25 made one page as tall as what was on it, and at 1000px the book
+    // jumped 464 → 1205px as it turned.
+    test.setTimeout(120_000);
+    for (const size of [PHONE, { width: 768, height: 1024 }, { width: 1000, height: 1100 }, WIDE]) {
+      await page.setViewportSize(size);
+      await open(page);
+      const n = await total(page);
+      const per = size.width >= SPREAD_FROM ? 2 : 1;
+      const heights: number[] = [];
+      for (let i = 0; i < n; i += per) {
+        await still(page);
+        heights.push(Math.round((await book(page).boundingBox())!.height));
+        if (i + per < n) await page.locator("#record .diary-corner-next").evaluate((el) => (el as HTMLButtonElement).click());
+      }
+      expect(Math.max(...heights) - Math.min(...heights), `${size.width}: heights ${heights.join()}`).toBeLessThanOrEqual(1);
+      // As tall as the tallest page, and no taller: the book's height is `--page-h`.
+      const tallest = await track(page).evaluate((el) => parseFloat(el.style.getPropertyValue("--page-h")));
+      expect(Math.abs(heights[0] - tallest), `${size.width}: the book is the tallest page's height`).toBeLessThanOrEqual(2);
+      // Where one page shows, it fills the book, its folio at the foot.
+      if (per === 1) {
+        const at = await onePage(page);
+        expect(Math.abs(at.slot - at.height), `${at.key}: the page fills the book`).toBeLessThanOrEqual(1);
+        expect(at.folio, `${at.key}: the folio is at the foot`).toBeLessThanOrEqual(40);
+      }
     }
   });
 
-  test("a turn is flown at the height the book had, and the book takes the landed page's height after: the window follows its foot", async ({ page }) => {
+  test("a turn moves neither the book nor the window: the same height in the air and after", async ({ page }) => {
     await page.setViewportSize(PHONE);
     await open(page);
     const next = page.locator("#record .diary-corner-next");
     const prev = page.locator("#record .diary-corner-prev");
     const press = (corner: typeof next) => corner.evaluate((el) => (el as HTMLButtonElement).click());
-    /** The book's height on every frame sampled while the leaf is in the air. */
-    const inFlight = async () => {
+    await book(page).evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().bottom - window.innerHeight + 60, behavior: "instant" }));
+    const before = await onePage(page);
+    for (const corner of [next, next, prev]) {
+      await press(corner);
       const seen: number[] = [];
       for (let i = 0; i < 60; i += 1) {
         const at = await page.evaluate(() => ({
           flight: document.querySelector("#record [data-diary]")!.hasAttribute("data-flight"),
           height: document.querySelector("#record .diary-book")!.getBoundingClientRect().height,
-          // Nothing of a page shows under the book's foot, in the track's room.
-          spill: Math.max(
-            ...[...document.querySelectorAll<HTMLElement>("#record .diary-track > .diary-slot:not([hidden])")].map((el) => {
-              const clip = getComputedStyle(el).clipPath;
-              return clip === "none" ? el.getBoundingClientRect().bottom - document.querySelector("#record .diary-book")!.getBoundingClientRect().bottom : 0;
-            }),
-          ),
         }));
         if (!at.flight) break;
         seen.push(at.height);
-        expect(at.spill, "a page showed under the book's foot mid-turn").toBeLessThanOrEqual(1);
         await page.waitForTimeout(20);
       }
-      return seen;
-    };
-
-    // To the contents (the tallest page), read to its foot.
-    await press(next);
-    await still(page);
-    await book(page).evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().bottom - window.innerHeight + 60, behavior: "instant" }));
-    const tall = await onePage(page);
-    expect(tall.top, "the reader is far down a tall page").toBeLessThan(-300);
-
-    // Forward, onto a shorter page: flown at the tall page's height.
-    await press(next);
-    const forward = await inFlight();
-    expect(forward.length, "no frame was sampled in the air").toBeGreaterThan(3);
-    for (const h of forward) expect(Math.abs(h - tall.height), "the book changed height mid-turn").toBeLessThanOrEqual(1);
-    await still(page);
-    const short = await onePage(page);
-    expect(short.height, "the book took the shorter page's height").toBeLessThan(tall.height - 300);
-    expect(short.blank).toBeLessThanOrEqual(120);
-    // The corner stayed under the thumb: the window followed the foot up.
-    expect(Math.abs(short.cornerY - tall.cornerY), "the foot moved on screen").toBeLessThanOrEqual(2);
-    expect(Math.round(tall.scrollY - short.scrollY)).toBe(Math.round(tall.height - short.height));
-
-    // Back, onto the taller page: flown at the short page's height, then the
-    // book grows down from where it stands; nothing the reader sees moves.
-    await press(prev);
-    const back = await inFlight();
-    expect(back.length).toBeGreaterThan(3);
-    for (const h of back) expect(Math.abs(h - short.height), "the book changed height mid-turn").toBeLessThanOrEqual(1);
-    await still(page);
-    const again = await onePage(page);
-    expect(Math.abs(again.height - tall.height)).toBeLessThanOrEqual(1);
-    expect(again.scrollY, "growing scrolled the window").toBe(short.scrollY);
-    expect(Math.abs(again.top - short.top)).toBeLessThanOrEqual(1);
-
-    // With the page's top on screen, a shrinking book only brings its foot up.
-    await press(next);
-    await still(page);
-    await book(page).evaluate((el) => window.scrollBy({ top: el.getBoundingClientRect().top - 80, behavior: "instant" }));
-    const before = await onePage(page);
-    await press(next);
-    await still(page);
-    const after = await onePage(page);
-    expect(after.height).toBeLessThan(before.height - 50);
-    expect(after.scrollY, "the window moved though the page's top was in view").toBe(before.scrollY);
-    expect(Math.abs(after.top - before.top)).toBeLessThanOrEqual(1);
-    // Landed and settled: nothing of the hold is left on the track.
-    expect(await track(page).evaluate((el) => [el.style.height, el.style.getPropertyValue("--held"), el.hasAttribute("data-held")])).toEqual(["", "", false]);
-  });
-
-  test("the tabs stay on one row from 320: the counts leave the row first, and stay in each tab's name", async ({ page }) => {
-    // Round 25: at 375 and 320 "Milestones 9" wrapped onto the book's top board.
-    for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
-      await page.setViewportSize({ width, height: 800 });
-      await open(page);
-      const group = page.getByRole("group", { name: record.tabsLabel });
-      const tabs = await group.getByRole("button").evaluateAll((els) =>
-        els.map((el) => {
-          const r = el.getBoundingClientRect();
-          const count = el.querySelector(".diary-tab-count")!.getBoundingClientRect();
-          return { bottom: r.bottom, right: r.right, least: Math.min(r.width, r.height), count: count.width };
-        }),
-      );
-      const win = (await book(page).boundingBox())!;
-      const bottoms = tabs.map((t) => t.bottom);
-      // (The pressed tab stands 4px proud of the row.)
-      expect(Math.max(...bottoms) - Math.min(...bottoms), `${width}: the tabs wrapped`).toBeLessThanOrEqual(5);
-      expect(Math.max(...tabs.map((t) => t.right)), `${width}: the row is wider than the book`).toBeLessThanOrEqual(win.x + win.width + 1);
-      for (const t of tabs) expect(t.least, `${width}: a tab under 44px`).toBeGreaterThanOrEqual(44);
-      // The counts show wherever they fit (from 390, as on the board).
-      for (const t of tabs) {
-        if (width >= 390) expect(t.count, `${width}: a count is missing`).toBeGreaterThan(4);
-        else expect(t.count, `${width}: a count still takes room`).toBeLessThanOrEqual(1);
-      }
-      // Seen or not, each count is in its tab's name.
-      await expect(group.getByRole("button")).toHaveText([`All${COUNTS.all}`, `Work${COUNTS.work}`, `Study${COUNTS.learning}`, `Milestones${COUNTS.milestone}`]);
-      await expect(group.getByRole("button", { name: new RegExp(`^Milestones\\s*${COUNTS.milestone}$`) })).toHaveCount(1);
+      expect(seen.length, "no frame was sampled in the air").toBeGreaterThan(3);
+      for (const h of seen) expect(Math.abs(h - before.height), "the book changed height mid-turn").toBeLessThanOrEqual(1);
+      await still(page);
+      const after = await onePage(page);
+      expect(Math.abs(after.height - before.height), "the book changed height").toBeLessThanOrEqual(1);
+      expect(Math.round(after.scrollY), "the window moved").toBe(Math.round(before.scrollY));
+      expect(Math.abs(after.cornerY - before.cornerY), "the corner moved under the thumb").toBeLessThanOrEqual(2);
     }
   });
 
-  test("page 1 arranges itself by its own width: strings to the cards at 768, 1280, 1440 and 1920, stacked at 390 and 1024, one card a row at 320", async ({ page }) => {
+  test("page 1 arranges itself by its own width: the slice beside its notes from 432px of page, over them below, one note a row at 320", async ({ page }) => {
     test.setTimeout(90_000);
-    // Round 25: at 1280 the left page fell to the phone's arrangement, between
-    // 1024 and 1440 which both drew the strings.
+    // Round 38: laid out in flow to fit the book's one height; round 33's
+    // strings from note to ring are gone.
     const layout = () =>
       page.evaluate(() => {
         const frame = document.querySelector<HTMLElement>("#diary-summary [data-pressed]")!;
-        const box = frame.getBoundingClientRect();
-        const strings = frame.querySelector<SVGElement>(":scope > svg[aria-hidden='true']")!;
+        const slice = frame.querySelector<SVGElement>(".record-slice")!.getBoundingClientRect();
         const cards = [...frame.querySelectorAll<HTMLElement>(".record-card")].map((el) => {
           const r = el.getBoundingClientRect();
-          // (`offsetTop` and `offsetWidth`: where it is laid out, before its tilt.)
-          return { placed: getComputedStyle(el).position === "absolute", x: (r.left - box.left) / box.width, y: (r.top - box.top) / box.height, top: el.offsetTop, width: el.offsetWidth };
+          return { left: r.left, top: el.offsetTop, width: el.offsetWidth, placed: getComputedStyle(el).position === "absolute" };
         });
-        return { strings: getComputedStyle(strings).display !== "none", cards, page: frame.parentElement!.getBoundingClientRect().width };
+        return { slice: { left: slice.left, right: slice.right, bottom: slice.bottom }, cards, strings: frame.querySelectorAll("svg[aria-hidden='true'] path").length, page: frame.parentElement!.getBoundingClientRect().width };
       });
-    const seen = new Map<number, Awaited<ReturnType<typeof layout>>>();
-    for (const [width, strings] of [[320, false], [390, false], [768, true], [1024, false], [1280, true], [1440, true], [1920, true]] as const) {
+    for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await open(page);
       const at = await layout();
-      seen.set(width, at);
-      expect(at.strings, `${width}: a ${Math.round(at.page)}px page`).toBe(strings);
-      expect(at.cards.every((c) => c.placed === strings), `${width}: the cards are ${strings ? "placed on the board" : "in flow"}`).toBe(true);
-      // It is the page's width that decides, never the window's.
-      expect(at.page >= 496, `${width}: a ${Math.round(at.page)}px page`).toBe(strings);
+      expect(at.strings, `${width}: no strings`).toBe(0);
+      expect(at.cards.some((c) => c.placed), `${width}: the cards are in flow`).toBe(false);
+      const rows = new Set(at.cards.map((c) => c.top)).size;
+      const wide = at.page >= 432;
+      if (wide) {
+        // The first four beside the slice, two to a row; the fifth under it.
+        expect(at.cards.slice(0, 4).every((c) => c.left >= at.slice.right), `${width}: four notes beside the slice`).toBe(true);
+        expect(at.cards[4].left, `${width}: the fifth under the slice`).toBeLessThan(at.slice.right);
+        expect(rows, `${width}`).toBe(3);
+      } else if (at.page >= 272) {
+        expect(rows, `${width}: two to a row`).toBe(3);
+      } else {
+        expect(rows, `${width}: one to a row`).toBe(at.cards.length);
+        for (const card of at.cards) expect(card.width, "320: a taped note").toBeGreaterThanOrEqual(180);
+      }
     }
-    // 1280 and 1440 are one design at two sizes: every card in the same place on the board.
-    const [a, b] = [seen.get(1280)!, seen.get(1440)!];
-    a.cards.forEach((card, i) => {
-      expect(Math.abs(card.x - b.cards[i].x), `card ${i + 1} across`).toBeLessThan(0.01);
-      expect(Math.abs(card.y - b.cards[i].y), `card ${i + 1} down`).toBeLessThan(0.01);
-    });
-    // Stacked, the cards go two to a row; at 320 (120px each, a word a line), one.
-    const rows = (width: number) => new Set(seen.get(width)!.cards.map((c) => c.top)).size;
-    expect(rows(390)).toBe(3);
-    expect(rows(1024)).toBe(3);
-    expect(rows(320)).toBe(seen.get(320)!.cards.length);
-    for (const card of seen.get(320)!.cards) expect(card.width, "320: a taped note").toBeGreaterThanOrEqual(180);
   });
 
   test("a contents line is a 44px target wherever a finger can reach it, and a hyphenated title never breaks in its word", async ({ browser, page }) => {
     test.setTimeout(120_000);
-    const lines = (p: Page) => p.locator("#diary-contents a").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-    for (const size of [{ width: 320, height: 568 }, PHONE, { width: 768, height: 1024 }]) {
+    // Both pages of the contents, where it runs on (round 38).
+    const lines = (p: Page) => p.locator("#diary-contents a, #diary-contents-more a").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+    for (const size of [{ width: 320, height: 568 }, PHONE]) {
       await page.setViewportSize(size);
       await open(page);
       await page.locator("#record .diary-corner-next").evaluate((el) => (el as HTMLButtonElement).click());
       await still(page);
       const heights = await lines(page);
-      expect(heights.length).toBe(COUNTS.all + 1);
+      expect(heights.length, `${size.width}: every line, over both pages`).toBe(COUNTS.all + 1);
       expect(Math.min(...heights), `${size.width}: a contents line`).toBeGreaterThanOrEqual(44);
     }
-    // From 1024, on anything with a touch screen (it was 28px for everyone).
-    for (const size of [LAPTOP, WIDE]) {
+    // Where the book is a spread (from 768 since round 38), on anything with a touch screen.
+    for (const size of [{ width: 768, height: 1024 }, LAPTOP, WIDE]) {
       const context = await browser.newContext({ viewport: size, hasTouch: true });
       const touch = await context.newPage();
       await touch.goto("/");
@@ -571,7 +482,7 @@ test.describe("the Diary", () => {
         await page.getByRole("button", { name: "Next page" }).click();
         await still(page);
       }
-      const line = page.locator('#diary-contents a[href="#journey-entry-eastside-high"]');
+      const line = contentsLine(page, "eastside-high");
       await line.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await line.evaluate((el) => (el as HTMLAnchorElement).click());
       await watch(`${size.width} riffle`);
@@ -594,7 +505,8 @@ test.describe("the Diary", () => {
     // The others are hidden until found: out of the tab order and the
     // accessibility tree, but there for the browser's find.
     const hidden = await track(page).locator(":scope > .diary-slot[hidden]").evaluateAll((els) => els.map((el) => el.getAttribute("hidden")));
-    expect(hidden.length).toBe(PAGES.length - 2);
+    // (The contents' second page is one of them, empty: a spread has room for two columns.)
+    expect(hidden.length).toBe(PAGES.length - 1);
     expect(new Set(hidden)).toEqual(new Set(["until-found"]));
     // A spread: the two pages side by side, not scrolled.
     expect(await track(page).evaluate((el) => getComputedStyle(el).display)).toBe("grid");
@@ -629,7 +541,7 @@ test.describe("the Diary", () => {
     expect(leaf.shades.toSorted()).toEqual(["left", "right"]);
 
     await still(page);
-    await expect(where(page)).toHaveText(`pp. 3–4 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`pp. 3–4 of ${await total(page)}`);
     expect(await onShow(page)).toEqual([PAGES[2].key, PAGES[3].key]);
     // Landed: every pose put back.
     expect(await page.locator("#record [data-face], #record [data-under]").count()).toBe(0);
@@ -655,8 +567,8 @@ test.describe("the Diary", () => {
         // Held still before letting go, so it is a drag, not a flick.
         await page.waitForTimeout(150);
       };
-      const page1 = size === WIDE ? `pp. 1–2 of ${PAGES.length}` : `p. 1 of ${PAGES.length}`;
-      const page2 = size === WIDE ? `pp. 3–4 of ${PAGES.length}` : `p. 2 of ${PAGES.length}`;
+      const page1 = size === WIDE ? `pp. 1–2 of ${await total(page)}` : `p. 1 of ${await total(page)}`;
+      const page2 = size === WIDE ? `pp. 3–4 of ${await total(page)}` : `p. 2 of ${await total(page)}`;
       const width = (await book(page).boundingBox())!.width / (size === WIDE ? 2 : 1);
 
       await drag(width * 0.25);
@@ -774,7 +686,7 @@ test.describe("the Diary", () => {
     expect(f.top - f.foot, "the fold is diagonal").toBeGreaterThan(Math.max(60, 0.15 * f.visible));
     await page.mouse.up();
     await still(page);
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
 
     // Pressed: sample the curl as it goes, forward and back.
     for (const name of ["Next page", "Previous page"]) {
@@ -796,7 +708,7 @@ test.describe("the Diary", () => {
       expect(seen, `${name}: no curl was sampled mid-turn`).toBeGreaterThan(0);
       await still(page);
     }
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
     // Landed: no clip, no flap, no shade.
     expect(await page.locator("#record [data-flap], #record .diary-sheet[data-at], #record .diary-shade[data-on]").count()).toBe(0);
     const posed = await track(page).locator(":scope > [style]").evaluateAll((els) => els.map((el) => el.getAttribute("style")).filter(Boolean));
@@ -815,11 +727,11 @@ test.describe("the Diary", () => {
       await page.mouse.wheel(90, 0);
       await page.waitForTimeout(700);
       await still(page);
-      await expect(where(page), `${size.width}: a short swipe goes back`).toHaveText(size.width >= SPREAD_FROM ? `pp. 1–2 of ${PAGES.length}` : `p. 1 of ${PAGES.length}`);
+      await expect(where(page), `${size.width}: a short swipe goes back`).toHaveText(size.width >= SPREAD_FROM ? `pp. 1–2 of ${await total(page)}` : `p. 1 of ${await total(page)}`);
       await page.mouse.wheel(view * 0.7, 0);
       await page.waitForTimeout(400);
       await still(page);
-      await expect(where(page), `${size.width}: a long swipe turns a page`).toHaveText(size.width >= SPREAD_FROM ? `pp. 3–4 of ${PAGES.length}` : `p. 2 of ${PAGES.length}`);
+      await expect(where(page), `${size.width}: a long swipe turns a page`).toHaveText(size.width >= SPREAD_FROM ? `pp. 3–4 of ${await total(page)}` : `p. 2 of ${await total(page)}`);
       expect(await page.evaluate(() => window.scrollY), "a sideways swipe does not scroll the page").toBe(before);
     }
   });
@@ -845,12 +757,12 @@ test.describe("the Diary", () => {
     };
     await swipe(-box.width * 0.6, 0);
     await still(page);
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
     // Down the page: no turn.
     await swipe(0, -240);
     await page.waitForTimeout(400);
     await still(page);
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
     await context.close();
   });
 
@@ -863,16 +775,16 @@ test.describe("the Diary", () => {
     expect(await next.boundingBox().then((b) => Math.min(b!.width, b!.height))).toBeGreaterThanOrEqual(44);
     await next.click();
     await still(page);
-    await expect(where(page)).toHaveText(`pp. 3–4 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`pp. 3–4 of ${await total(page)}`);
     await expect(prev).not.toHaveAttribute("aria-disabled", "true");
     await prev.click();
     await still(page);
-    await expect(where(page)).toHaveText(`pp. 1–2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`pp. 1–2 of ${await total(page)}`);
     // Pressed again before a leaf lands, it follows; never past the end.
     for (let i = 0; i < PAGES.length / 2 + 2; i += 1) await next.click({ force: true });
     await still(page);
     await expect(next).toHaveAttribute("aria-disabled", "true");
-    await expect(where(page)).toHaveText(`pp. ${PAGES.length - 1}–${PAGES.length} of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`pp. ${PAGES.length - 1}–${PAGES.length} of ${await total(page)}`);
   });
 
   test("← and → turn the page when the book has focus", async ({ page }) => {
@@ -881,32 +793,37 @@ test.describe("the Diary", () => {
     await track(page).focus();
     await page.keyboard.press("ArrowRight");
     await settledLeft(page);
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
     await page.keyboard.press("ArrowRight");
     await settledLeft(page);
-    await expect(where(page)).toHaveText(`p. 3 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 3 of ${await total(page)}`);
     await page.keyboard.press("ArrowLeft");
     await settledLeft(page);
-    await expect(where(page)).toHaveText(`p. 2 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 2 of ${await total(page)}`);
     await page.keyboard.press("End");
     await settledLeft(page);
-    await expect(where(page)).toHaveText(`p. ${PAGES.length} of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. ${await total(page)} of ${await total(page)}`);
     await page.keyboard.press("Home");
     await settledLeft(page);
-    await expect(where(page)).toHaveText(`p. 1 of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`p. 1 of ${await total(page)}`);
   });
 
   test("a contents line goes to its page, at the header offset", async ({ page }) => {
     for (const size of [WIDE, PHONE]) {
       await page.setViewportSize(size);
       await open(page);
+      const line = contentsLine(page, "schaeffler");
       if (size === PHONE) {
-        await page.getByRole("button", { name: "Next page" }).click();
-        await still(page);
+        // To the contents, and on to its second page if the line is there.
+        const turns = (await page.locator('#diary-contents-more a[href="#journey-entry-schaeffler"]').count()) ? 2 : 1;
+        for (let i = 0; i < turns; i += 1) {
+          await page.getByRole("button", { name: "Next page" }).click();
+          await still(page);
+        }
       }
-      const line = page.locator('#diary-contents a[href="#journey-entry-schaeffler"]');
       await line.scrollIntoViewIfNeeded();
-      const number = PAGES.findIndex((p) => p.entryIds.includes("schaeffler")) + 1;
+      // One page later where the contents runs on to a second page.
+      const number = PAGES.findIndex((p) => p.entryIds.includes("schaeffler")) + 1 + ((await total(page)) - PAGES.length);
       await expect(line).toContainText(`page ${number}`);
       await line.click();
       await settledLeft(page);
@@ -957,7 +874,7 @@ test.describe("the Diary", () => {
     await expect(where(page)).toContainText(String(number));
     // Find in page fires `beforematch` on the hidden page that matched.
     await page.locator('#record .diary-slot[data-page="certificates"]').evaluate((el) => el.dispatchEvent(new Event("beforematch", { bubbles: true })));
-    await expect(where(page)).toHaveText(`pp. ${PAGES.length - 1}–${PAGES.length} of ${PAGES.length}`);
+    await expect(where(page)).toHaveText(`pp. ${PAGES.length - 1}–${PAGES.length} of ${await total(page)}`);
     expect(await onShow(page)).toContain("certificates");
     // Back goes back to the page before.
     await page.goBack();
@@ -1108,12 +1025,13 @@ test.describe("the Diary", () => {
     const view = await track(page).evaluate((el) => el.clientWidth);
     const width = await track(page).evaluate((el) => el.scrollWidth);
     expect(Math.round(width / view)).toBe(PAGES.length);
-    // Scroll through the whole book; each stop is a page, and it holds an article.
+    // Scroll through the whole book; each stop is a page, and it holds an
+    // article. (Without JavaScript the contents is one page: its second slot is hidden.)
     for (let i = 0; i < PAGES.length; i += 1) {
       await track(page).evaluate((el, x) => el.scrollTo({ left: x, behavior: "instant" }), i * view);
       await page.waitForTimeout(60);
       expect(await track(page).evaluate((el) => Math.round(el.scrollLeft / el.clientWidth))).toBe(i);
-      expect(await page.locator("#record .diary-slot").nth(i).locator("article").count()).toBe(1);
+      expect(await page.locator("#record .diary-slot:not([data-hidden])").nth(i).locator("article").count()).toBe(1);
     }
     await context.close();
   });

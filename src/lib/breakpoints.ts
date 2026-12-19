@@ -10,8 +10,11 @@
 export const BAND = {
   /** Tablet and up: 640px at the default font size. */
   tablet: "(width >= 40rem)",
-  /** Laptop and up: 1024px. The desktop header; the Diary's spread. */
+  /** Laptop and up: 1024px. The desktop header. */
   laptop: "(width >= 64rem)",
+  /** The Diary's spread: 768px (round 38; it was the laptop band). Not a
+   *  layout band: only the book switches here, from one page to two. */
+  spread: "(width >= 48rem)",
   /** Desktop: 1280px. The Journey's board. */
   desktop: "(width >= 80rem)",
 } as const;

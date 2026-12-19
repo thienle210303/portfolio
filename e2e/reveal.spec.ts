@@ -63,8 +63,9 @@ test.describe("no-JS parity", () => {
     // The pages are a scroll-snap track, so with no script every one of them
     // is there to be swiped to (round 23); only the tabs, the corners and the
     // page counter, which are the island's, are not shown.
-    const slots = page.locator("#record .diary-slot");
-    await expect(slots).toHaveCount(diaryPages().length);
+    // (The contents' second page is the island's, round 38: without script the contents is one page.)
+    const slots = page.locator('#record .diary-slot:not([data-page="contents-more"])');
+    await expect(slots).toHaveCount(diaryPages().length - 1);
     for (const slot of await slots.all()) {
       await expect(slot).not.toHaveAttribute("data-hidden", /.*/);
       expect(await slot.evaluate((el) => getComputedStyle(el).display)).toBe("flex");

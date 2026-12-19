@@ -207,14 +207,15 @@ window and grows to 1680; "Watch it grow" sits under my line at every width;
 round 25), the Diary (`#record`, the Record until
 round 23; `#diary` lands beside it: a book whose pages turn (round 24). With
 JavaScript off, and under reduced motion, the pages are a horizontal
-scroll-snap track, one to a view below 1024 and a spread of two from
-there (round 25; it was 1280);
+scroll-snap track, one to a view below 768 and a spread of two from
+there (round 38, Thien's board; 1024 in round 25, 1280 before; the spread's
+own query, `BAND.spread`, 48rem, is not a layout band);
 `DiaryBook.tsx` is the one client island and adds the index tabs, the
 dog-eared corners, ← and → and "p. 3 of 14", and where motion is welcome binds
 the same pages into leaves (`data-mode="leaf"`): on a spread the right page
 turns over the spine in 3D, its back the next left page, with a shadow sweeping
 the page under it and light across its curl. **Where one page shows (below
-1024) it curls from its corner instead** (2026-11-02, my call, like Apple
+768) it curls from its corner instead** (2026-11-02, my call, like Apple
 Books: a hinge turn squashed the page beside the next one, so mid-turn the
 phone looked like a two-page spread). The curl is 2D and stays inside the page
 box (`curl`): the corner, at the foot of what is on screen or at the hand's
@@ -241,13 +242,23 @@ margin, so the pages do not move and no leaf is clipped; `.diary-book` is a
 `flow-root` so that margin cannot collapse through it, the padded track takes
 no pointer events (the pages on show do), its scroll offsets are held at 0, and
 `measure()` leaves the padding out of `--page-h`. `record.spec.ts` fails above
-0.01 load CLS at 1440, 1024 and 390. **Where one page shows, a page is as tall
-as what is on it** (round 25): its floor is `min(29rem, 100svh - 9rem)`,
-`--page-h` is now the cap and the spread's shared height, a turn flies at the
-height the book had and the book then eases to the page that landed. The
-reduced-motion track keeps the tallest height (CSS cannot size each snap page
-on its own across browsers). Page 1 picks its arrangement from its own width
-(strings from 496px), and the tabs' counts drop out before the row wraps. A leaf in perspective looks taller the further
+0.01 load CLS at 1440, 1024 and 390. **The book holds one height** (round 38,
+Thien: "the books is changing size when I paginating"; it reverses round 25's
+"a page is as tall as what is on it", which jumped 464 → 1205px a turn at
+1000px): every page, one or two to a view, is `--page-h`, the tallest page's
+height at that width, so a turn never resizes the book or moves the window,
+and a short page keeps blank paper at its foot. Page 1 and the contents are
+laid out to fit it (page 1 is still the tallest by 8–98px, the narrow spread
+at 768 the most). Page 1 picks its arrangement from its own width: from 432px
+of page the caption over the slice in a column, four notes two to a row beside
+it and the fifth under it; narrower, the slice small beside its caption and
+the notes two to a row under; no strings (round 33's needed the room). The
+contents runs in two columns from 24rem of text box, each line the role (the
+place read aloud only); on a page narrower than 28rem (a phone, the spread at
+768) it runs on to a second page, "Contents, continued" (`contents-more`, a
+slot the book shows only then, so the page count there is one more and a
+fragment still opens at its page; with JavaScript off the contents is one
+page). The tabs' counts drop out before the row wraps. A leaf in perspective looks taller the further
 it is from the eye's line, and these pages are tall, so while a spread's leaf
 turns the track's own `perspective` and `perspective-origin` follow the reader
 (`camera`): the eye stands on the book's top or foot when only that edge is on
@@ -264,7 +275,7 @@ Contact's red stamp shares its screen). Print lays every page out in flow.
 Page 1 is "Pressed, waiting to dry.", the lead, a tree slice whose
 rings link to their chapter and the five `featured` entries taped around it;
 page 2 the contents, each entry a link to its page with dotted leaders and its
-number; then each chapter's pages, newest first, 2018 – 2020 last as one
+number (two columns, or two pages where the page is narrow); then each chapter's pages, newest first, 2018 – 2020 last as one
 chapter; then the certificates as stamps (ending in a link up to the album,
 `#certificates`) that open the real certificate in a
 native `<dialog>`. An entry with `diary.bullets` has a page of its own (its
@@ -318,7 +329,8 @@ white box of stamps was "dog shit"): on the sky, no box; each real scan is a
 print taped up at its own shape, newest first, an award's place an inked tag
 ("2nd Place"), opening the scan in `ImageDialog`; the prints are
 next/image's resized files in a plain `<img>` (no next/image client code);
-one with no scan is a rosette and words under the prints, never an empty
+one with no scan is a rosette (its own ink drawing, `ribbon`: a mortarboard,
+a compass, a radio tower) and words under the prints, never an empty
 frame. An achievement's scan is the `award` of the entry `a-<entry id>`
 names. From 1024 a taped Certificates slip sits beside the
 Résumé slip (the phone menu has it too); the Diary's stamps page links up to

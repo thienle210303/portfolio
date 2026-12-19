@@ -176,7 +176,7 @@ export default function EntryPage({
       {/* On a spread the note sits at the foot of the page (the pages share
           the tallest one's height); where one page shows it follows the
           content, and the folio and the corners follow it (round 25). */}
-      {diary?.funFact ? <FunFact className="self-end lg:mt-auto">{diary.funFact}</FunFact> : null}
+      {diary?.funFact ? <FunFact className="self-end mt-auto">{diary.funFact}</FunFact> : null}
     </article>
   );
 }

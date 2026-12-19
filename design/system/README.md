@@ -19,13 +19,17 @@ board shows all four.
 
 | Band | Width | Breakpoint | Verified at | Composition |
 |---|---|---|---|---|
-| Phone | under 640 | — | 320, 375, 390, 430 | One column. The line crosses three times between two bamboo poles that stand in the paddy, Work's sheets one under another, one Diary page as tall as its content, the postcard's sides stack. |
-| Tablet | 640 – 1023 | `sm` 40rem | 768 | Still touch, still the menu tag, but two columns where an object has two sides: the headline beside the field tag, Work's sheets two by two, boughs in pairs, a landscape card. |
-| Laptop | 1024 – 1279 | `lg` 64rem | 1024 | The desktop header and the horizontal clothesline; objects at their compact size; the Diary opens to a spread; the postcard is address over picture beside the card (round 28: stacked, the form comes first). |
+| Phone | under 640 | — | 320, 375, 390, 430 | One column. The line crosses three times between two bamboo poles that stand in the paddy, Work's sheets one under another, one Diary page (every page the tallest one's height, round 38), the postcard's sides stack. |
+| Tablet | 640 – 1023 | `sm` 40rem | 768 | Still touch, still the menu tag, but two columns where an object has two sides: the headline beside the field tag, Work's sheets two by two, boughs in pairs, a landscape card; from 768 the Diary opens to a spread (round 38). |
+| Laptop | 1024 – 1279 | `lg` 64rem | 1024 | The desktop header and the horizontal clothesline; objects at their compact size; the postcard is address over picture beside the card (round 28: stacked, the form comes first). |
 | Desktop | 1280 and up | `xl` 80rem | 1280, 1440, 1920 | The boards: the oak as one board in board units (1/1440 of its own width, to 1680), the Diary's tabs down its side, Contact as one desk (round 28: the card clipped over the postcard's corner, the Ask a sheet across their foot). Content otherwise stops growing at 1440; the sky and ground carry on. |
 
 - **Three layout breakpoints, in rem, everywhere** (round 25): `40rem`,
   `64rem`, `80rem`. CSS, Tailwind prefixes and JavaScript `matchMedia` (`BAND` in `src/lib/breakpoints.ts`) use the same three; no `px` media queries, no `md`.
+  One object switch sits outside them: the Diary's spread, `BAND.spread`
+  (48rem, round 38, Thien's board). Its rules size the book's own frame, which
+  a container query on that frame cannot do, so it is a named media query used
+  by `globals.css` and `DiaryBook` alike, never a band other sections use.
 - **Content fixes are not breakpoints.** A narrow-phone fix is first tried as fluid sizing or a container query on the object. The few that remain are listed in §8.
 - **An object sizes to its own box.** The postcard already switches on a
   container query (`@container postcard`); new two-sided objects do the same
@@ -153,7 +157,7 @@ What deliberately sits outside the rules above, and why.
 | `Hero/Scenery.tsx` | `max-[359px]:` on one piece | The phone paddy's framing on the narrowest phones |
 | Postmark, SENT stamp, the cats' snoring z's | lettering at 9 – 11.5px | Object type: part of a drawing, `aria-hidden`, scaled with its object; the words are said beside it |
 | `.rail` in `globals.css` | 0.7rem / 0.62rem | An unused path: no section passes a rail. It comes up to the floor if a rail returns |
-| Diary contents rows | 28px tall with a mouse alone | 44px below 1024 and on any touch device. At 44px everywhere the contents page would be 300px taller than every other spread page |
+| Diary contents rows | 28px tall with a mouse alone | 44px where one page shows (below 768) and on any touch device. At 44px everywhere the contents page would be 300px taller than every other spread page |
 | Diary, reduced-motion track on a phone | pages share the tallest height | CSS cannot size each scroll-snap page on its own across browsers |
 
 Tests that hold the system: `e2e/clipping.spec.ts` (no visible text cut off at

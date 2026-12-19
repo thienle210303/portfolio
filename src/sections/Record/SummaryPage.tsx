@@ -21,24 +21,24 @@ export default function SummaryPage() {
       aria-labelledby={HEADING_ID}
       className="diary-page diary-ruled @container relative flex min-h-full flex-col bg-surface px-5 pt-8 pb-16 sm:px-10 sm:pt-10"
     >
-      <div aria-hidden="true" className="no-print pointer-events-none absolute top-1 right-2 w-[5.5rem] sm:right-6 sm:w-[8.5rem]">
+      <div aria-hidden="true" className="no-print pointer-events-none absolute top-1 right-2 w-[4.5rem] @min-[28rem]:right-6 @min-[28rem]:w-[8.5rem]">
         <Drawing name="pressed-lotus" className="aspect-[136/170] w-full" />
         <span className="record-tape absolute top-[16%] left-[48%] w-[44%] rotate-[-14deg]" />
       </div>
       <h2
         id={HEADING_ID}
-        className="pr-20 font-display text-[length:var(--step-4)] font-semibold leading-[1.05] tracking-(--tracking-display-lg) text-fg sm:pr-32"
+        className="pr-16 font-display text-[length:var(--step-4)] font-semibold leading-[1.05] tracking-(--tracking-display-lg) text-fg @min-[28rem]:pr-32"
       >
         <span className="eyebrow mb-2 block">{record.name}</span>
         {record.pressed.heading}
       </h2>
-      <p className="mt-2 pr-16 font-serif text-[length:var(--step-1)] italic leading-snug text-fg-muted sm:pr-32">
+      <p className="mt-2 pr-12 font-serif text-[length:var(--step-1)] italic leading-snug text-fg-muted @min-[28rem]:pr-32">
         {record.pressed.lead}
       </p>
       <div className="flex-1">
         <RecordPressed />
       </div>
-      <div aria-hidden="true" className="no-print mt-auto flex items-end gap-2 pt-8">
+      <div aria-hidden="true" className="no-print mt-auto flex items-end gap-2 pt-4">
         <span
           className="scene-art block h-[3.4rem] w-[1.9rem]"
           style={{ "--art": "var(--art-record-vignette)" } as CSSProperties}

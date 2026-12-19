@@ -4,12 +4,10 @@ import { cn } from "@/lib/cn";
 import {
   buildSlice,
   CARD_SLOTS,
-  CARD_WIDTH,
   entryTitle,
   featuredEntries,
   KIND_WORD,
   KINDS,
-  PAGE_FRAME,
   recordYearId,
   SLICE_CENTRE,
   startYear,
@@ -27,14 +25,6 @@ const YEARS = SLICE.rings.map((r) => r.year);
 const R = Math.ceil(SLICE.radius * 1.045 + 8);
 const BOX = { x: SLICE_CENTRE.x - R, y: SLICE_CENTRE.y - R, size: 2 * R };
 
-/** Board coordinates as a share of the left page's frame. */
-const pctX = (x: number) => `${(((x - PAGE_FRAME.x) / PAGE_FRAME.width) * 100).toFixed(2)}%`;
-const pctY = (y: number) => `${(((y - PAGE_FRAME.y) / PAGE_FRAME.height) * 100).toFixed(2)}%`;
-const pctW = (w: number) => `${((w / PAGE_FRAME.width) * 100).toFixed(2)}%`;
-
-/** Placed in the frame from 496px of page width; in flow below. */
-const PLACE = "@min-[31rem]:absolute @min-[31rem]:left-(--l) @min-[31rem]:top-(--t) @min-[31rem]:w-(--w)";
-
 /**
  * How each pressed note is kept, by its place on the page (round 29): authored
  * like the oak's TAG_LOOKS, never random, so no two neighbours are kept the
@@ -51,34 +41,34 @@ const DOT_FILL = {
 
 /**
  * The left page under its heading: the tree slice, its legend, and the five
- * pressed highlights, each tied to its dot by a string.
- *
- * From 496px of page width (a container query on the page's own width, never
- * the window's) this is the board: a frame in board coordinates whose pieces
- * are placed by percentage, so the strings (one SVG in the same coordinates)
- * always meet their cards. Round 25 brought it down from 528px: at 1280 the
- * spread's left page is 502px inside its margins and fell to the phone's
- * arrangement, between 1024 and 1440 which both had the strings. Narrower (a
- * phone, and a spread's 400px page at 1024) the slice sits centred and the
- * cards follow two to a row, without strings; under 272px (a 320px phone),
- * one to a row, stepped left and right, so a title is not a word a line.
+ * pressed highlights, laid out to the book's one height (round 38: every page
+ * is the tallest entry's height, so page 1 may not be taller). Sized by the
+ * page's own width (a container query, never the window's): from 432px of
+ * page the caption sits over the slice in a column of its own and the notes
+ * follow two to a row beside it; narrower, the slice is small beside its
+ * caption and the notes two to a row under them; under 272px (a 320px
+ * phone), one to a row, stepped left and right. Round 33's strings from note
+ * to ring are gone: they needed the room the height no longer gives.
  *
  * Each ring is a link to its year's chapter in the book (`#record-<year>`): a
  * plain fragment, so it works with JavaScript off. The rings are painted
  * outermost first, so each annulus is its own hit area. Each card links to
- * its entry's page. (It was sticky beside a long list until round 23; the
- * book has no long list.)
+ * its entry's page.
  */
 export default function RecordPressed() {
   const caption = record.pressed.slice.replace("{first}", String(YEARS[0])).replace("{last}", String(YEARS.at(-1)));
   return (
-    <div className="@container mt-5">
-      <div data-pressed="" className="relative mx-auto max-w-[42rem] @min-[31rem]:aspect-[612/590]">
-        {/* The caption and its legend are one block: the legend follows a
-            caption that takes three lines (it does on a 500px page) instead
-            of sitting on it. */}
-        <div className={PLACE} style={{ "--l": pctX(112), "--t": pctY(196), "--w": pctW(290) } as CSSProperties}>
-          <p className="max-w-[20rem] text-[length:var(--step--1)] leading-snug text-fg-muted @min-[31rem]:max-w-none">{caption}</p>
+    <div className="@container mt-4">
+      <div
+        data-pressed=""
+        className="grid items-start gap-x-3 gap-y-5 @min-[27rem]:grid-cols-[minmax(0,10.5rem)_minmax(0,1fr)_minmax(0,1fr)] @min-[27rem]:gap-x-4"
+      >
+        {/* The caption over the slice, beside the first four notes (from 432px of
+            page); narrower, the slice small beside its caption, the notes under. */}
+        <div className="grid grid-cols-[minmax(0,1fr)_7.5rem] items-center gap-4 @min-[27rem]:row-span-2 @min-[27rem]:grid-cols-1">
+        {/* The caption and its legend are one block. */}
+        <div>
+          <p className="text-[length:var(--step--1)] leading-snug text-fg-muted">{caption}</p>
           <ul
             role="list"
             aria-label="What the dots mean"
@@ -97,8 +87,7 @@ export default function RecordPressed() {
           role="group"
           aria-label={`A tree slice, one ring per year from ${YEARS[0]} to ${YEARS.at(-1)}`}
           viewBox={`${BOX.x} ${BOX.y} ${BOX.size} ${BOX.size}`}
-          className={cn("record-slice mx-auto mt-4 block aspect-square w-[min(100%,15rem)] @min-[31rem]:mt-0", PLACE)}
-          style={{ "--l": pctX(BOX.x), "--t": pctY(BOX.y), "--w": pctW(BOX.size) } as CSSProperties}
+          className="record-slice block aspect-square w-full justify-self-center"
         >
           <circle cx={SLICE_CENTRE.x} cy={SLICE_CENTRE.y} r={SLICE.radius + 7} className="fill-(--bark-outer)" />
           <circle cx={SLICE_CENTRE.x} cy={SLICE_CENTRE.y} r={SLICE.radius + 3} className="fill-(--bark-inner)" />
@@ -134,20 +123,12 @@ export default function RecordPressed() {
           </g>
         </svg>
 
-        <svg
-          aria-hidden="true"
-          viewBox={`${PAGE_FRAME.x} ${PAGE_FRAME.y} ${PAGE_FRAME.width} ${PAGE_FRAME.height}`}
-          className="pointer-events-none absolute inset-0 hidden size-full @min-[31rem]:block"
-        >
-          {SLICE.strings.map((s) => (
-            <path key={s.entryId} d={s.d} fill="none" strokeWidth={1.2} className="stroke-(--twine)" />
-          ))}
-        </svg>
+        </div>
 
         <ul
           role="list"
           aria-label="Pressed: my best ones"
-          className="mt-8 grid grid-cols-2 gap-x-3 gap-y-7 @max-[17rem]:grid-cols-1 @min-[31rem]:contents"
+          className="grid grid-cols-2 gap-x-3 gap-y-5 @max-[17rem]:grid-cols-1 @min-[27rem]:contents"
         >
           {FEATURED.map((entry, i) => {
             const slot = CARD_SLOTS[i];
@@ -157,20 +138,13 @@ export default function RecordPressed() {
                 key={entry.id}
                 className={cn(
                   "record-card relative min-w-0 rotate-(--rot)",
-                  // Two to a row: the odd one out sits in the middle.
-                  "@min-[17rem]:@max-[31rem]:odd:last:col-span-2 @min-[17rem]:@max-[31rem]:odd:last:w-[calc(50%-0.375rem)] @min-[17rem]:@max-[31rem]:odd:last:justify-self-center",
+                  // Two to a row: the odd one out sits in the middle (from 432px
+                  // of page it falls under the slice, in the first column).
+                  "@min-[17rem]:@max-[27rem]:odd:last:col-span-2 @min-[17rem]:@max-[27rem]:odd:last:w-[calc(50%-0.375rem)] @min-[17rem]:@max-[27rem]:odd:last:justify-self-center",
                   // One to a row: stepped left and right, like notes taped in by hand.
                   "@max-[17rem]:w-[82%] @max-[17rem]:even:justify-self-end",
-                  PLACE,
                 )}
-                style={
-                  {
-                    "--rot": `${slot.rot}deg`,
-                    "--l": pctX(slot.x),
-                    "--t": pctY(slot.y),
-                    "--w": pctW(CARD_WIDTH),
-                  } as CSSProperties
-                }
+                style={{ "--rot": `${slot.rot}deg` } as CSSProperties}
               >
                 <a href={`#${journeyEntryAnchorId(entry.id)}`} className="group block" data-mount={mount}>
                   {mount === "tape" ? (
@@ -182,7 +156,7 @@ export default function RecordPressed() {
                   ) : (
                     <span className="record-corners" aria-hidden="true" />
                   )}
-                  <span data-kind={entry.type} className="record-note block bg-surface px-3 pt-4 pb-3.5 sm:px-3.5">
+                  <span data-kind={entry.type} className="record-note block bg-surface px-3 pt-3.5 pb-3 sm:px-3.5">
                     <span className="flex flex-wrap items-center justify-between gap-x-2 font-mono text-[length:var(--step--2)] text-fg-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <KindDot kind={entry.type} />

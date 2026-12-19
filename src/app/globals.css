@@ -4266,12 +4266,6 @@ html[data-menu-open] [data-companion] {
     --board: 0.5rem;
     --leaf-w: 0.75px;
     --diary-edge: color-mix(in srgb, var(--fg) 24%, var(--surface));
-    /* Where the book shows one page, the least a page stands, so a page with
-       one short entry on it is still a page and not a stub: 464px, or what
-       fits a short screen under the header with the page count below. (A
-       whole screen left the five shortest pages 200 to 345px of blank paper
-       on a phone; at this they end in 110px at most.) */
-    --diary-floor: min(29rem, 100svh - 9rem);
   }
   .diary-tabs {
     position: relative;
@@ -4437,7 +4431,7 @@ html[data-menu-open] [data-companion] {
   .diary-line-head {
     padding-top: 0.375rem;
   }
-  @media (width >= 64rem) and (not (any-pointer: coarse)) {
+  @media (width >= 48rem) and (not (any-pointer: coarse)) {
     .diary-line {
       min-height: 1.75rem;
       padding-block: 0.125rem;
@@ -4518,7 +4512,7 @@ html[data-menu-open] [data-companion] {
     outline-offset: -3px;
   }
 
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     /* A spread: two pages to a view (round 25: from 1024, where two ~450px
        pages fit; the tabs stay along the top until 1280). */
     .diary-frame {
@@ -4775,7 +4769,7 @@ html[data-menu-open] [data-companion] {
       box-shadow: 2px 1px 4px rgb(30 40 35 / 0.16);
     }
   }
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     .diary-cover {
       border-radius: 0.625rem;
     }
@@ -4816,7 +4810,7 @@ html[data-menu-open] [data-companion] {
   .diary-sheet[data-at="left"]::before {
     --gutter: to left;
   }
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     .diary-slot[data-side="left"]::before {
       --gutter: to left;
     }
@@ -4985,24 +4979,12 @@ html[data-menu-open] [data-companion] {
       linear-gradient(var(--from-spine), rgb(30 40 35 / var(--dim, 0)), rgb(30 40 35 / 0) 75%);
   }
 
-  /* One page (below 1024) is as tall as what is on it (round 25; every page
-     took the tallest one's height, and on a phone a short page ended in 300
-     to 580px of blank paper, its corners a screen and more below its last
-     line). The pages on show share the one grid cell, and a page hidden until
-     found has no size of its own, so the row is the page at rest, and never
-     under the floor (`--diary-floor`, about a screen, and never more than
-     the tallest page, `--page-h`). A turn lays the page it leaves and the
-     page it lands on in that cell together, at the taller's height, with the
-     book's own box held at the height it had (`DiaryBook` writes the track's
-     `height`); the book takes the new page's height once the leaf has
-     landed. `--page-hold`: a book only just bound stands at least this tall
-     until its first turn, so that leaving the track's height (the tallest
-     page's) for its first page's moved nothing on screen (`holdHeight`). A
-     spread keeps one shared height. */
-  @media (width < 64rem) {
-    .diary-frame[data-mode="leaf"] .diary-track {
-      grid-template-rows: minmax(min(var(--page-h, 0px), max(var(--diary-floor), var(--page-hold, 0px))), auto);
-    }
+  /* One page (below 48rem): every page is the tallest one's height, like the
+     spread (round 38, Thien: "the books is changing size when I paginating").
+     Round 25 made a page as tall as what was on it, and the book jumped 464 →
+     1205px as it turned. A short page keeps blank paper at its foot. The
+     leaf track's own row (above) is that height, `--page-h`. */
+  @media (width < 48rem) {
     /* A page fills the book and is never shorter than what is on it: while
        the book's box is held under a taller page (a turn in the air, or the
        book easing open to it), the page keeps its own foot, and its folio
@@ -5020,7 +5002,7 @@ html[data-menu-open] [data-companion] {
     }
   }
 
-  @media (width >= 64rem) {
+  @media (width >= 48rem) {
     .diary-frame[data-mode="leaf"] .diary-track {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

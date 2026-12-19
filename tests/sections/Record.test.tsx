@@ -14,7 +14,11 @@ import { buildSlice, diaryChapters, diaryPages, entryTitle, featuredEntries, kin
 import type { CareerEntry } from "@/types/portfolio";
 
 const ENTRIES: readonly CareerEntry[] = careerEntries;
-const PAGES = diaryPages();
+/** Every slot, the contents' second page included (round 38: empty until a
+ *  narrow page needs it, as in jsdom, which has no layout). */
+const ALL = diaryPages();
+/** The pages as numbered where the contents fits on one page. */
+const PAGES = ALL.filter((p) => p.kind !== "contents-more");
 
 describe("the Diary section", () => {
   it("is labelled by its first page's heading, which says its name and the board's words", () => {
@@ -35,7 +39,8 @@ describe("the Diary section", () => {
     render(<Record />);
     const book = screen.getByRole("region", { name: record.bookLabel });
     expect(book).toHaveAttribute("tabindex", "0");
-    expect(book.querySelectorAll(":scope > .diary-slot")).toHaveLength(PAGES.length + (PAGES.length % 2));
+    // The contents' second page is a slot of its own, empty until a narrow page needs it (round 38).
+    expect(book.querySelectorAll(":scope > .diary-slot")).toHaveLength(ALL.length + (PAGES.length % 2));
     // Every page is an article with a name, apart from the contents the island draws (also one).
     const articles = book.querySelectorAll("article");
     expect(articles).toHaveLength(PAGES.length);
@@ -103,9 +108,10 @@ describe("the Diary section", () => {
 describe("the pages", () => {
   it("are the summary, the contents, each chapter's, and the certificates, in that order", () => {
     expect(PAGES[0].kind).toBe("summary");
-    expect(PAGES[1].kind).toBe("contents");
-    expect(PAGES.at(-1)!.kind).toBe("certificates");
-    expect(PAGES.slice(2, -1).every((p) => p.kind === "entry" || p.kind === "shared")).toBe(true);
+    expect(ALL[1].kind).toBe("contents");
+    expect(ALL[2].kind).toBe("contents-more");
+    expect(ALL.at(-1)!.kind).toBe("certificates");
+    expect(ALL.slice(3, -1).every((p) => p.kind === "entry" || p.kind === "shared")).toBe(true);
   });
 
   it("hold every entry exactly once, as the page or a block on it", () => {
@@ -314,7 +320,7 @@ describe("the book, where motion is welcome (round 24)", () => {
     expect(document.querySelector("[data-diary]")).toHaveAttribute("data-mode", "leaf");
     expect(onShow()).toEqual(["summary"]);
     const hidden = slots().filter((s) => s.hasAttribute("hidden"));
-    expect(hidden).toHaveLength(PAGES.length - 1);
+    expect(hidden).toHaveLength(ALL.length - 1);
     // Until found, not plain hidden: the browser's find still searches them.
     for (const slot of hidden) expect(slot.getAttribute("hidden")).toBe("until-found");
     // Not inert at rest, or find would skip them too.

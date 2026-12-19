@@ -73,6 +73,7 @@ export interface BookWords {
   readonly tabs: string;
   readonly contents: string;
   readonly contentsNote: string;
+  readonly contentsMore: string;
   readonly certificates: string;
   readonly previous: string;
   readonly next: string;
@@ -82,7 +83,9 @@ export interface BookWords {
 const TAB_DOT: Record<FilterId, CareerEntryType | null> = { all: null, work: "work", learning: "learning", milestone: "milestone" };
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 /** Two pages to a view: from 1024 (round 25; it waited for 1280). */
-const SPREAD = BAND.laptop;
+const SPREAD = BAND.spread;
+/** Where the contents' second page sits among the leaves: after the summary and the contents. */
+const MORE_AT = 2;
 /** Blank sheets a riffle flicks between the real pages it leaves and lands on. */
 const SHEETS = 2 * RIFFLE_MAX;
 
@@ -197,6 +200,9 @@ export function DiaryBook({
   const [bound, setBound] = useState<FilterId>("all");
   const [mode, setMode] = useState<Mode | null>(null);
   const [spread, setSpread] = useState(false);
+  /** The contents runs on to a second page: where a page is too narrow for
+   *  its two columns (round 38), so it is no taller than the book's one height. */
+  const [split, setSplit] = useState(false);
   /** Leaf mode: the first page on show. Track mode reads the scroll instead. */
   const [at, setAt] = useState(0);
   const [view, setView] = useState({ index: 0, atStart: true, atEnd: false });
@@ -207,6 +213,7 @@ export function DiaryBook({
   const ribbonRef = useRef<HTMLSpanElement>(null);
   const modeRef = useRef<Mode | null>(null);
   const spreadRef = useRef(false);
+  const splitRef = useRef(false);
   const atRef = useRef(0);
   const flight = useRef<Flight | null>(null);
   /** Turns pressed while one is in the air, net (+ forward, − back). */
@@ -223,7 +230,7 @@ export function DiaryBook({
   /** A drag just ended: swallow the click it would otherwise make. */
   const dragged = useRef(false);
 
-  const shown = pages.map((p) => bound === "all" || p.kinds.length === 0 || p.kinds.includes(bound));
+  const shown = pages.map((p) => (p.kind === "contents-more" ? split : bound === "all" || p.kinds.length === 0 || p.kinds.includes(bound)));
   const numbers: number[] = [];
   let count = 0;
   for (const on of shown) numbers.push(on ? ++count : 0);
@@ -258,6 +265,13 @@ export function DiaryBook({
     return spreadRef.current ? w / 2 : w;
   };
 
+  /** The contents needs its second page: a page narrower than 28rem has room
+   *  for one column only (the contents' own query is 24rem of text box). */
+  const splitWanted = () => {
+    const w = pageWidth();
+    return w > 0 && w < 28 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  };
+
   /** Show these slots and hide the rest until found; `busy` ones are inert.
    *  `null` shows every page (the track). */
   const show = (on: ReadonlySet<HTMLElement> | null, busy?: ReadonlySet<HTMLElement>) => {
@@ -286,6 +300,18 @@ export function DiaryBook({
     const track = trackRef.current;
     const book = track?.parentElement;
     if (!track || !book || modeRef.current !== "leaf" || flight.current) return;
+    // A new width can need the contents' second page, or no longer: add or
+    // drop it, keeping the reader on the page they were on, and measure once
+    // it is drawn (the effect below runs again on `split`).
+    const want = splitWanted();
+    if (want !== splitRef.current) {
+      const at = atRef.current >= MORE_AT ? atRef.current + (want ? 1 : -1) : atRef.current;
+      splitRef.current = want;
+      atRef.current = openingOf(at, perNow(), leaves().length + (want ? 1 : -1));
+      setSplit(want);
+      setAt(atRef.current);
+      return;
+    }
     settling.current?.();
     // Collapsing the pages to read their height briefly shortens the document,
     // and Safari clamps the window's scroll to it then (found when round 32
@@ -797,6 +823,13 @@ export function DiaryBook({
         const ls = leaves();
         const target = byHash(window.location.hash);
         let i = target && track.contains(target) ? ls.indexOf(slotOf(target)!) : -1;
+        // The contents' second page may not be drawn yet (or may be going):
+        // count the change in.
+        const more = splitWanted();
+        const delta = (more ? 1 : 0) - (splitRef.current ? 1 : 0);
+        splitRef.current = more;
+        setSplit(more);
+        if (i >= MORE_AT) i += delta;
         if (i < 0) {
           let best = Infinity;
           ls.forEach((slot, k) => {
@@ -812,7 +845,7 @@ export function DiaryBook({
         // nothing on screen (a layout shift on load): see `holdHeight`.
         track.style.setProperty("--page-h", `${track.offsetHeight}px`);
         track.style.setProperty("--page-hold", `${nextSpread ? 0 : holdHeight(track.getBoundingClientRect().top, window.innerHeight, HOLD_LIP)}px`);
-        const to = openingOf(Math.max(i, 0), nextSpread ? 2 : 1, ls.length);
+        const to = openingOf(Math.max(i, 0), nextSpread ? 2 : 1, ls.length + delta);
         modeRef.current = "leaf";
         atRef.current = to;
         setSpread(nextSpread);
@@ -838,6 +871,8 @@ export function DiaryBook({
       reduce?.removeEventListener?.("change", choose);
       wide?.removeEventListener?.("change", choose);
     };
+    // Once, on mount: `choose` reads refs and the layout, not state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // At rest: show the opening.
@@ -878,7 +913,7 @@ export function DiaryBook({
   // pages change shape (a spread, a tab).
   useLayoutEffect(() => {
     if (mode === "leaf") measure();
-  }, [mode, spread, bound]);
+  }, [mode, spread, bound, split]);
 
   // A new width re-flows every page: measure them again.
   useEffect(() => {
@@ -1240,8 +1275,15 @@ export function DiaryBook({
                     {page.head}
                   </span>
                 ) : null}
-                {page.kind === "contents" ? (
-                  <ContentsPage chapters={chapters} filter={bound} numberOf={numberOf} words={words} certificatesId={pages.find((p) => p.kind === "certificates")?.id ?? ""} />
+                {page.kind === "contents-more" && !split ? null : page.kind === "contents" || page.kind === "contents-more" ? (
+                  <ContentsPage
+                    chapters={chapters}
+                    filter={bound}
+                    numberOf={numberOf}
+                    words={words}
+                    certificatesId={pages.find((p) => p.kind === "certificates")?.id ?? ""}
+                    part={split ? (page.kind === "contents" ? 1 : 2) : undefined}
+                  />
                 ) : (
                   page.node
                 )}
@@ -1319,33 +1361,58 @@ function ContentsPage({
   numberOf,
   words,
   certificatesId,
+  part,
 }: {
   readonly chapters: readonly ContentsChapter[];
   readonly filter: FilterId;
   readonly numberOf: ReadonlyMap<string, number>;
   readonly words: BookWords;
   readonly certificatesId: string;
+  /** On two pages (a narrow page, round 38): which. Whole when undefined. */
+  readonly part?: 1 | 2;
 }) {
+  const kept = chapters
+    .map((c) => ({ ...c, lines: c.lines.filter((l) => filter === "all" || l.type === filter) }))
+    .filter((c) => c.lines.length > 0);
+  // Split at the chapter that passes half the lines (a heading counts as one).
+  const weight = kept.map((c) => c.lines.length + 1);
+  const half = weight.reduce((a, b) => a + b, 0) / 2;
+  let cut = kept.length;
+  for (let i = 0, run = 0; i < kept.length; i++) {
+    run += weight[i];
+    if (run >= half) {
+      cut = i + 1;
+      break;
+    }
+  }
+  const shown = part === 1 ? kept.slice(0, cut) : part === 2 ? kept.slice(cut) : kept;
+  const more = part === 2;
   return (
     <article
-      id="diary-contents"
-      aria-labelledby="diary-contents-title"
+      id={more ? "diary-contents-more" : "diary-contents"}
+      aria-labelledby={more ? "diary-contents-more-title" : "diary-contents-title"}
       className="diary-page @container relative flex min-h-full scroll-mt-20 flex-col bg-surface px-5 pt-9 pb-16 sm:px-8 sm:pt-10"
     >
-      <h3 id="diary-contents-title" className="font-display text-[length:var(--step-3)] leading-[1.08] font-semibold tracking-(--tracking-display) text-fg">
-        {words.contents}
-      </h3>
-      <p className="mt-1 font-serif text-[length:var(--step-0)] italic text-fg-muted">{words.contentsNote}</p>
-      <div className="mt-5">
-        {chapters.map((chapter) => {
-          const lines = chapter.lines.filter((l) => filter === "all" || l.type === filter);
-          if (lines.length === 0) return null;
+      {more ? (
+        <h3 id="diary-contents-more-title" className="eyebrow">
+          {words.contentsMore}
+        </h3>
+      ) : (
+        <>
+          <h3 id="diary-contents-title" className="font-display text-[length:var(--step-3)] leading-[1.08] font-semibold tracking-(--tracking-display) text-fg">
+            {words.contents}
+          </h3>
+          <p className="mt-1 font-serif text-[length:var(--step-0)] italic text-fg-muted">{words.contentsNote}</p>
+        </>
+      )}
+      {/* Round 38: two columns, so the contents is no taller than the book's
+          one height (the tallest entry page). A line shows the role; the
+          place is on the page it links to, and read aloud here. */}
+      <div className="mt-5 gap-x-6 @min-[24rem]:columns-2">
+        {shown.map((chapter) => {
+          const { lines } = chapter;
           return (
-            <section key={chapter.id} aria-label={chapter.label} className="grid gap-x-3 not-first:mt-2 not-first:border-t not-first:border-dotted not-first:border-rule not-first:pt-2 @min-[32rem]:grid-cols-[6rem_minmax(0,1fr)]">
-              {/* Beside its lines from 512px of page (a container query: at
-                  1024 a spread's page is 480px, and the years go above, as on
-                  a phone). Wraps at its spaces: "2018 – 2020" is wider than
-                  the column. */}
+            <section key={chapter.id} aria-label={chapter.label} className="break-inside-avoid pb-3">
               <h4 aria-hidden="true" className="diary-line-head font-mono text-[length:var(--step--1)] font-bold text-fg">
                 {chapter.label}
               </h4>
@@ -1357,7 +1424,7 @@ function ContentsPage({
                       <span className="min-w-0">
                         <span className="sr-only">{words.kindWords[line.type]}: </span>
                         <span className="text-fg">{noBreak(line.title)}</span>
-                        <span className="text-fg-muted">, {line.organization}</span>
+                        <span className="sr-only">, {line.organization}</span>
                       </span>
                     </ContentsLine>
                   </li>
@@ -1366,13 +1433,15 @@ function ContentsPage({
             </section>
           );
         })}
-        <ol role="list" className="m-0 mt-4 list-none p-0 @min-[32rem]:pl-[6.75rem]">
-          <li>
-            <ContentsLine href={`#${certificatesId}`} page={numberOf.get("certificates")}>
-              <span className="font-serif text-[length:var(--step-0)] italic text-fg">{words.certificates}</span>
-            </ContentsLine>
-          </li>
-        </ol>
+        {part === 1 ? null : (
+          <ol role="list" className="m-0 list-none break-inside-avoid p-0">
+            <li>
+              <ContentsLine href={`#${certificatesId}`} page={numberOf.get("certificates")}>
+                <span className="font-serif text-[length:var(--step-0)] italic text-fg">{words.certificates}</span>
+              </ContentsLine>
+            </li>
+          </ol>
+        )}
       </div>
     </article>
   );
