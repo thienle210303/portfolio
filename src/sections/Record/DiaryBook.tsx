@@ -1337,7 +1337,7 @@ export function DiaryBook({
       </div>
 
       {/* Round 33: the way back to the contents, once the reader has turned past it. */}
-      <div className="diary-where flex items-center justify-center gap-4 [html:not([data-motion])_&]:hidden">
+      <div className="diary-where flex items-center justify-center gap-4 min-[48rem]:justify-end [html:not([data-motion])_&]:hidden">
         {from > 2 ? (
           <a href="#diary-contents" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent">
             <span aria-hidden="true">←&nbsp;</span>

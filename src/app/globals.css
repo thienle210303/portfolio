@@ -4519,7 +4519,9 @@ html[data-menu-open] [data-companion] {
       width: min(1320px, 100vw - 4rem);
       margin-inline: calc((100% - min(1320px, 100vw - 4rem)) / 2);
     }
-    /* Under the right page, by its folio: the ribbon hangs from the spine. */
+    /* Under the right page, by its folio: the ribbon hangs from the spine.
+       (The row is a flex row since round 33's "← Contents": `DiaryBook` ends
+       it at the right from 48rem, or the ribbon hangs across the count.) */
     .diary-where {
       padding-inline-end: 3.5rem;
       text-align: right;
