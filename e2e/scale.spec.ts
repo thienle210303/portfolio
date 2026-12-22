@@ -85,6 +85,8 @@ for (const size of SIZES) {
       // show are hidden until found, so open an entry's page first.
       await page.goto("/#journey-entry-doordash");
       await expect(page.locator("#record [data-diary]")).toHaveAttribute("data-live", "");
+      // Live comes a beat before the book opens at the fragment.
+      await expect(page.locator("#journey-entry-doordash")).toBeInViewport();
       const size = await page.locator("#record").evaluate((tree) => {
         const probe = document.createElement("div");
         probe.style.fontSize = "var(--step-0)";

@@ -4220,6 +4220,125 @@ html[data-menu-open] header[data-site-header] {
 html[data-menu-open] [data-companion] {
   z-index: var(--z-cats-under-menu);
 }
+/* Round 39 (Errand.tsx): while Moon and Mi sit on the notepad, and for the
+   whole of an errand, the roaming pair and what they say are put away, so
+   there is never a second Moon. A tour's panel and the toolkit stay. */
+html[data-pad-cats] [data-companion] > :is(button, [aria-hidden="true"]),
+html[data-errand] [data-companion] {
+  visibility: hidden;
+}
+/* On the pad's left end, clear of the bánh tét above it; from 1280 its right. */
+.pad-cats {
+  position: absolute;
+  left: 0.75rem;
+  bottom: -3px;
+  display: flex;
+  align-items: flex-end;
+}
+@media (width >= 80rem) {
+  .pad-cats {
+    left: auto;
+    right: 1.5rem;
+  }
+}
+.pad-scrap {
+  width: 15px;
+  height: 11px;
+  margin: 0 -1px 7px;
+  border: 1px solid var(--fg-muted);
+  background: var(--ground);
+  rotate: -9deg;
+}
+.errand-seat {
+  position: absolute;
+  z-index: var(--z-cats);
+  pointer-events: none;
+}
+/* The errand slip: the chat's ticket stub, carried out of the chat. It stands
+   on the window's foot and she walks along its top edge. */
+.errand-slip {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-cats);
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -1px 0 var(--rule-color), 0 -8px 22px -10px rgb(30 40 35 / 0.45);
+}
+@media (width >= 40rem) {
+  .errand-slip {
+    left: auto;
+    right: 2.5rem;
+    width: 25rem;
+  }
+}
+.errand-walk {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 0;
+  pointer-events: none;
+}
+.errand-stub {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.75rem;
+  border-right: 1.5px dashed color-mix(in srgb, var(--fg-muted) 50%, transparent);
+  font: 400 12px / 1.15 var(--font-mono);
+  color: var(--fg-muted);
+  text-align: center;
+}
+.errand-act {
+  min-height: 2.75rem;
+  font: 400 13px var(--font-mono);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.errand-act:hover {
+  text-decoration-thickness: 2px;
+}
+/* The number she was sent for, ringed in pen. */
+[data-sheet-figure] {
+  position: relative;
+  display: inline-block;
+}
+[data-sheet-figure][data-ringed]::after {
+  content: "";
+  position: absolute;
+  inset: -0.3rem -0.4rem;
+  background: var(--accent);
+  mask: url(/scenery/pen-ring.svg) no-repeat 0 0 / 100% 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pad-cats {
+    animation: pad-settle 320ms var(--ease-ink) both;
+  }
+  .pad-scrap {
+    animation: pad-drop 420ms 260ms var(--ease-ink) both;
+  }
+  [data-sheet-figure][data-ringed]::after {
+    animation: pen-ring 500ms var(--ease-ink) both;
+  }
+}
+@keyframes pad-settle {
+  from {
+    transform: translateY(5px);
+  }
+}
+@keyframes pad-drop {
+  from {
+    transform: translate(12px, -12px) rotate(20deg);
+  }
+}
+@keyframes pen-ring {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 /* A cat over a control draws on top of it and lets the press through. */
 [data-companion] [data-cat-under] {
   pointer-events: none;

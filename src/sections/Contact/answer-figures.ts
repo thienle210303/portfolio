@@ -16,6 +16,9 @@
  * words (`three`, `fifteen`) are prose and stay prose.
  */
 
+import type { Answer } from "@/lib/answers";
+import { shownProject } from "@/lib/showcase";
+
 export interface TextRun {
   readonly text: string;
   readonly figure: boolean;
@@ -54,4 +57,37 @@ export function figureRuns(text: string): readonly TextRun[] {
   }
   if (last < text.length) runs.push({ text: text.slice(last), figure: false });
   return runs;
+}
+
+const SCALE: Record<string, number> = { K: 1e3, M: 1e6, B: 1e9 };
+
+/** The numbers in a text as values: `3M+` and `3,000,000+` are both 3000000,
+ *  `+96%` and `96%` both `96%`. */
+function values(text: string): readonly string[] {
+  return figureRuns(text)
+    .filter((run) => run.figure)
+    .flatMap((run) => [...run.text.matchAll(/([\d.,]*\d)([KMB]?)(%?)/gi)])
+    .map(([, digits, scale, percent]) => `${Number(digits!.replaceAll(",", "")) * (SCALE[scale!.toUpperCase()] ?? 1)}${percent}`);
+}
+
+/** Whether `passage` quotes the number written as `figure` (round 39: only a
+ *  number the clipping itself says is ringed on its sheet). */
+export function sameFigure(passage: string, figure: string): boolean {
+  const said = new Set(values(passage));
+  return values(figure).some((value) => said.has(value));
+}
+
+/** The one clipping Moon can walk you from: one whose sheet's number it
+ *  quotes, else any with a sheet. */
+export function errandOf<T extends { readonly text: string; readonly sheetId?: string }>(results: readonly T[]): T | undefined {
+  const shown = results.filter((result) => result.sheetId);
+  return shown.find(({ text, sheetId }) => sameFigure(text, shownProject(sheetId!)?.showcase.big ?? "")) ?? shown[0];
+}
+
+/** The clippings as they are taped in: hers first when it scored as high as
+ *  the best, because corpus order is all that put it lower. */
+export function errandFirst(results: readonly Answer[]): readonly Answer[] {
+  const errand = errandOf(results);
+  if (!errand || errand.score !== results[0]!.score) return results;
+  return [errand, ...results.filter((result) => result !== errand)];
 }

@@ -90,6 +90,9 @@ export interface Document {
    */
   readonly sectionId?: string;
   readonly sectionLabel?: string;
+  /** The featured project whose sheet in Work this passage is about (round 39):
+   *  where Moon's errand goes (`Errand.tsx`). */
+  readonly sheetId?: string;
   /** Extra terms — a title, an employer — that should match without being
    *  part of the quoted answer itself. */
   readonly label: string;
@@ -297,7 +300,7 @@ export function buildDocuments(): Document[] {
     // Round 32: a featured case study is shown in Work, so its passages send
     // "More on this in …" there; the others stay with the Diary.
     const home = project.featured
-      ? ({ sectionId: "work", sectionLabel: "Work" } as const)
+      ? ({ sectionId: "work", sectionLabel: "Work", sheetId: project.id } as const)
       : ({ sectionId: "record", sectionLabel: "Diary" } as const);
     const where = project.organization ? `${project.title} — ${project.organization}` : project.title;
 

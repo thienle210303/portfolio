@@ -44,6 +44,7 @@ const VIEWBOXES: Record<string, string> = {
   // Header
   "nav-torn": "0 0 240 10",
   "nav-swash": "0 0 120 12",
+  "pen-ring": "0 0 100 60",
   "nav-sun": "0 0 40 40",
   "nav-moon": "0 0 40 40",
   // Contact
@@ -115,7 +116,7 @@ const VIEWBOXES: Record<string, string> = {
   rain: "0 0 200 200",
   snow: "0 0 240 240",
 };
-const INK = ["bamboo", "bamboo-top", "bamboo-top-b", "bamboo-stem", "bamboo-sprig", "bamboo-sprig-b", "bamboo-tuft", "bank-grass", "pine", "paddy", "paddy-water", "paddy-phone", "paddy-phone-water", "paddy-wake", "buffalo-plow", "buffalo-sleep", "tag-rice", "tag-flytrap", "tag-book", "clothespin", "oak", "oak-leaves", "oak-moss", "oak-crown", "oak-crown-leaves", "oak-crown-moss", "oak-trunk", "oak-trunk-leaves", "oak-trunk-moss", "oak-roots", "oak-bough", "oak-bough-leaves", "oak-reach", "oak-reach-leaves", "oak-carving", "skill-next", "skill-scraping", "skill-fullstack", "skill-agents", "skill-models", "skill-teaching", "journey-rice", /* Header */ "nav-torn", "nav-swash", "nav-sun", "nav-moon", /* Contact */ "postmark", "stamp-wear", /* Record */ "stamp-bank", "stamp-card", "stamp-code", "stamp-cart", "ribbon-cap", "ribbon-compass", "ribbon-tower", "diary-selftaught", "diary-cap", "diary-podium", "diary-grain", "diary-cloth", "diary-ribbon", /* Weather */ "plane", "ufo", "leaf", "cloud", "cloud-line", "bolt", "rain", "snow"];
+const INK = ["bamboo", "bamboo-top", "bamboo-top-b", "bamboo-stem", "bamboo-sprig", "bamboo-sprig-b", "bamboo-tuft", "bank-grass", "pine", "paddy", "paddy-water", "paddy-phone", "paddy-phone-water", "paddy-wake", "buffalo-plow", "buffalo-sleep", "tag-rice", "tag-flytrap", "tag-book", "clothespin", "oak", "oak-leaves", "oak-moss", "oak-crown", "oak-crown-leaves", "oak-crown-moss", "oak-trunk", "oak-trunk-leaves", "oak-trunk-moss", "oak-roots", "oak-bough", "oak-bough-leaves", "oak-reach", "oak-reach-leaves", "oak-carving", "skill-next", "skill-scraping", "skill-fullstack", "skill-agents", "skill-models", "skill-teaching", "journey-rice", /* Header */ "nav-torn", "nav-swash", "pen-ring", "nav-sun", "nav-moon", /* Contact */ "postmark", "stamp-wear", /* Record */ "stamp-bank", "stamp-card", "stamp-code", "stamp-cart", "ribbon-cap", "ribbon-compass", "ribbon-tower", "diary-selftaught", "diary-cap", "diary-podium", "diary-grain", "diary-cloth", "diary-ribbon", /* Weather */ "plane", "ufo", "leaf", "cloud", "cloud-line", "bolt", "rain", "snow"];
 
 const files = drawScenery();
 

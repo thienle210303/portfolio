@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="board-widths" content="390,1440" />
+    <title>An errand for the cats</title>
+    <link rel="stylesheet" href="board.css" />
+    <script src="board.js"></script>
+    <script src="built.js"></script>
+    <style>
+      /*
+       * Round 39 v1 (Thien, 2026-12-22: "make the UI site more attractive
+       * interactive and AI agents world"). The cats run the chat's errands.
+       * Each screen is the site as built (built/*.jpg) with only the new
+       * pieces drawn on it: the "read 144 notes" line, the tab that sends
+       * Moon, Mi with the paper, the errand slip, the ink ring. The first
+       * screen plays; the ones under it are its three stops, held still.
+       */
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 0 72px; display: grid; gap: 44px; }
+      .top, figcaption { padding-inline: 20px; }
+      .top { display: grid; gap: 8px; }
+      .again { justify-self: start; min-height: 44px; padding: 0 14px; border: 2px solid var(--fg); border-radius: 3px; background: none;
+        color: var(--fg); font: 700 15px var(--font-mono); cursor: pointer; }
+      figure { margin: 0; display: grid; gap: 12px; min-width: 0; align-content: start; }
+      figcaption { max-width: 46rem; }
+      figcaption b { font: 650 var(--step-1) / 1.2 var(--font-sans); display: block; }
+      figcaption span { color: var(--fg-muted); }
+
+      .frame { position: relative; overflow: hidden; border: 1px solid var(--rule-color); }
+      .stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+      .roll { position: absolute; inset: 0 0 auto; }
+      .roll img, .hd { display: block; width: 100%; }
+      .hd { position: absolute; top: 0; left: 0; }
+      .cat { position: absolute; width: 50px; height: 42px; overflow: visible; color: var(--fg);
+        --cat-coat: color-mix(in oklab, var(--fg-muted) 40%, var(--ground)); --cat-sock: var(--ground); }
+      .cat.mi { --cat-coat: color-mix(in oklab, var(--fg-muted) 14%, var(--ground)); }
+      .scrap { position: absolute; width: 15px; height: 11px; background: var(--ground); border: 1px solid var(--fg-muted); rotate: -9deg; }
+      .take { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; border-radius: 3px; }
+      .take:focus-visible, .slip button:focus-visible, .again:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+
+      /* The errand slip: the chat's own ticket stub, carried out of the chat.
+         It stands on the window's foot and Moon walks along its top edge. */
+      .slip { position: absolute; bottom: 0; display: flex; background: var(--surface); color: var(--fg);
+        box-shadow: 0 -1px 0 var(--rule-color), 0 -8px 22px -10px rgb(30 40 35 / 0.45); }
+      .slip .no { flex: none; width: 44px; display: grid; place-content: center; text-align: center; color: var(--fg-muted);
+        font: 400 12px / 1.15 var(--font-mono); border-right: 1.5px dashed color-mix(in srgb, var(--fg-muted) 50%, transparent); }
+      .slip .txt { flex: 1; min-width: 0; padding: 10px 14px 6px; }
+      .slip .q { font: 700 12px / 1.3 var(--font-mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--fg-muted); }
+      .slip .say { font: italic 400 17px / 1.35 var(--font-serif); }
+      .slip .acts { display: flex; gap: 18px; }
+      .slip button { min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; color: var(--accent);
+        font: 400 13px var(--font-mono); text-decoration: underline; text-underline-offset: 3px; }
+
+      .ring { position: absolute; overflow: visible; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+      .ring path { stroke-dasharray: 1; stroke-dashoffset: var(--off, 0); transition: stroke-dashoffset 500ms ease-out; }
+
+      .pair { display: grid; gap: 44px; }
+      @media (width >= 64rem) { .pair { grid-template-columns: 1fr 1fr; gap: 28px; } .top, figcaption { padding-inline: 0; } }
+      @media (width < 64rem) { .frame { border-inline: 0; } }
+    </style>
+  </head>
+  <body>
+    <div id="sheet" hidden></div>
+    <main class="wrap">
+      <div class="top">
+        <h1 class="page-title">An errand for the cats</h1>
+        <p class="lead">Press “Moon, take me there” on the first screen.</p>
+        <button class="again" type="button" id="again">Start over</button>
+      </div>
+      <figure><div class="frame" data-step="ask" id="live"></div>
+        <figcaption><b>1. The answer comes first</b><span>Nothing moves until you press. Mi drops the paper; the small line says what the search really did.</span></figcaption></figure>
+      <div class="pair">
+        <figure><div class="frame" data-step="going"></div>
+          <figcaption><b>2. Moon walks you there</b><span>The page glides behind her for about two seconds. Stop, Escape or your own scroll ends it.</span></figcaption></figure>
+        <figure><div class="frame" data-step="there"></div>
+          <figcaption><b>3. She sits on the right sheet</b><span>The number from the answer gets ringed. One press goes back to your question.</span></figcaption></figure>
+        <figure><div class="frame" data-step="none"></div>
+          <figcaption><b>4. Nothing found</b><span>Mi comes back without a paper, and there is no errand to send Moon on.</span></figcaption></figure>
+        <figure><div class="frame" data-step="still"></div>
+          <figcaption><b>5. With motion turned off</b><span>The page jumps straight to the sheet. Same ring, same slip, no walk.</span></figcaption></figure>
+      </div>
+    </main>
+    <script>
+      const theme = document.documentElement.dataset.theme;
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("sheet").innerHTML = `<svg width="0" height="0">${CATS}</svg>`;
+      const SIZE = { d: [1440, 900], m: [390, 844] };
+      const cat = (who, cell, x, y, flip) =>
+        `<svg class="cat ${who}" viewBox="0 0 50 42" style="left:${x}px;top:${y}px;${flip ? "scale:-1 1" : ""}" aria-hidden="true">` +
+        (/^walk/.test(cell) ? "" : `<use href="#${who}-tail"/>`) + `<use class="cell" href="#${who}-${cell}"/></svg>`;
+
+      function draw(frame, step) {
+        const k = innerWidth >= 1024 ? "d" : "m";
+        const [W, H] = SIZE[k], r = RECTS[k];
+        const scale = frame.clientWidth / W;
+        frame.style.height = H * scale + "px";
+        const img = (n) => `<img alt="" width="${W}" height="${H}" src="built/${n}-${k}-${theme}.jpg">`;
+        const slipW = k === "m" ? W : 400, slipX = k === "m" ? 0 : W - slipW - 40, slipH = 104;
+        const slip = (say, acts) => `<div class="slip" data-paper style="left:${slipX}px;width:${slipW}px;height:${slipH}px"><span class="no">No.<br>01</span><div class="txt"><p class="q">Moon’s errand</p><p class="say">${say}</p><div class="acts">${acts}</div></div></div>`;
+        const [px, py, pw] = r.ask;
+        // Mi's left edge: over the pad's right end, or its left on a phone, clear of the bánh tét.
+        const mx = k === "m" ? px + 88 : px + pw - 74;
+        const mi = (x) => cat("mi", "look-4", mx, py - 39, true) + x;
+        const page = step === "still" ? "there" : step;
+        let h = "";
+        if (page === "ask" || page === "none") {
+          h = img(page) + `<img class="hd" alt="" src="built/hdr-ask-${k}-${theme}.png">`;
+          h += page === "ask"
+            ? mi(`<i class="scrap" style="left:${mx - 10}px;top:${py - 13}px"></i>`) + cat("moon", "look-5", mx - 64, py - 39)
+              + `<button class="take" type="button" aria-label="Moon, take me there" style="left:${r.take[0]}px;top:${r.take[1] - 8}px;width:${r.take[2]}px;height:44px"></button>`
+            : cat("mi", "look-3", mx, py - 39, true) + cat("moon", "react-0", mx - 64, py - 39);
+        } else if (page === "going") {
+          h = `<div class="roll">${img("mid")}</div><img class="hd" alt="" src="built/hdr-ask-${k}-${theme}.png">`
+            + slip("On the way to Work…", `<button type="button" data-act="stop">Stop here</button>`)
+            + cat("moon", "walk-2", slipX + slipW * 0.42, H - slipH - 40);
+        } else {
+          const [sx, sy, sw] = r.sheet, [bx, by, bw, bh] = r.big;
+          h = img("work") + `<img class="hd" alt="" src="built/hdr-work-${k}-${theme}.png">`
+            + `<svg class="ring" viewBox="0 0 100 60" preserveAspectRatio="none" style="left:${bx - 9}px;top:${by - 7}px;width:${bw + 14}px;height:${bh + 14}px" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M22 9C52 0 96 6 97 30S62 58 40 57 2 48 4 28 34 3 70 6"/></svg>`
+            + cat("moon", "look-4", sx + sw * 0.7, sy - 37)
+            + slip("Here’s where I wrote that.", `<button type="button" data-act="back">Back to my question</button><button type="button" data-act="done">Done</button>`);
+        }
+        frame.innerHTML = `<div class="stage" style="width:${W}px;height:${H}px;transform:scale(${scale})">${h}</div>`;
+        frame.dataset.step = step;
+        return { k, W, H, img, slipX, slipW, slipH };
+      }
+
+      // The walk: Contact, past the Journey, up to Work, in about two seconds.
+      let raf = 0;
+      function walk(frame) {
+        if (still) return draw(frame, "still"), focusAct(frame);
+        const g = draw(frame, "going");
+        const roll = frame.querySelector(".roll"), moon = frame.querySelector(".cat.moon");
+        roll.innerHTML = g.img("work") + g.img("mid") + g.img("ask");
+        focusAct(frame);
+        const t0 = performance.now(), T = 2200;
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / T), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+          roll.style.transform = `translateY(${-2 * g.H * (1 - e)}px)`;
+          moon.style.left = g.slipX + 10 + (g.slipW - 70) * t + "px";
+          moon.querySelector(".cell").setAttribute("href", `#moon-walk-${Math.floor((now - t0) / 70) % 8}`);
+          if (t < 1) raf = requestAnimationFrame(tick);
+          else { draw(frame, "there"); const p = frame.querySelector(".ring"); p.style.setProperty("--off", 1); p.getBoundingClientRect(); p.style.setProperty("--off", 0); focusAct(frame); }
+        };
+        raf = requestAnimationFrame(tick);
+      }
+      const focusAct = (f) => f.querySelector(".slip button")?.focus({ preventScroll: true });
+      const live = document.getElementById("live");
+      const reset = () => { cancelAnimationFrame(raf); draw(live, "ask"); };
+      live.addEventListener("click", (e) => {
+        if (e.target.closest(".take")) return walk(live);
+        const act = e.target.dataset.act;
+        if (act === "stop") { cancelAnimationFrame(raf); live.querySelectorAll(".slip, .cat").forEach((n) => n.remove()); }
+        if (act === "back") { reset(); live.querySelector(".take").focus({ preventScroll: true }); }
+        if (act === "done") live.querySelectorAll(".slip, .ring").forEach((n) => n.remove());
+      });
+      live.addEventListener("keydown", (e) => { if (e.key === "Escape") live.querySelector('[data-act="stop"]')?.click(); });
+      document.getElementById("again").addEventListener("click", reset);
+      const all = () => { cancelAnimationFrame(raf); document.querySelectorAll(".frame").forEach((f) => draw(f, f === live ? "ask" : f.dataset.step)); };
+      let w = 0; addEventListener("resize", () => { if (w !== innerWidth) { w = innerWidth; all(); } });
+      w = innerWidth; all();
+    </script>
+  </body>
+</html>

@@ -547,6 +547,20 @@ already asked leaves the suggestions; `role="log"`, the conversation list,
 the thread cache, the focus rules and the dynamic import are unchanged. Idle, the window holds the promise without
 scrolling down to 320 (it is no tab stop until there is a turn).
 
+**The cats run its errands (round 39, `Errand.tsx`).** Once something is asked
+Moon and Mi sit on the pad's top edge (`#ask-ledge`, outside the sheet so they
+keep the sky's ink), Mi with a paper, or without one when nothing was found, and
+"I said" is followed by what the search did ("read 144 notes, kept 3", counted).
+One clipping whose case study has a sheet in Work (`Document.sheetId`,
+`errandOf`: the one quoting the sheet's own number, else the first) carries
+"Moon, take me there": the page glides there in 2.2s while she walks along the
+errand slip, she sits on the sheet, and the number is ringed in pen
+(`pen-ring`) **only when the clipping says that number**; otherwise the slip
+says "Here's the work it's about." The page never moves unasked; Stop, Escape
+or the visitor's scroll ends it; reduced motion jumps. While they are drawn here
+the roaming pair is hidden (`data-pad-cats`, `data-errand` on `<html>`): never a
+second Moon. Cats sent to bed run no errands. No model is involved.
+
 ### `src/lib/` never imports from `src/sections/`
 
 Through round 17 `src/lib/worlds.ts` imported an anchor helper from a section's

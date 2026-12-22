@@ -2535,3 +2535,16 @@ JS at load on `/` is +0.3 KB on round 36's row (the section is server-rendered; 
 | Round 38, `/` (one-height Diary) | 216.9 KB | 216.9 KB | 41.2 KB | 114.7 KB | 0 | 2460 |
 
 JS at load on `/` is +0.3 KB on round 37's row (the split logic in `DiaryBook`). 0 skipped responses.
+
+## Round 39: the cats run the chat's errands (2026-12-22)
+
+- **Moon walks you to the work an answer came from**: "Moon, take me there" on one clipping, the errand slip with Stop, the number ringed on its Work sheet when the clipping quotes it, and the way back to the question. Boards: `design/round-39-errand/`.
+- **The search is counted**: "read 144 notes, kept 3" beside "I said".
+- **The site matches the new résumé**: skills, the USC title, and 95% more crawl throughput.
+- **Safari**: the cats are seated a frame after the answer; in the same commit they made it clamp the page 203px up (`ask.spec.ts` caught it).
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 39, `/` (the errand) | 217.7 KB | 217.7 KB | 41.7 KB | 114.7 KB | 0 | 2466 |
+
+JS at load on `/` is +0.8 KB on round 38's row; the errand itself is in the chat's lazy chunk. 0 skipped responses.

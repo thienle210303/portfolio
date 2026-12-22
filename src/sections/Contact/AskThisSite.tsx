@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { answer, SUGGESTED_QUESTIONS, type Answer, type Citation } from "@/lib/answers";
+import { answer, NOTE_COUNT, SUGGESTED_QUESTIONS, type Answer, type Citation } from "@/lib/answers";
+import { useCompanionMode } from "@/components/companion/companion-state";
 import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/cn";
+import { caseStudyAnchorId } from "@/sections/CareerTree/anchors";
 import {
   answerFilename,
   answerLiteral,
@@ -13,7 +15,8 @@ import {
   describeLiveAnswerLiteral,
   liveAnswerLiteral,
 } from "./answer-code";
-import { figureRuns } from "./answer-figures";
+import { errandFirst, errandOf, figureRuns } from "./answer-figures";
+import { Errand, errandSheet, PadCats, type ErrandRun } from "./Errand";
 import {
   ASK_BUTTON,
   CLEAR,
@@ -143,6 +146,11 @@ import {
  * mounts only the active panel, so the view you are not reading is genuinely
  * gone from the DOM: a screen reader is never handed the same answer twice.
  *
+ * ## An errand for the cats (round 39)
+ *
+ * One clipping in an answer whose case study has a sheet in Work (`errandOf`)
+ * carries "Moon, take me there" in place of its section tab. See `Errand.tsx`.
+ *
  * ## "How this answers"
  *
  * One more disclosure, collapsed by default so it costs nothing for a visitor
@@ -270,7 +278,8 @@ function recentHistory(turns: readonly Turn[]): Array<{ question: string; answer
  * to, and `getByRole("list", { name: "Sourced answers" })` — real assistive
  * tech's exact query shape, and `e2e/ask.spec.ts`'s — finds nothing.
  */
-function ProseAnswers({ results }: { readonly results: readonly Answer[] }) {
+function ProseAnswers({ results, onTake }: { readonly results: readonly Answer[]; readonly onTake?: Take }) {
+  const errand = onTake ? errandOf(results) : undefined;
   return (
     <ol role="list" aria-label="Sourced answers" className="ask-clips flex flex-col">
       {results.map((result, index) => (
@@ -287,7 +296,12 @@ function ProseAnswers({ results }: { readonly results: readonly Answer[] }) {
             <span className="ask-ink">From</span> <span>{result.source}</span>
           </p>
           {result.sectionId !== undefined && result.sectionLabel !== undefined ? (
-            <SectionTab sectionId={result.sectionId} sectionLabel={result.sectionLabel} />
+            <SectionTab
+              sectionId={result.sectionId}
+              sectionLabel={result.sectionLabel}
+              errand={result === errand ? result : undefined}
+              onTake={onTake}
+            />
           ) : null}
         </li>
       ))}
@@ -295,12 +309,44 @@ function ProseAnswers({ results }: { readonly results: readonly Answer[] }) {
   );
 }
 
+/** Sends Moon to a passage's sheet; false when there is no sheet to go to. */
+type Take = (passage: Citation, from: HTMLElement) => boolean;
+
 /**
  * "More on this in …" as an index tab on the edge of the paper it belongs to.
  * The paper tab is 26px to the eye on a 44px target; the arrow is drawn, not
  * read, so the link's name is the sentence alone.
  */
-function SectionTab({ sectionId, sectionLabel }: { readonly sectionId: string; readonly sectionLabel: string }) {
+function SectionTab({
+  sectionId,
+  sectionLabel,
+  errand,
+  onTake,
+}: {
+  readonly sectionId: string;
+  readonly sectionLabel: string;
+  /** Set on the one clipping Moon can walk you from (round 39). */
+  readonly errand?: Citation;
+  readonly onTake?: Take;
+}) {
+  if (errand?.sheetId && onTake) {
+    return (
+      // A link to the sheet, so a new tab or a press she cannot answer still gets there.
+      <a
+        href={`#${caseStudyAnchorId(errand.sheetId)}`}
+        className="ask-clip-tab"
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (onTake(errand, event.currentTarget)) event.preventDefault();
+        }}
+      >
+        <span className="ask-clip-tab-paper">
+          Moon, take me there
+          <span aria-hidden="true"> &rarr;</span>
+        </span>
+      </a>
+    );
+  }
   return (
     <a href={`#${sectionId}`} className="ask-clip-tab">
       <span className="ask-clip-tab-paper">
@@ -333,7 +379,16 @@ function Figures({ text }: { readonly text: string }) {
  *  rather than clipped because it is composed, then exactly the passages it
  *  was allowed to use, each with its source line and its tab, just as a
  *  clipping carries them. */
-function LiveProseAnswer({ text, citations }: { readonly text: string; readonly citations: readonly Citation[] }) {
+function LiveProseAnswer({
+  text,
+  citations,
+  onTake,
+}: {
+  readonly text: string;
+  readonly citations: readonly Citation[];
+  readonly onTake?: Take;
+}) {
+  const errand = onTake ? errandOf(citations) : undefined;
   return (
     <div className="ask-typed">
       <p className="font-mono text-[14px] leading-[1.6] text-fg sm:text-[14.5px]">
@@ -349,7 +404,12 @@ function LiveProseAnswer({ text, citations }: { readonly text: string; readonly 
                   <span className="ask-ink">From</span> {citation.source}
                 </span>
                 {citation.sectionId !== undefined && citation.sectionLabel !== undefined ? (
-                  <SectionTab sectionId={citation.sectionId} sectionLabel={citation.sectionLabel} />
+                  <SectionTab
+                    sectionId={citation.sectionId}
+                    sectionLabel={citation.sectionLabel}
+                    errand={citation === errand ? citation : undefined}
+                    onTake={onTake}
+                  />
                 ) : null}
               </li>
             ))}
@@ -490,11 +550,14 @@ function TurnItem({
   turn,
   turnNumber,
   viewId,
+  onTake,
 }: {
   readonly turn: Turn;
   readonly turnNumber: number;
   readonly viewId: string;
+  readonly onTake?: (passage: Citation, from: HTMLElement, turnNumber: number) => boolean;
 }) {
+  const take: Take | undefined = onTake && ((passage, from) => onTake(passage, from, turnNumber));
   const idPrefix = `${viewId}-answer-view-${turn.id}`;
   const filename = answerFilename(turnNumber);
 
@@ -526,11 +589,19 @@ function TurnItem({
           ) : (
             <Tabs
               variant="index"
-              lead={<Said />}
+              lead={
+                <Said>
+                  {/* What the search did, counted (round 39). */}
+                  <span className="font-mono text-[12px] text-fg-muted">
+                    <span className="whitespace-nowrap">read {NOTE_COUNT} notes,</span>{" "}
+                    <span className="whitespace-nowrap">kept {turn.answer.results.length}</span>
+                  </span>
+                </Said>
+              }
               label="Answer view"
               idPrefix={idPrefix}
               tabs={[
-                { id: "prose", label: "Prose", panel: <ProseAnswers results={turn.answer.results} /> },
+                { id: "prose", label: "Prose", panel: <ProseAnswers results={turn.answer.results} onTake={take} /> },
                 {
                   id: "code",
                   label: "Code",
@@ -562,7 +633,7 @@ function TurnItem({
               {
                 id: "prose",
                 label: "Prose",
-                panel: <LiveProseAnswer text={turn.answer.text} citations={turn.answer.citations} />,
+                panel: <LiveProseAnswer text={turn.answer.text} citations={turn.answer.citations} onTake={take} />,
               },
               {
                 id: "code",
@@ -693,6 +764,10 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
   useEffect(() => {
     threadCache.turns = turns;
   }, [turns]);
+
+  /** Moon's errand, while one is running. Cats sent to bed run none. */
+  const [errand, setErrand] = useState<ErrandRun | null>(null);
+  const awake = useCompanionMode() === "roam";
 
   const isBusy = turns.some((turn) => turn.answer.kind === "pending");
 
@@ -839,7 +914,7 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
     const id = nextCachedTurnId();
 
     if (!liveModeConfigured) {
-      const results = answer(trimmed);
+      const results = errandFirst(answer(trimmed));
       setTurns((prev) => [...prev, { id, question: trimmed, answer: { kind: "static", results } }]);
     } else {
       // The side effect (the fetch) happens outside the state updater, using
@@ -867,11 +942,23 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
   const suggestions = SUGGESTED_QUESTIONS.filter((question) => !asked.has(question));
   const open = turns.length > 0;
 
+  function take(passage: Citation, from: HTMLElement, number: number): boolean {
+    if (!passage.sheetId || !errandSheet(passage.sheetId)) return false;
+    setErrand({ sheetId: passage.sheetId, passage: passage.text, number, from });
+    return true;
+  }
+
+  const latest = turns.at(-1)?.answer;
+  const answered = latest?.kind === "static" || latest?.kind === "live";
+  const found = latest?.kind === "static" ? latest.results.length > 0 : latest?.kind === "live" && latest.grounded;
+
   return (
     // The sheet is `ask-sheet.tsx`'s, the same boxes `AskLoader` holds this
     // place with, so the chat landing does not move the page. `data-ask-chat`
     // is what the e2e suite measures against that placeholder.
     <div data-ask-chat="" className={SHEET}>
+      {awake && answered ? <PadCats found={found === true} moonAway={errand !== null} /> : null}
+      {errand ? <Errand run={errand} onEnd={() => setErrand(null)} /> : null}
       <div className={THREAD_SIDE}>
         <SheetTop
           heading={heading}
@@ -928,7 +1015,7 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
           {open ? (
             <ol role="list" aria-label="Conversation" className="flex flex-col gap-6 pt-2 pb-4">
               {turns.map((turn, index) => (
-                <TurnItem key={turn.id} turn={turn} turnNumber={index + 1} viewId={viewId} />
+                <TurnItem key={turn.id} turn={turn} turnNumber={index + 1} viewId={viewId} onTake={awake ? take : undefined} />
               ))}
             </ol>
           ) : (

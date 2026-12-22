@@ -1778,6 +1778,9 @@ function navFiles() {
   return {
     "nav-torn": navTorn(),
     "nav-swash": navSwash(),
+    // Round 39: the pen ring Moon leaves round a number (Errand.tsx).
+    // Stretched to the number, so its stroke must not be.
+    "pen-ring": svg("0 0 100 60", `<path d="M22 9C52 0 96 6 97 30S62 58 40 57 2 48 4 28 34 3 70 6" fill="none" stroke="${K}" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).replace("<svg ", '<svg preserveAspectRatio="none" '),
     "nav-sun": navSun(),
     "nav-moon": navMoon(),
   };

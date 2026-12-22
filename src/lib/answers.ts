@@ -63,6 +63,8 @@ export interface Answer {
   readonly sectionId?: string;
   /** Human label for the section, for the "More on this in …" link. */
   readonly sectionLabel?: string;
+  /** The Work sheet it is about, when it has one (`Document.sheetId`). */
+  readonly sheetId?: string;
   readonly score: number;
 }
 
@@ -111,7 +113,7 @@ const STOP_WORDS = new Set([
   "good", "got", "had", "here", "him", "himself", "if", "into", "just", "kind", "like",
   "lot", "made", "make", "makes", "making", "many", "may", "might", "more", "most", "much",
   "must", "no", "not", "now", "one", "only", "other", "out", "over", "own", "really",
-  "same", "see", "should", "so", "some", "something", "still", "such", "take", "tell",
+  "same", "see", "should", "show", "so", "some", "something", "still", "such", "take", "tell",
   "than", "then", "thing", "those", "through", "too", "very", "want", "way", "we", "well",
   "while", "worth", "would",
 ]);
@@ -176,6 +178,9 @@ export function tokenize(input: string): string[] {
  * header for why the two are split.
  */
 const DOCUMENTS = buildDocuments();
+
+/** How many passages every question is read against. */
+export const NOTE_COUNT = DOCUMENTS.length;
 
 interface IndexedDocument {
   readonly doc: Document;
@@ -301,15 +306,26 @@ export function answer(question: string, limit = 3): readonly Answer[] {
         source: doc.source,
         sectionId: doc.sectionId,
         sectionLabel: doc.sectionLabel,
+        sheetId: doc.sheetId,
         score,
       });
     }
   }
 
-  return scored
+  const ranked = scored
     .sort((a, b) => b.score - a.score)
-    .filter((entry, index, all) => all.findIndex((other) => other.text === entry.text) === index)
-    .slice(0, limit);
+    .filter((entry, index, all) => all.findIndex((other) => other.text === entry.text) === index);
+  const kept = ranked.slice(0, limit);
+
+  // Round 39: the last place is often one of several equal scores, cut by
+  // corpus order. When it is a Diary passage and an equal one has a sheet in
+  // Work, keep that one: it is as good an answer and it can be shown.
+  const last = kept.at(-1);
+  if (last?.sectionId === "record" && !kept.some((entry) => entry.sheetId)) {
+    const shown = ranked.slice(limit).find((entry) => entry.sheetId && entry.score === last.score);
+    if (shown) kept[kept.length - 1] = shown;
+  }
+  return kept;
 }
 
 /** Questions worth offering as one-tap buttons, so the common case needs no

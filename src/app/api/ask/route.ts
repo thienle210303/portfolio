@@ -262,6 +262,7 @@ export async function POST(request: NextRequest): Promise<NextResponse<AskApiRes
         source: chunk.source,
         sectionId: chunk.sectionId,
         sectionLabel: chunk.sectionLabel,
+        sheetId: chunk.sheetId,
       })),
     },
     200,

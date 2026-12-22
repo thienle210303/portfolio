@@ -99,7 +99,8 @@ function WorkSheet({
           ))}
         </div>
         <p className="work-big">
-          {showcase.big}
+          {/* What Moon rings when an answer quotes it (round 39, Errand.tsx). */}
+          <span data-sheet-figure="">{showcase.big}</span>
           {showcase.small ? <small> {showcase.small}</small> : null}
         </p>
         <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{showcase.caption}</p>

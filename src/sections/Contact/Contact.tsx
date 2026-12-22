@@ -153,23 +153,29 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
               from 1280 a sheet off my notepad in the desk's corner under the
               card, the bánh tét at the postcard's foot; below, the strip under everything. Its own width
               lays it out (`@container/ask`, ask-sheet.tsx). */}
-          <div
-            id="ask"
-            className="ask-pad @container/ask paper-lift no-print min-w-0 scroll-mt-20 overflow-hidden rounded-[4px] bg-surface [grid-area:ask] max-lg:-mt-2 lg:mt-1 xl:-ml-6 xl:mr-2"
-          >
-            {/* The idle notepad is drawn here, on the server, and holds the
-                chat's place until its chunk lands (see `AskPlaceholder`). */}
-            <AskLoader
-              liveModeConfigured={askLiveModeConfigured}
-              heading={<AskHeading />}
-              placeholder={
-                <AskPlaceholder
-                  liveModeConfigured={askLiveModeConfigured}
-                  heading={<AskHeading />}
-                  suggestions={SUGGESTED_QUESTIONS}
-                />
-              }
-            />
+          <div className="no-print relative min-w-0 [grid-area:ask] max-lg:mt-2 lg:mt-1 xl:-ml-6 xl:mr-2">
+            {/* The pad's top edge, where the cats sit once something is asked
+                (round 39, Errand.tsx): outside the sheet, so they keep the
+                sky's ink and its clip does not cut them. */}
+            <div id="ask-ledge" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-20" />
+            <div
+              id="ask"
+              className="ask-pad @container/ask paper-lift min-w-0 scroll-mt-20 overflow-hidden rounded-[4px] bg-surface"
+            >
+              {/* The idle notepad is drawn here, on the server, and holds the
+                  chat's place until its chunk lands (see `AskPlaceholder`). */}
+              <AskLoader
+                liveModeConfigured={askLiveModeConfigured}
+                heading={<AskHeading />}
+                placeholder={
+                  <AskPlaceholder
+                    liveModeConfigured={askLiveModeConfigured}
+                    heading={<AskHeading />}
+                    suggestions={SUGGESTED_QUESTIONS}
+                  />
+                }
+              />
+            </div>
           </div>
         </div>
       </div>

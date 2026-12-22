@@ -651,7 +651,7 @@ export const careerEntries = [
     dateRange: "August 2022 — May 2025",
     sortKey: "2022-08",
     endSortKey: "2025-05",
-    role: "Web Scraping Engineer",
+    role: "Software Engineer",
     organization: "University of South Carolina",
     featured: true,
     headline: "Collected 3M+ Amazon and Kroger records at 99.9% success, unattended for months.",
@@ -668,7 +668,7 @@ export const careerEntries = [
     ],
     impact: [
       "3M+ Amazon and Kroger product and seller records generated at a 99.9% success rate across months-long production runs.",
-      "95% scraper runtime reduction by executing custom JavaScript inside Selenium for direct DOM extraction, replacing element-by-element WebDriver calls.",
+      "95% more crawl throughput by executing custom JavaScript inside Selenium for direct DOM extraction, replacing element-by-element WebDriver calls.",
       "Modelled seller–product relationships as a graph and crawled breadth-first, prioritising sellers by rating, review volume and product count while preventing duplicate traversal.",
     ],
     learned:
@@ -680,7 +680,7 @@ export const careerEntries = [
         "Custom JavaScript inside Selenium replaced element-by-element WebDriver calls.",
         "Sellers and products crawled breadth-first as a graph, by rating, review volume and product count.",
       ],
-      figure: { kind: "before-after", caption: "Scraper runtime", before: { label: "Element by element", value: 100 }, after: { label: "−95% in one script", value: 5 } },
+      figure: { kind: "before-after", caption: "Crawl throughput", before: { label: "Element by element", value: 100 }, after: { label: "+95% in one script", value: 195 } },
       // APPROVED 2026-11-01 by Thien
     },
   },
@@ -1291,19 +1291,19 @@ export const projects = [
         label: "Legacy scraper runtime",
         before: "17 hours",
         after: "3 minutes",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Product coverage",
         before: "654 products",
         after: "1,529 products",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Scraper failure rate",
         before: "3.9%",
         after: "Zero",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
       },
       {
         label: "Production scrapers delivered",
@@ -1337,7 +1337,7 @@ export const projects = [
 
     technologies: ["Python", "Playwright", "Data validation", "SQL"],
     inProgressNote:
-      "Internal DoorDash work — no public demo or source. Figures are drawn from my résumé.",
+      "Internal DoorDash work — no public demo or source. Figures are drawn from my résumé and its September 2026 version.",
     // Round 32: the steps are this project's own `problem`, `decisions` and
     // `proof`, drawn as a before and an after.
     workflow: {
@@ -1427,24 +1427,24 @@ export const projects = [
         label: "Records collected",
         before: "—",
         after: "3,000,000+",
-        source: "Résumé, September 2026 revision — University of South Carolina, Web Scraping Engineer",
+        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
       },
       {
         label: "Success rate",
         before: "—",
         after: "99.9% across months-long runs",
-        source: "Résumé, September 2026 revision — University of South Carolina, Web Scraping Engineer",
+        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
       },
       {
-        label: "Runtime",
+        label: "Crawl throughput",
         before: "Baseline",
-        after: "95% reduction",
-        source: "Résumé, September 2026 revision — University of South Carolina, Web Scraping Engineer",
+        after: "95% increase",
+        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
       },
     ],
     proof: [
       "3M+ Amazon and Kroger product and seller records generated at a 99.9% success rate across months-long production runs.",
-      "95% runtime reduction from moving work into the page.",
+      "95% more crawl throughput from moving work into the page.",
     ],
 
     learned:
@@ -1477,9 +1477,9 @@ export const projects = [
         { kind: "share", caption: "Succeeded, across months-long runs", after: { label: "99.9%", percent: 99.9 } },
         {
           kind: "before-after",
-          caption: "Runtime, with the work moved into the page",
+          caption: "Crawl throughput, with the work moved into the page",
           before: { label: "Baseline", value: 100 },
-          after: { label: "95% reduction", value: 5 },
+          after: { label: "95% increase", value: 195 },
         },
       ],
       calls: ["Efficiency, not aggression.", "Do the work inside the page.", "Breadth before depth."],
@@ -1808,6 +1808,8 @@ export const skillCategories = [
     label: "Languages",
     skills: [
       "Python",
+      "Rust",
+      "Kotlin",
       "Java",
       "TypeScript",
       "JavaScript",
@@ -1817,14 +1819,14 @@ export const skillCategories = [
       "HTML/CSS",
     ],
     evidence:
-      "Python and JavaScript across all collection work; Java at Schaeffler and as a TA; TypeScript on Wordification and this site.",
+      "Python and JavaScript across all collection work; Kotlin at DoorDash; Rust on TradeCorps; Java at Schaeffler and as a TA; TypeScript on Wordification and this site.",
   },
   {
     id: "data",
     label: "Data & storage",
-    skills: ["PostgreSQL", "SQL", "MongoDB", "GraphQL", "Prisma"],
+    skills: ["PostgreSQL", "SQL", "Snowflake", "Databricks", "Spark", "MongoDB", "GraphQL", "Prisma"],
     evidence:
-      "GraphQL and Prisma on Wordification; relational data throughout the DoorDash retail pipelines.",
+      "GraphQL and Prisma on Wordification; Snowflake, Databricks and relational data throughout the DoorDash retail pipelines.",
   },
   {
     id: "frameworks",
@@ -1835,6 +1837,7 @@ export const skillCategories = [
       "RedwoodJS",
       "ASP.NET",
       "Flask",
+      "FastAPI",
       "Selenium",
       "Playwright",
       "PyTorch",
@@ -1864,8 +1867,11 @@ export const skillCategories = [
       "Claude Code",
       "Codex",
       "Cursor",
+      "LLM agents",
       "Agentic workflows",
       "Context engineering",
+      "MCP",
+      "LLM evaluation",
       "Model fine-tuning",
     ],
     evidence:
@@ -1874,9 +1880,9 @@ export const skillCategories = [
   {
     id: "platforms",
     label: "Cloud & platforms",
-    skills: ["AWS", "Azure", "Google Cloud", "Mendix", "Git/GitHub"],
+    skills: ["AWS", "Azure", "Google Cloud", "Docker", "Linux", "REST", "gRPC", "Mendix", "Git/GitHub"],
     evidence:
-      "Azure on the capstone and Conscea projects; Mendix throughout the Schaeffler co-op.",
+      "Azure on the capstone and Conscea projects; Mendix throughout the Schaeffler co-op; Docker and gRPC at DoorDash.",
   },
 ] satisfies readonly SkillCategory[];
 
