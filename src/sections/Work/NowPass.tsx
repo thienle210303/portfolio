@@ -43,7 +43,7 @@ function Ticket({ item, n, tilt }: { readonly item: NowItem; readonly n: number;
       <h3 className="font-display text-[length:var(--step-2)] leading-[1.05] font-semibold tracking-(--tracking-display)">
         {item.name}
       </h3>
-      <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{item.role}</p>
+      <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{item.role.replaceAll(" · ", "\u00a0· ")}</p>
       <p className="font-serif text-[length:var(--step-0)] leading-snug italic">{item.line}</p>
       <p className="now-ticket-stamp">{item.status}</p>
       {item.project ? (
@@ -52,7 +52,13 @@ function Ticket({ item, n, tilt }: { readonly item: NowItem; readonly n: number;
         </a>
       ) : item.link ? (
         <ExternalLink href={item.link.href} className={go}>
-          {item.link.label} <span aria-hidden="true">↗</span>
+          {/* One flex item, its arrow an inline block: the underline stays under the words. */}
+          <span>
+            {item.link.label}
+            <span aria-hidden="true" className="ml-1.5 inline-block font-mono font-normal">
+              ↗
+            </span>
+          </span>
         </ExternalLink>
       ) : (
         <p className="mt-auto pt-3 font-mono text-[length:var(--step--1)] text-fg-muted">{work.now.none}</p>

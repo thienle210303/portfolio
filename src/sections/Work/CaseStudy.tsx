@@ -64,7 +64,13 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
         {rest.length > 0 || showcase.numbers ? (
           <div className="work-beats">
             {rest.map((figure, i) => (
-              <div key={figure.caption} data-ink-root="" className="work-sheet bg-surface" style={{ "--tilt": TILTS[i % TILTS.length] } as CSSProperties}>
+              <div
+                key={figure.caption}
+                data-ink-root=""
+                data-tall={figure.kind === "count" && figure.total / (figure.per ?? 1) > 100 ? "" : undefined}
+                className="work-sheet bg-surface"
+                style={{ "--tilt": TILTS[i % TILTS.length] } as CSSProperties}
+              >
                 <div className="work-beat">
                   <ShowFigureView figure={figure} />
                 </div>

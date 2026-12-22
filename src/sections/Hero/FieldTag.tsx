@@ -14,11 +14,11 @@ const SHIPPED = (() => {
 const RULE = "my-2.5 border-t-[1.5px] border-dashed border-fg";
 /**
  * Label and value side by side at every width. The labels' column is 13
- * characters of the tag's own mono (the longest label is 12), easing to 12.4
+ * and a half characters of the tag's own mono (the longest label is 12), easing to 12.4
  * on the narrowest tag, where those few pixels keep a 21-character value on
  * one line.
  */
-const ROWS = "grid grid-cols-[clamp(12.4ch,12.4ch+(100cqw-264px)*0.05,13ch)_minmax(0,1fr)]";
+const ROWS = "grid grid-cols-[clamp(12.4ch,12.4ch+(100cqw-264px)*0.16,13.6ch)_minmax(0,1fr)]";
 
 /**
  * My field tag. It sizes to its own box (round 25): Hero.tsx's holder is the
@@ -72,8 +72,10 @@ export default function FieldTag() {
             <LinkedInQr className="size-[72px] text-fg" />
             <span className="text-fg-muted">{t.linkLabel}</span>
           </ExternalLink>
-          <p className="mb-2 -rotate-6 border-[2.5px] border-[color:var(--mark)] px-2.5 py-1 text-[15px] [text-wrap:balance] font-bold uppercase tracking-[0.04em] text-[color:var(--mark)]">
-            {t.motto}
+          {/* The stamp is cut to its words: two lines on a narrow tag, one
+              where the tag has the width for it. */}
+          <p className="mb-2 w-min -rotate-6 border-[2.5px] border-[color:var(--mark)] px-2.5 py-1 text-[15px] leading-[1.35] @min-[21.5rem]:w-max font-bold uppercase tracking-[0.04em] text-[color:var(--mark)]">
+            {t.motto.replace(/ (\S+)$/, "\u00a0$1")}
           </p>
         </div>
       </div>

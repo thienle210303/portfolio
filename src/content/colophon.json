@@ -1,9 +1,9 @@
 {
   "repo": {
-    "head": "62512ee27f9a4567c641fcfa793ffcb140a7c2bf",
-    "commits": 799,
+    "head": "8b2d5ff4d3b020d6c316fe20ff9427bc50081b63",
+    "commits": 811,
     "since": "2026-08-16",
-    "asOf": "2026-12-03",
+    "asOf": "2026-12-22",
     "weeks": [
       51,
       105,
@@ -21,7 +21,10 @@
       0,
       4,
       4,
-      11
+      13,
+      2,
+      7,
+      1
     ]
   },
   "widths": [
@@ -36,19 +39,19 @@
     1920
   ],
   "unit": {
-    "passed": 1119,
+    "passed": 1133,
     "failed": 0,
-    "asOf": "2026-12-04"
+    "asOf": "2026-12-22"
   },
   "e2e": {
-    "passed": 1705,
-    "failed": 3,
-    "asOf": "2026-12-04"
+    "passed": 1732,
+    "failed": 0,
+    "asOf": "2026-12-22"
   },
   "perf": {
-    "jsAtLoadKb": 215.5,
+    "jsAtLoadKb": 217.7,
     "cls": 0,
-    "asOf": "2026-12-03"
+    "asOf": "2026-12-22"
   },
   "lighthouse": {
     "performance": 95,

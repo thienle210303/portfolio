@@ -1264,9 +1264,17 @@
     clip-path: none;
     padding-left: 1.75rem;
     background-image:
-      linear-gradient(90deg, transparent 17px, color-mix(in srgb, var(--accent) 55%, transparent) 17px 18.5px, transparent 18.5px),
       repeating-linear-gradient(transparent 0 19px, color-mix(in srgb, var(--fg-muted) 18%, transparent) 19px 20px);
-    background-position: 0 0, 0 6px;
+    background-position: 0 6px;
+  }
+  /* The margin rule is a border, not a gradient: the page is tilted, and a
+     gradient's hard edge breaks into steps when it is. */
+  [data-manila][data-kind="teaching"]::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 17px;
+    border-left: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    pointer-events: none;
   }
   [data-manila][data-kind="next"] {
     padding-bottom: 1.75rem;
@@ -1315,9 +1323,10 @@
     height: 34px;
     margin-top: -0.25rem;
   }
-  /* Under 120px of words (a phone's columns, 320 to 375 wide) the drawing
-     stands over the name instead of beside it, and the words step down. */
-  @container (width < 7.5rem) {
+  /* Under 128px of words (a phone's columns, 320 to 375 wide, and Teaching's
+     margin on the board) the drawing stands over the name instead of beside
+     it, and the words step down. */
+  @container (width < 8rem) {
     [data-skill-head] {
       flex-direction: column-reverse;
       gap: 0.25rem;
@@ -1374,7 +1383,7 @@
   #tree [data-journey-sky] {
     background-size: 1440px auto;
     background-position: right -520px top -80px;
-    mask-image: radial-gradient(circle at calc(100% - 40px) 40px, transparent 160px, black 176px);
+    mask-image: radial-gradient(circle at calc(100% - 40px) 40px, transparent 160px, black 300px);
   }
 
   /* The still life: after the tree on a phone, at its foot from 640, on the
@@ -1434,7 +1443,7 @@
       mask-image: radial-gradient(
         circle at calc(var(--fx) + 1180 * var(--u)) calc(120 * var(--u)),
         transparent calc(160 * var(--u)),
-        black calc(176 * var(--u))
+        black calc(300 * var(--u))
       );
     }
     /* Each tag where the board hangs it; its string climbs from the hole to
@@ -5962,6 +5971,21 @@ li + li > * > .card-label {
       grid-template-columns: 1fr 1fr;
       gap: 2.75rem 1.75rem;
     }
+    /* Two sheets in a row end together, their last lines level. */
+    .work-sheets > li > .work-sheet {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .work-sheets .work-body {
+      flex: 1;
+    }
+    .work-sheets .work-body:not(.work-self-body) {
+      grid-template-rows: auto auto auto auto 1fr;
+    }
+    .work-sheets .work-body > .work-more {
+      align-self: end;
+    }
   }
 
   .work-sheet {
@@ -5990,6 +6014,12 @@ li + li > * > .card-label {
     border-radius: 3px 3px 2px 2px;
     background: color-mix(in srgb, var(--fg) 85%, var(--surface));
     z-index: 1;
+  }
+  /* A narrow sheet's place and year run in under the clip: it grips less. */
+  @media (width < 64rem) {
+    .work-clip {
+      top: -1.05rem;
+    }
   }
   .work-clip::before,
   .work-clip::after {
@@ -6180,6 +6210,22 @@ li + li > * > .card-label {
     width: 9.5rem;
     height: 9.5rem;
   }
+  /* On a card the rings and their share lie side by side, and the share says
+     what it is a share of: nothing else on the sheet does. */
+  .work-body .work-draw:has(.ex-rings) figcaption {
+    display: block;
+  }
+  @media (width >= 80rem) {
+    .work-body .work-draw:has(.ex-rings) {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    .work-body .ex-rings {
+      width: 12rem;
+      height: 12rem;
+    }
+  }
   .ex-rings line {
     stroke: color-mix(in srgb, var(--fg-muted) 55%, transparent);
     stroke-width: 1;
@@ -6290,7 +6336,7 @@ li + li > * > .card-label {
       grid-column: 1 / -1;
     }
   }
-  @media (width >= 64rem) {
+  @media (width >= 80rem) {
     .work-self-body {
       grid-template-columns: 17rem minmax(0, 1fr) minmax(0, 15rem);
       align-items: center;
@@ -6307,6 +6353,9 @@ li + li > * > .card-label {
     font: 400 var(--step--2) / 1.35 var(--font-mono);
     color: var(--fg-muted);
     text-align: center;
+  }
+  .work-sheet figcaption {
+    text-wrap: balance;
   }
   .self-slice {
     width: 100%;
@@ -6595,6 +6644,9 @@ li + li > * > .card-label {
     border: 1.5px solid var(--accent);
     border-left: 0;
   }
+  .run-it-verdict {
+    text-align: center;
+  }
   .run-it-sign {
     grid-column: 3;
     display: grid;
@@ -6669,6 +6721,14 @@ li + li > * > .card-label {
       grid-template-columns: 1fr 1fr;
       gap: 1.75rem;
     }
+    /* The tallest count stands beside two sheets, not one with a hole in it;
+       a sheet with no neighbour takes the row. */
+    .work-beats > [data-tall] {
+      grid-row: span 2;
+    }
+    .work-beats:not(:has(> [data-tall])) > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
   .work-chain {
     display: grid;
@@ -6699,6 +6759,26 @@ li + li > * > .card-label {
     border-radius: 2px;
     background: var(--surface);
   }
+  /* On one line, every step the same width and height, so before and after
+     read as two rows of a table instead of one that wraps. */
+  @media (width >= 64rem) {
+    .work-chain ol {
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+    .work-chain li {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    /* The arrow's own room, so the boxes come out equal. */
+    .work-chain li + li {
+      flex-basis: 1.55rem;
+    }
+    .work-chain li > span {
+      flex: 1;
+      align-self: stretch;
+    }
+  }
   .work-chain small {
     display: block;
     font-size: var(--step--2);
@@ -6715,16 +6795,20 @@ li + li > * > .card-label {
     color: var(--accent);
   }
   .work-calls {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: 1rem 1.25rem;
     padding-block: 0.5rem;
   }
+  @media (width >= 40rem) {
+    .work-calls {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   .work-call {
     position: relative;
-    max-width: 15rem;
     margin: 0;
     padding: 1.1rem 1rem 0.9rem;
+    text-wrap: balance;
     font: 600 var(--step-0) / 1.35 var(--font-sans);
     color: var(--fg);
     box-shadow: var(--shadow-pinned, 0 2px 3px -1px rgb(30 40 35 / 0.25));
@@ -6824,7 +6908,16 @@ li + li > * > .card-label {
     gap: 0.75rem 1.5rem;
     padding-top: 0.5rem;
   }
+  @media (width >= 40rem) {
+    .work-ring {
+      flex-wrap: nowrap;
+    }
+    .work-ring-link:last-child {
+      text-align: right;
+    }
+  }
   .work-ring-link {
+    text-wrap: balance;
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
@@ -6949,12 +7042,10 @@ li + li > * > .card-label {
     min-height: 6rem;
     padding-top: 0.25rem;
     line-height: 2rem;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0 calc(2rem - 1.5px),
-        var(--rule-ink) calc(2rem - 1.5px) 2rem
-      )
-      local;
+    /* Soft-edged stops: the card is tilted, and a hard-edged line breaks
+       into steps when it is. The line stands clear of the tile's edge, so the
+       one above the first never bleeds in. */
+    background: linear-gradient(to top, transparent 2px, var(--rule-ink) 2.75px 3.25px, transparent 4px) 0 0 / 100% 2rem local;
   }
 }
 
@@ -6982,7 +7073,7 @@ li + li > * > .card-label {
   }
   .now-pass > li {
     position: relative;
-    padding-top: 0.75rem;
+    padding-top: 0.25rem;
   }
   .now-pass > li:first-child {
     grid-column: 1 / -1;
@@ -7009,16 +7100,22 @@ li + li > * > .card-label {
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  /* The rail: a steel bar, run on into the gap so a row reads as one. */
+  /* The rail: a steel bar over the tickets' top edges, square-ended and a
+     hair longer than half the gap each way, so a row's pieces meet as one. */
   .now-pass > li::before {
     content: "";
     position: absolute;
     top: 0;
-    inset-inline: -0.5rem;
+    z-index: 1;
+    inset-inline: -0.46875rem;
     height: 7px;
-    border-radius: 4px;
-    background: linear-gradient(var(--rule-color), color-mix(in srgb, var(--fg-muted) 55%, transparent));
+    background: linear-gradient(var(--rule-color), color-mix(in srgb, var(--fg-muted) 55%, var(--rule-color)));
     box-shadow: 0 1px 0 color-mix(in srgb, var(--fg) 20%, transparent);
+  }
+  @media (width >= 40rem) {
+    .now-pass > li::before {
+      inset-inline: -0.59375rem;
+    }
   }
 
   .now-ticket {
@@ -7034,7 +7131,7 @@ li + li > * > .card-label {
     /* A till's torn foot: mask alpha, not painted colour. */
     mask:
       linear-gradient(#000 0 0) top / 100% calc(100% - 6px) no-repeat,
-      conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
+      conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
   }
   /* The top edge tucked under the rail. */
   .now-ticket::before {

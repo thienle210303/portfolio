@@ -52,7 +52,7 @@ export function SectionHeading({ id, children, lead, reveal = true, size = "sect
       {lead ? (
         <p
           className={cn(
-            "prose-measure mt-4 text-[length:var(--step-1)] leading-relaxed text-[color:var(--fg-muted)]",
+            "prose-measure mt-4 text-balance text-[length:var(--step-1)] leading-relaxed text-[color:var(--fg-muted)]",
             // The board sets the Journey's line on one row above the crown.
             size === "chapter" && "xl:max-w-none",
           )}

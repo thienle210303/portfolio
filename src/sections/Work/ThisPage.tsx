@@ -69,7 +69,7 @@ export default function ThisPage() {
           </p>
           <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{self.caption}</p>
           <span aria-hidden="true" className="work-more">
-            {self.more} <span>↗</span>
+            {self.more} <span className="font-mono">↗</span>
           </span>
         </div>
 

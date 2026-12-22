@@ -117,8 +117,8 @@ function SkillPaper({ skill, eyes }: { readonly skill: ResolvedSkill; readonly e
   );
 }
 
-/** The trunk's layers, masked from the top: it is cut at the stage's height. */
-const TRUNK = "absolute inset-0 [mask-position:top] [mask-size:100%_auto]";
+/** The trunk's layers, masked from the top and cut inside the roots, which carry on to the ground. */
+const TRUNK = "absolute inset-x-0 top-0 bottom-10 [mask-position:top] [mask-size:100%_auto]";
 
 /**
  * The tags that hang from the Journey's oak, one per ticket, in board order.

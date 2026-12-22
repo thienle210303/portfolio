@@ -2548,3 +2548,20 @@ JS at load on `/` is +0.3 KB on round 37's row (the split logic in `DiaryBook`).
 | Round 39, `/` (the errand) | 217.7 KB | 217.7 KB | 41.7 KB | 114.7 KB | 0 | 2466 |
 
 JS at load on `/` is +0.8 KB on round 38's row; the errand itself is in the chat's lazy chunk. 0 skipped responses.
+
+## Round 40: a polish pass, no new features (2026-12-22)
+
+Thien: "Don't extend feature but instead audit and make it more neat detail". An audit of the nine widths in both themes, then only fixes.
+
+- **The pass**: one unbroken rail with the tickets tucked under it (they hung 5px below), their torn feet the right way up, "·" never starting a line, "Site ↗" with air.
+- **Work's sheets**: two in a row end together; below 1024 the clip no longer covers the year; USC's 99.9% says what it is a share of; the colophon goes to three columns at 1280, not 1024, where its ruler's labels ran together.
+- **`/work/<id>`**: the tall count (`data-tall`) stands beside two sheets instead of one with a hole in it, a sheet with no neighbour takes the row, before and after are two even rows from 1024, my calls three equal notes.
+- **Contact**: the note's ruled lines are smooth on the tilted card, and no longer bleed specks above the first.
+- **Journey**: Teaching's drawing stays on its paper, its margin rule is unbroken, the cloud beside the masked-out sun fades instead of being sliced, and on a phone the trunk ends inside its roots.
+- **Field tag**: the red stamp is cut to its words; "Transplanted" stands clear of its value from 375.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 40, `/` (polish) | 217.7 KB | 217.7 KB | 42.0 KB | 114.7 KB | 0 | 2470 |
+
+JS at load on `/` is unchanged from round 39's row. 0 skipped responses.
