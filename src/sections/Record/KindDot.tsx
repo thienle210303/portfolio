@@ -13,5 +13,5 @@ export const KIND_FILL: Record<CareerEntryType, string> = {
  *  never rests on colour alone (WCAG 1.4.1). Decoration to a screen reader,
  *  which hears the kind in words instead. */
 export function KindDot({ kind, className }: { readonly kind: CareerEntryType; readonly className?: string }) {
-  return <span aria-hidden="true" className={cn("inline-block size-2", KIND_FILL[kind], className)} />;
+  return <span aria-hidden="true" className={cn("inline-block size-2 shrink-0", KIND_FILL[kind], className)} />;
 }

@@ -116,7 +116,8 @@ export default function ResumePage() {
               <iframe title={profile.resumePdfLabel} src={pdf} className="min-h-[70svh] w-full flex-1 border-0 bg-surface" />
             </noscript>
           </div>
-          <p className="shell hidden py-3 font-mono text-[length:var(--step--1)] text-fg-muted sm:block">
+          {/* The foot clears the grass along the footer. */}
+          <p className="shell hidden pt-3 pb-12 font-mono text-[length:var(--step--1)] text-fg-muted sm:block">
             Can&apos;t see it? Open the{" "}
             <a href={pdf} className="ink-link text-accent">
               PDF itself

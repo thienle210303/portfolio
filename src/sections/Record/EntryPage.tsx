@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { projects, record } from "@/content/portfolio";
 import { cn } from "@/lib/cn";
@@ -35,6 +36,16 @@ export function FunFact({ children, className }: { readonly children: string; re
   );
 }
 
+/** An address too long for its line breaks after a slash or before a dot, never inside a name or before its ".com". */
+function addressBreaks(label: string) {
+  return label.split(/(?<=\/)|(?=\.(?!\w+(?:\/|$)))/).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 ? <wbr /> : null}
+      {part}
+    </Fragment>
+  ));
+}
+
 /** Link, award and recording: the entry's things to open, one wrapping row. */
 export function EntryThings({ entry }: { readonly entry: CareerEntry }) {
   const title = entryTitle(entry);
@@ -47,7 +58,7 @@ export function EntryThings({ entry }: { readonly entry: CareerEntry }) {
               href={entry.link.href}
               className="inline-flex min-h-11 items-center font-mono text-[length:var(--step--1)] text-accent underline underline-offset-4 hover:no-underline wrap-anywhere"
             >
-              {entry.link.label}
+              <span>{addressBreaks(entry.link.label)}</span>
             </ExternalLink>
           ) : null}
           {entry.award ? (
@@ -79,8 +90,9 @@ export function EntryThings({ entry }: { readonly entry: CareerEntry }) {
 
 function Eyebrow({ entry }: { readonly entry: CareerEntry }) {
   return (
-    <p className="flex items-center gap-2 font-mono text-[length:var(--step--1)] text-fg-muted">
-      <KindDot kind={entry.type} />
+    <p className="flex items-start gap-2 font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">
+      {/* Level with the first line when the dates run to a second. */}
+      <KindDot kind={entry.type} className="mt-[0.4em]" />
       <span>
         {KIND_WORD[entry.type]} · {entry.dateRange}
       </span>
@@ -205,7 +217,7 @@ export function EntryBlock({ entry }: { readonly entry: CareerEntry }) {
       <p className="text-[length:var(--step--1)] text-fg-muted">{entry.organization}</p>
       <p className="mt-2 max-w-[34rem] text-[length:var(--step-0)] leading-relaxed text-fg">{lines.join(" ")}</p>
       <EntryThings entry={entry} />
-      {entry.diary?.funFact ? <FunFact className="mt-3 max-w-[22rem]">{entry.diary.funFact}</FunFact> : null}
+      {entry.diary?.funFact ? <FunFact className="mt-6 max-w-[22rem]">{entry.diary.funFact}</FunFact> : null}
     </section>
   );
 }

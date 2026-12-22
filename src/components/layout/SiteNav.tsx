@@ -299,7 +299,7 @@ export default function SiteNav({ facts }: { readonly facts: Readonly<Record<str
                         <span className={cn("size-2.5 rounded-full bg-accent", isActive ? "opacity-100" : "opacity-0")} />
                       </span>
                       <span className="min-w-0">
-                        <span aria-hidden="true" className="block font-mono text-[12px] text-fg-muted">
+                        <span aria-hidden="true" className="block font-mono text-[12px] whitespace-nowrap text-fg-muted">
                           {stopNumber(index)}
                           {isActive ? <span className="text-accent"> &middot; you are here</span> : null}
                         </span>
@@ -312,7 +312,7 @@ export default function SiteNav({ facts }: { readonly facts: Readonly<Record<str
                           {item.label}
                         </span>
                       </span>
-                      <span aria-hidden="true" className="text-right font-mono text-[12.5px] text-fg-muted">
+                      <span aria-hidden="true" className="self-end pb-1 text-right font-mono text-[12.5px] text-fg-muted">
                         {facts[item.sectionId]}
                       </span>
                     </a>

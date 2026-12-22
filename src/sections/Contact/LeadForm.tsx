@@ -15,6 +15,7 @@ import {
   type Lead,
 } from "@/lib/contact";
 import { contactCopy, profile } from "@/content/portfolio";
+import { cn } from "@/lib/cn";
 import VisuallyHidden from "@/components/ui/VisuallyHidden";
 import CopyButton from "@/components/ui/CopyButton";
 import { SentImpression, stampDate, useSetStamp } from "./SentStamp";
@@ -68,7 +69,7 @@ const HONEYPOT_STYLE: CSSProperties = { position: "absolute", left: "-10000px", 
 
 /** Written on a line, like an address. 16px keeps phones from zooming in. */
 const FIELD_CLASS =
-  "min-h-11 w-full min-w-0 border-0 border-b-[1.5px] border-fg bg-transparent px-0.5 pt-3 pb-1 text-[16px] text-fg aria-invalid:border-mark";
+  "min-h-11 w-full min-w-0 border-0 border-b-[1.5px] border-fg bg-transparent px-0.5 pt-3 pb-1 text-[16px] text-fg focus-visible:outline-offset-1 aria-invalid:border-mark";
 
 /** The bracket that ties the email and phone lines: a rule down their left
  *  side with a short tick at its head and its foot, drawn by the box itself. */
@@ -90,7 +91,7 @@ function check(lead: Required<Lead>, emailMalformed: boolean): FieldErrors {
 
 function ErrorLine({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <p id={id} className="flex items-start gap-1.5 text-[length:var(--step--1)] text-fg">
+    <p id={id} className="flex items-start gap-1.5 pt-1 text-[length:var(--step--1)] text-fg">
       <CircleAlert aria-hidden="true" focusable="false" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
       <span>{children}</span>
     </p>
@@ -203,7 +204,7 @@ export default function LeadForm({ emailDeliveryConfigured }: LeadFormProps) {
   const error = typeof status === "object" ? status.error : fault;
 
   const input = (field: Exclude<FieldName, "note">, label: string, props: { type: string; autoComplete: string; maxLength: number }) => (
-    <div className="flex flex-col gap-0.5">
+    <div className="flex flex-col gap-1">
       <label htmlFor={`lead-${field}`} className="font-mono text-[12.5px] text-fg-muted">
         {label}
         {field === "name" ? (
@@ -351,7 +352,7 @@ export default function LeadForm({ emailDeliveryConfigured }: LeadFormProps) {
             </>
           ) : null}
         </p>
-        <p role="alert" className="flex items-start gap-2 text-[length:var(--step--1)] text-fg">
+        <p role="alert" className={cn("flex items-start gap-2 text-[length:var(--step--1)] text-fg", error && "mt-2.5")}>
           {error ? (
             <>
               <TriangleAlert aria-hidden="true" focusable="false" className="mt-0.5 h-4 w-4 shrink-0" />

@@ -18,7 +18,7 @@ interface Print {
   /** The dialog's title and meta line. */
   readonly title: string;
   readonly meta: string;
-  /** Under the print: who, then what · when. An award's place is its tag. */
+  /** Under the print: who, what, when, a line each. An award's place is its tag. */
   readonly who: string;
   readonly what: string;
   readonly place?: string;
@@ -30,6 +30,7 @@ interface Ribbon {
   readonly id: string;
   readonly name: string;
   readonly detail: string;
+  readonly when?: string;
   readonly drawing?: RibbonDrawing;
 }
 
@@ -71,7 +72,7 @@ export function buildWall(): { readonly prints: readonly Print[]; readonly ribbo
       const meta = [a.context, date].filter(Boolean).join(" · ");
       prints.push({ id: a.id, image, title: a.title, meta, who: event.split(",")[0]!, what: built ?? event, place: a.title, when: shortDate(date), at: when(date) });
     } else {
-      ribbons.push({ id: a.id, name: a.title, detail: [a.context, date].filter(Boolean).join(" · "), drawing: a.ribbon });
+      ribbons.push({ id: a.id, name: a.title, detail: a.context, when: date, drawing: a.ribbon });
     }
   }
   return { prints: prints.toSorted((x, y) => y.at - x.at), ribbons };
@@ -146,24 +147,24 @@ export default function Certificates() {
                 ) : null}
                 {p.who}
               </span>
-              <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">
-                {[p.what, p.when].filter(Boolean).join(" · ")}
-              </span>
+              <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-balance text-fg-muted">{p.what}</span>
+              {p.when ? <span className="block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{p.when}</span> : null}
             </p>
           </li>
         ))}
       </ul>
 
       {ribbons.length > 0 ? (
-        <ul role="list" className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <ul role="list" className="mt-14 grid items-start gap-x-5 gap-y-5 md:grid-cols-3 md:gap-x-7">
           {ribbons.map((r) => (
-            <li key={r.id} data-album-ribbon="" className="flex max-w-[20rem] items-center gap-3">
+            <li key={r.id} data-album-ribbon="" className="flex items-start gap-3">
               <span aria-hidden="true" className="album-rosette shrink-0 text-accent">
                 {r.drawing ? <Drawing name={`ribbon-${r.drawing}`} className="absolute top-1 left-1 z-[1] size-8" /> : null}
               </span>
               <p>
                 <span className="block font-display text-[length:var(--step-0)] leading-tight font-semibold text-fg">{r.name}</span>
-                <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{r.detail}</span>
+                <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-balance text-fg-muted">{r.detail}</span>
+                {r.when ? <span className="block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{r.when}</span> : null}
               </p>
             </li>
           ))}

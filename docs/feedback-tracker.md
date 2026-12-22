@@ -2565,3 +2565,24 @@ Thien: "Don't extend feature but instead audit and make it more neat detail". An
 | Round 40, `/` (polish) | 217.7 KB | 217.7 KB | 42.0 KB | 114.7 KB | 0 | 2470 |
 
 JS at load on `/` is unchanged from round 39's row. 0 skipped responses.
+
+## Round 41: polish, the parts round 40 skimmed (2026-12-22)
+
+Thien: "continue polish make UI more better". The Diary's pages, the certificates, the menu, `/resume`, the 404, the case pages and the states (focus, error, answered, turned over). Fixes only.
+
+- **Certificates**: what and when on a line each (no "·" left hanging at a line's end); the three rosettes stand on the prints' columns.
+- **Diary**: a kind's dot keeps its shape and sits level with the first line when the dates wrap (Wordification's was squashed to a sliver); a long address breaks at its slash or dot, never inside a name; a fun fact's tape clears the line above it.
+- **Forms**: the focus ring clears the label over it and the error under it, on the postcard and the chat.
+- **The ticket on a phone**: its glyph no longer runs into the punched notch.
+- **Chat**: a measured value ("1 hour", "17 hours → 3 minutes") is never split across lines.
+- **Case pages**: "< 1 h" and "2 → 25" lose the mono's wide gaps; the long version's lists have their bullets; "After" stands off the row above it.
+- **Hero**: my line under my name breaks after the title; the receipt's back starts clear of its hole and its arrow follows its words.
+- **`/resume`**: "Can't see it?" stands above the grass, not in it.
+- **At 320**: the menu's first stop is one line like the rest; the postcard's pines clear "Taylors, SC".
+- **Chat, in Safari**: asking a question could shift the page 50 to 80px (6 of 30 runs on this round's build, 3 of 30 on the last commit's). The question field took focus and scrolled the page to itself; it now takes focus with `preventScroll` (0 of 40).
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 41, `/` (polish) | 217.7 KB | 217.7 KB | 42.1 KB | 114.7 KB | 0 | 2493 |
+
+JS at load on `/` is unchanged from round 40's row. 0 skipped responses.

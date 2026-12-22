@@ -59,7 +59,8 @@ export function NameLine({
         {profile.name}
       </span>
       <span className="font-mono text-[length:var(--step--1)] text-fg-muted">
-        {profile.title} · {profile.specialty}
+        {/* Where it needs two lines it breaks after the title; under 22rem that would make three. */}
+        {profile.title} · <span className="min-[22rem]:inline-block">{profile.specialty}</span>
       </span>
     </p>
   );

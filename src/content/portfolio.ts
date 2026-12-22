@@ -1374,7 +1374,7 @@ export const projects = [
           before: { label: "3.9%", percent: 3.9 },
           after: { label: "Zero", percent: 0 },
         },
-        { kind: "count", caption: "654 products before · one dot for ten", total: 654, per: 10 },
+        { kind: "count", caption: "654 products before\u00a0· one dot for ten", total: 654, per: 10 },
         { kind: "count", caption: "1,529 products after", total: 1529, per: 10 },
       ],
       numbers: [{ value: "$12M+", caption: "GOV recovered over 10 months" }],

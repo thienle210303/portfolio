@@ -814,7 +814,7 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
    */
   function afterAsk() {
     if (!window.matchMedia("(pointer: coarse)").matches) {
-      fieldRef.current?.focus();
+      fieldRef.current?.focus({ preventScroll: true });
       return;
     }
     fieldRef.current?.blur();

@@ -50,11 +50,11 @@ export const HOW_LABEL = "How this answers";
 
 /** The question line and the Ask beside it. */
 export const QUESTION_ROW = "flex items-end gap-3";
-export const QUESTION_FIELD = "flex min-w-0 flex-1 flex-col gap-0.5";
+export const QUESTION_FIELD = "flex min-w-0 flex-1 flex-col gap-1";
 export const QUESTION_LABEL = "font-mono text-[12px] text-fg-muted";
 export const QUESTION_LABEL_TEXT = "Your question";
 export const QUESTION_INPUT =
-  "min-h-11 w-full min-w-0 border-0 border-b-[1.5px] border-fg bg-transparent px-0.5 text-[16px] text-fg placeholder:text-fg-muted";
+  "min-h-11 w-full min-w-0 border-0 border-b-[1.5px] border-fg bg-transparent px-0.5 text-[16px] text-fg placeholder:text-fg-muted focus-visible:outline-offset-1";
 export const QUESTION_PLACEHOLDER = "Ask about my work";
 /** An ink stamp at the end of the question's line (round 29), never a fill:
  *  the postcard's Send is Contact's one primary control, and `--accent` is for

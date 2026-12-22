@@ -844,6 +844,11 @@
       0 0 0 3px color-mix(in srgb, var(--twine) 55%, var(--color-manila)),
       0 0 0 4.5px color-mix(in srgb, var(--twine) 85%, black);
   }
+  /* My line on the receipt's back starts clear of the hole. The stub's back is
+     the row's tallest face, so it keeps its height. */
+  [data-chapter-paper="receipt"] > [data-chapter-eyelet] + button {
+    padding-top: 0.375rem;
+  }
   /* The stub's arrow is drawn, not text: it is no part of the chapter's name. */
   [data-chapter-arrow]::after {
     content: "→";
@@ -3629,6 +3634,8 @@ html:not([data-motion]) [data-ask-shell] {
 
   /* A measured value in the passage. */
   .ask-figure {
+    /* Kept whole: "1 hour" never parts at the line's end. */
+    display: inline-block;
     font-family: var(--font-mono);
     font-weight: 700;
     color: var(--accent);
@@ -5383,6 +5390,12 @@ body:has(.resume-dialog[open]) {
 .postcard-pond {
   display: none;
 }
+/* The narrowest card: the pines step aside for "Taylors, SC". */
+@container postcard (width < 19rem) {
+  .postcard-scene {
+    right: -3%;
+  }
+}
 @container postcard (width >= 30rem) {
   .postcard-sky {
     height: 17.5rem;
@@ -5938,6 +5951,12 @@ li + li > * > .card-label {
   .ticket-stub {
     width: 1.75rem;
     margin-left: 0.375rem;
+    /* The glyph stands clear of the punched notch. */
+    padding-right: 4px;
+  }
+  .ticket-stub svg {
+    width: 15px;
+    height: 15px;
   }
   .ticket-stub::before {
     inset-block: 9px;
@@ -6092,11 +6111,15 @@ li + li > * > .card-label {
     margin: 0;
     font: 700 var(--step-4) / 1 var(--font-mono);
     letter-spacing: -0.03em;
+    /* A mono space is a whole figure wide at this size: "<  1  h". */
+    word-spacing: -0.32em;
     color: var(--accent);
   }
   .work-big small {
+    margin-left: 0.5rem;
     font-size: var(--step--1);
     letter-spacing: 0;
+    word-spacing: 0;
     /* Full ink: at this size the muted ink fell to 4.4:1 over a grid line. */
     color: var(--fg);
   }
@@ -6734,6 +6757,9 @@ li + li > * > .card-label {
     display: grid;
     gap: 0.5rem;
   }
+  .work-chain + .work-chain {
+    margin-top: 0.6rem;
+  }
   .work-chain ol {
     display: flex;
     flex-wrap: wrap;
@@ -6871,6 +6897,10 @@ li + li > * > .card-label {
     display: grid;
     gap: 0.35rem;
     padding-left: 1.15em;
+    list-style: disc;
+  }
+  .work-part li::marker {
+    color: var(--fg-muted);
   }
   .work-ledger {
     display: grid;

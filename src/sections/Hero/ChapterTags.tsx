@@ -234,7 +234,10 @@ export default function ChapterTags({
                         href={`#${NOW_PASS_ID}`}
                         className="mt-auto inline-flex min-h-11 items-center self-start font-mono text-[length:var(--step--1)] text-accent underline underline-offset-3"
                       >
-                        {now.pointer} <span aria-hidden="true">&nbsp;↓</span>
+                        <span className="text-balance">
+                          {now.pointer}
+                          <span aria-hidden="true">{"\u00a0"}↓</span>
+                        </span>
                       </a>
                     ) : (
                       <a href={href} className="mt-auto inline-flex min-h-11 items-center self-start font-semibold underline underline-offset-4">
