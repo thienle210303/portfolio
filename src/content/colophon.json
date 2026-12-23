@@ -1,7 +1,7 @@
 {
   "repo": {
-    "head": "662253ee50d9143105b05ec19fd0ec6e5136ce58",
-    "commits": 814,
+    "head": "a4330e155c70ec6bd86689e95734485590d55850",
+    "commits": 815,
     "since": "2026-08-16",
     "asOf": "2026-12-23",
     "weeks": [
@@ -24,7 +24,7 @@
       13,
       2,
       7,
-      4
+      5
     ]
   },
   "widths": [
@@ -39,17 +39,17 @@
     1920
   ],
   "unit": {
-    "passed": 1133,
+    "passed": 1127,
     "failed": 0,
     "asOf": "2026-12-23"
   },
   "e2e": {
-    "passed": 1736,
+    "passed": 1727,
     "failed": 0,
     "asOf": "2026-12-23"
   },
   "perf": {
-    "jsAtLoadKb": 218,
+    "jsAtLoadKb": 216.8,
     "cls": 0,
     "asOf": "2026-12-23"
   },

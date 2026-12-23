@@ -6794,68 +6794,44 @@ li + li > * > .card-label {
       grid-column: 1 / -1;
     }
   }
-  .work-chain {
+  /* Two lists in pen on the same sheet, side by side from a tablet: no boxes
+     and no arrows, the numbers carry the order. */
+  .work-how {
     display: grid;
-    gap: 0.5rem;
+    gap: 1.5rem 2.5rem;
   }
-  .work-chain + .work-chain {
-    margin-top: 0.6rem;
+  @media (width >= 40rem) {
+    .work-how {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .work-chain ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.4rem;
-    margin: 0;
+    margin: 0.6rem 0 0;
     padding: 0;
     list-style: none;
-    font: 400 var(--step--1) / 1.3 var(--font-mono);
+    counter-reset: step;
+    font: 400 var(--step-0) / 1.4 var(--font-sans);
   }
   .work-chain li {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    padding-block: 0.35rem;
   }
-  .work-chain li + li::before {
-    content: "→";
+  .work-chain li::before {
+    content: counter(step);
+    font: 400 var(--step--1) / 1.65 var(--font-mono);
     color: var(--fg-muted);
-  }
-  .work-chain li > span {
-    padding: 0.4rem 0.55rem;
-    border: 1.5px solid var(--rule-color);
-    border-radius: 2px;
-    background: var(--surface);
-  }
-  /* On one line, every step the same width and height, so before and after
-     read as two rows of a table instead of one that wraps. */
-  @media (width >= 64rem) {
-    .work-chain ol {
-      flex-wrap: nowrap;
-      align-items: stretch;
-    }
-    .work-chain li {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-    /* The arrow's own room, so the boxes come out equal. */
-    .work-chain li + li {
-      flex-basis: 1.55rem;
-    }
-    .work-chain li > span {
-      flex: 1;
-      align-self: stretch;
-    }
   }
   .work-chain small {
     display: block;
-    font-size: var(--step--2);
+    font: 400 var(--step--1) / 1.4 var(--font-mono);
     color: var(--fg-muted);
   }
-  .work-chain-after li > span {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule-color));
+  .work-chain-before {
+    color: var(--fg-muted);
   }
-  .work-chain-after li:last-child > span {
-    color: var(--accent);
+  .work-chain-after li:last-child {
     font-weight: 700;
   }
   .work-chain-after small {

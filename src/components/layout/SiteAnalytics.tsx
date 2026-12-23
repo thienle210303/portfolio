@@ -36,9 +36,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
  * carrying both vendor packages' code and their script URLs — requested by
  * both, with total script bytes identical either way. The gate is about
  * behaviour, not bytes; see `docs/feedback-tracker.md`.
- *
- * This predicate is also what gates `SiteFooter`'s disclosure line, so the
- * sentence and the scripts it describes can only appear together.
  */
 export function analyticsEnabled(): boolean {
   return process.env.VERCEL_ENV === "production";
@@ -51,9 +48,7 @@ export function analyticsEnabled(): boolean {
  * to apply to.
  *
  * Neither collects personal data or sets a cookie, which is why the site
- * carries no consent banner — one honest line in `SiteFooter` instead, which
- * is the only self-referential copy on the page and is gated on the same
- * predicate, so it is never present where it would not be true.
+ * carries no consent banner, and since round 44 no footer note either.
  */
 export default function SiteAnalytics() {
   if (!analyticsEnabled()) return null;

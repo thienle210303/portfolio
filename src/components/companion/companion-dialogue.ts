@@ -249,7 +249,7 @@ const STORY_BEAT: Record<
   seed: { meow: "Mrp!", sub: () => "Right here. Plant it!", icon: "leaf", act: "hop" },
   rain: {
     meow: "Mrrp-meow.",
-    sub: (year) => (year === null ? null : `${year} — rain. Slurp slurp.`),
+    sub: (year) => (year === null ? null : `${year}: rain. Slurp slurp.`),
     icon: "leaf",
   },
   // The storm overlay's own line — played instead of the base-kind entry
@@ -258,19 +258,19 @@ const STORY_BEAT: Record<
   // above.
   storm: {
     meow: "Mrrrow!!",
-    sub: (year) => (year === null ? null : `${year} — storm! Hide the yarn!`),
+    sub: (year) => (year === null ? null : `${year}: storm! Hide the yarn!`),
     icon: "yarn",
     act: "hop",
   },
   sun: {
     meow: "Mrrp.",
-    sub: (year) => (year === null ? null : `${year} — sunbeam. Purr-fect.`),
+    sub: (year) => (year === null ? null : `${year}: sunbeam. Purr-fect.`),
     icon: "sparkle",
     act: "stretch",
   },
   quiet: {
     meow: "Mrp...",
-    sub: (year) => (year === null ? null : `${year} — quiet. Growing slowly.`),
+    sub: (year) => (year === null ? null : `${year}: quiet. Growing slowly.`),
     icon: "zzz",
     act: "sleep",
   },

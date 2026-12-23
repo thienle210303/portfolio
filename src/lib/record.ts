@@ -172,10 +172,9 @@ export function recordYearId(year: number): string {
   return `record-${year}`;
 }
 
-/** An entry's line on the Record: its role, with the em dash the content uses
- *  between an award and its project read as a comma ("Best Design, MentorHub"). */
+/** An entry's line on the Record: its role ("Best Design, MentorHub"). */
 export function entryTitle(entry: CareerEntry): string {
-  return entry.role.replace(" — ", ", ");
+  return entry.role;
 }
 
 /* -------------------------------------------------------------------------- */

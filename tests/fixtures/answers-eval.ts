@@ -54,18 +54,18 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "did anything go wrong on the projects",
     expect: [
-      "The users told me what the real problem was in the first hour",
-      "The valuable output was never the data",
-      "Reliability at this duration is a design property",
-      "The 17-hours-to-3-minutes win got the attention",
+      "I heard the real problem in the first hour",
+      "Nobody was waiting for the data",
+      "If something can drift over a few months, it will",
+      "17 hours to 3 minutes gets the attention",
     ],
     probes: "trouble, asked without any word the passages use — routes to 'what it taught him'",
   },
   {
     query: "how do you stop bots from getting blocked",
     expect: [
-      "Collection had to run unattended",
-      "3M+ Amazon and Kroger product and seller records generated at a 99.9% success rate",
+      "The sites were actively blocking automated traffic",
+      "3M+ Amazon and Kroger product and seller records at a 99.9% success rate",
       "Selenium and Playwright across production collection systems",
     ],
     probes: "anti-detection, phrased colloquially; no shared vocabulary at all",
@@ -73,9 +73,9 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "what happens when a long job quietly breaks",
     expect: [
-      "Reliability at this duration is a design property",
-      "Reliability over months is a different discipline",
-      "Collection had to run unattended",
+      "If something can drift over a few months, it will",
+      "Working once and working for months are two different problems",
+      "The sites were actively blocking automated traffic",
     ],
     probes: "silent degradation, described by symptom",
   },
@@ -108,9 +108,9 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "tell me about working with factory staff",
     expect: [
-      "Deployed to shop-floor operators",
-      "Process setup sheets on the shop floor were paper",
-      "The users told me what the real problem was in the first hour",
+      "In use by shop-floor operators",
+      "Setup sheets on the shop floor were paper",
+      "I heard the real problem in the first hour",
       "Shop-floor manufacturing operations still running on paper",
     ],
     probes: "the manufacturing work, described from the outside",
@@ -132,7 +132,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
       "Fuzzy matching across 1M+ legacy records",
       "1M+ legacy records fuzzy-matched",
       "Legacy records reconciled",
-      "Fuzzy matching tuned for transposition errors",
+      "Fuzzy matching tuned for swapped letters",
     ],
     probes: "fuzzy matching, described by symptom rather than by algorithm",
   },
@@ -140,7 +140,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
     query: "how big were the datasets he handled",
     expect: [
       "Records collected",
-      "3M+ Amazon and Kroger product and seller records generated",
+      "3M+ Amazon and Kroger product and seller records at",
       "3M+ records at USC",
       "The research needed millions of records",
     ],
@@ -168,7 +168,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
     query: "playwright",
     expect: [
       "Selenium and Playwright across production collection systems",
-      "Collection had to run unattended",
+      "The sites were actively blocking automated traffic",
     ],
     probes: "a technology in both prose and skill lists",
   },
@@ -201,7 +201,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
       "Success rate",
       "Production scrapers delivered",
     ],
-    probes: "diacritic folding — every metric cites 'Résumé — …' as its source",
+    probes: "diacritic folding — every metric cites 'My résumé …' as its source",
   },
   {
     query: "graphql",
@@ -229,8 +229,8 @@ export const EVAL_CASES: readonly EvalCase[] = [
     query: "the 264 scrapers thing",
     expect: [
       "264 production scrapers built on the standard",
-      "Production scrapers were being built as individual artefacts",
-      "The 17-hours-to-3-minutes win got the attention",
+      "Every scraper was its own thing",
+      "17 hours to 3 minutes gets the attention",
       "supporting 264 production scrapers across 88 retailers",
       "Production scrapers delivered",
     ],
@@ -239,9 +239,9 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "feasibility agent",
     expect: [
-      "Deciding whether a retailer could be onboarded",
-      "A full retailer assessment completes in under an hour",
-      "The valuable output was never the data",
+      "Before we onboard a retailer",
+      "A full retailer assessment takes under an hour",
+      "Nobody was waiting for the data",
       "Time to a feasibility answer",
       "Multi-agent feasibility workflow at DoorDash",
     ],
@@ -253,7 +253,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
       "Launched 79 merchants with the team",
       "supporting 264 production scrapers across 88 retailers",
       "20+ live retailer integrations",
-      "Multiple retail partners assessed",
+      "Several retail partners assessed",
     ],
     probes: "a specific quantity from the current role",
   },
@@ -273,7 +273,7 @@ export const EVAL_CASES: readonly EvalCase[] = [
     query: "where did he go to school",
     expect: [
       "B.S. Computer Science",
-      "The degree I finished, in computer science",
+      "The degree I finished: computer science",
       "Graduated with a 3.8 GPA",
       "The cybersecurity minor changed how I read systems",
     ],
@@ -297,10 +297,10 @@ export const EVAL_CASES: readonly EvalCase[] = [
   {
     query: "what projects has he shipped",
     expect: [
-      "Production scrapers were being built as individual artefacts",
+      "Every scraper was its own thing",
       "The research needed millions of records",
-      "Deciding whether a retailer could be onboarded",
-      "Process setup sheets on the shop floor were paper",
+      "Before we onboard a retailer",
+      "Setup sheets on the shop floor were paper",
       "Vehicle information is spread across sources",
     ],
     probes: "the plural of 'project', which needs stemming to match the aliases",

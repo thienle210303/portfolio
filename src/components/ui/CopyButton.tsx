@@ -44,7 +44,7 @@ interface CopyButtonProps {
 type CopyState = "idle" | "copied" | "failed";
 
 const RESET_DELAY_MS = 2000;
-const FAILURE_MESSAGE = "Copy failed — select the text manually";
+const FAILURE_MESSAGE = "Copy failed. Select the text instead.";
 
 /**
  * Copies `value` to the clipboard on click. `navigator.clipboard` is only

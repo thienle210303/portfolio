@@ -82,7 +82,7 @@ export const profile = {
   // Rendered nowhere since round 21 retired the hero terminal; the chat
   // indexes it without a section (answer-corpus.ts).
   focus:
-    "Automated collection and integration systems — the pipelines that decide whether a retail partner can be described accurately at all.",
+    "Automated collection and integration systems: the pipelines that decide whether a retail partner's data is right.",
   // The philosophy line: one he adopted, not a fact the site asserts. It was generated rather
   // than sourced, and he asked to keep it.
   philosophy: "Unsolved is not the same as unsolvable.",
@@ -107,7 +107,7 @@ export const profile = {
   location: "Taylors, South Carolina",
   availability: "Open to remote, and to relocation when it's worth it.",
   resumePdf: "/thien-le-resume.pdf",
-  resumePdfLabel: "Thien Le — Résumé (PDF)",
+  resumePdfLabel: "Thien Le, Résumé (PDF)",
 } satisfies Profile;
 
 /**
@@ -307,14 +307,14 @@ export const work = {
   long: "The long version",
   parts: {
     problem: "The problem",
-    assumption: "The assumption I broke",
+    assumption: "The assumption",
     constraints: "What made it hard",
     decisions: "My calls, in full",
     paths: "What I tried first",
     failed: "What failed",
     lesson: "The lesson",
     built: "What I built",
-    proof: "The proof",
+    proof: "Results",
     learned: "What I learned",
     next: "What I'd ask next",
     tools: "Built with",
@@ -490,7 +490,7 @@ export const careerEntries = [
   {
     id: "doordash",
     type: "work",
-    dateRange: "October 2025 — Present",
+    dateRange: "October 2025 – Present",
     sortKey: "2025-10",
     role: "Software Engineer",
     organization: "DoorDash, Inc.",
@@ -500,7 +500,7 @@ export const careerEntries = [
     // location here reads as an inconsistency rather than information.
     locationOrMode: undefined,
     context:
-      "Retail data — the pipelines and integrations that decide whether a retail partner can be represented accurately on the platform.",
+      "Retail data: the pipelines and integrations that decide whether a store is shown accurately on DoorDash.",
     responsibilities: [
       "Build production web scrapers that generate the structured datasets powering retail partner onboarding.",
       "Maintain operating hours, holiday schedules and location data across 20+ live retailer integrations.",
@@ -527,7 +527,7 @@ export const careerEntries = [
       "Built an agent-driven onboarding workflow that adapts to every merchant: onboarded merchants went from 2 to 25 a month.",
     ],
     learned:
-      "Throughput problems in data work are usually organisational before they are technical. The scraper was never the unit that needed fixing — the way scrapers got made was.",
+      "The slow scraper wasn't the real problem. How we made scrapers was.",
     technologies: [
       "Python",
       "Kotlin",
@@ -558,7 +558,7 @@ export const careerEntries = [
   {
     id: "wordification",
     type: "work",
-    dateRange: "May 2024 — May 2025 · Rejoined October 2026 — Present",
+    dateRange: "May 2024 – May 2025 · Rejoined October 2026 – Present",
     sortKey: "2024-05-b",
     role: "Software Engineer",
     organization: "Wordification by ScholarsTech LLC",
@@ -566,7 +566,7 @@ export const careerEntries = [
     headline: "Built a speech QA pipeline with 99.9% validated audio accuracy.",
     locationOrMode: undefined,
     context:
-      "The Wordification™ Project — a web-based system for language-based (rather than memory-based) English spelling instruction.",
+      "The Wordification™ Project, a web app that teaches English spelling through language instead of memorizing.",
     responsibilities: [
       "Ship features across the frontend, backend and database layers of a RedwoodJS application.",
       "Integrate and validate third-party speech services.",
@@ -583,7 +583,7 @@ export const careerEntries = [
       "Rejoined in October 2026 to speed up the project.",
     ],
     learned:
-      "The highest-leverage feature was the one that removed a step before the product could be judged at all.",
+      "The most useful thing I built removed a step: you can try the game before you make an account.",
     technologies: ["RedwoodJS", "TypeScript", "GraphQL", "Prisma", "ElevenLabs API", "Google Cloud"],
     link: {
       label: "wordification.scholastechnology.com",
@@ -603,7 +603,7 @@ export const careerEntries = [
   {
     id: "schaeffler",
     type: "work",
-    dateRange: "May 2024 — August 2024",
+    dateRange: "May 2024 – August 2024",
     sortKey: "2024-05-a",
     endSortKey: "2024-08",
     role: "Software Engineer Co-op",
@@ -627,7 +627,7 @@ export const careerEntries = [
       "Fuzzy matching across 1M+ legacy records at 99.9% accuracy using the Damerau–Levenshtein algorithm.",
     ],
     learned:
-      "Low-code platforms are a constraint, not a ceiling. The interesting work was deciding exactly where to escape into real Java and where the platform was genuinely faster.",
+      "Low-code got me most of the way. The interesting part was finding where to stop and write Java.",
     technologies: ["Mendix", "Java", "External APIs", "Damerau–Levenshtein"],
     diary: {
       bullets: [
@@ -648,7 +648,7 @@ export const careerEntries = [
     // happened, which makes it the year the two halves of the story meet.
     id: "usc-scraping",
     type: "work",
-    dateRange: "August 2022 — May 2025",
+    dateRange: "August 2022 – May 2025",
     sortKey: "2022-08",
     endSortKey: "2025-05",
     role: "Software Engineer",
@@ -664,15 +664,15 @@ export const careerEntries = [
     ],
     built: [
       "Resilient scrapers that mimic human interaction patterns to avoid detection.",
-      "A breadth-first traversal of product and seller networks to maximise crawl coverage.",
+      "A breadth-first crawl of product and seller networks, to cover as much as possible.",
     ],
     impact: [
-      "3M+ Amazon and Kroger product and seller records generated at a 99.9% success rate across months-long production runs.",
+      "3M+ Amazon and Kroger product and seller records at a 99.9% success rate, across months-long production runs.",
       "95% more crawl throughput by executing custom JavaScript inside Selenium for direct DOM extraction, replacing element-by-element WebDriver calls.",
-      "Modelled seller–product relationships as a graph and crawled breadth-first, prioritising sellers by rating, review volume and product count while preventing duplicate traversal.",
+      "Modeled sellers and products as a graph and crawled it breadth-first, starting with sellers by rating, review volume and product count, and never visiting one twice.",
     ],
     learned:
-      "Reliability over months is a different discipline from correctness on one run. Everything that could drift, eventually did.",
+      "Working once and working for months are two different problems. Everything that could drift, eventually did.",
     technologies: ["Python", "Selenium", "JavaScript", "DOM", "BFS"],
     diary: {
       bullets: [
@@ -687,7 +687,7 @@ export const careerEntries = [
   {
     id: "usc-ta",
     type: "work",
-    dateRange: "August 2023 — May 2025",
+    dateRange: "August 2023 – May 2025",
     sortKey: "2023-08-a",
     endSortKey: "2025-05",
     role: "Undergraduate Teaching Assistant",
@@ -721,19 +721,19 @@ export const careerEntries = [
   {
     id: "usc-degree",
     type: "learning",
-    dateRange: "August 2021 — May 2025",
+    dateRange: "August 2021 – May 2025",
     sortKey: "2021-08-b",
     endSortKey: "2025-05",
     role: "B.S. Computer Science, Cybersecurity minor",
     organization: "University of South Carolina",
     locationOrMode: undefined,
     context:
-      "The degree I finished, in computer science with a cybersecurity minor — after starting in chemical engineering. GPA 3.8.",
+      "The degree I finished: computer science with a cybersecurity minor, after starting in chemical engineering. GPA 3.8.",
     responsibilities: [],
     built: [],
     impact: ["Graduated with a 3.8 GPA.", "Dean's List, 2021–2025."],
     learned:
-      "The cybersecurity minor changed how I read systems — I started looking for what a system assumes about the people using it.",
+      "The cybersecurity minor changed how I read systems. I started looking for what a system assumes about the people using it.",
     technologies: [],
     diary: {
       highlight: { value: "3.8", label: "GPA, Dean's List 2021–2025" },
@@ -744,7 +744,7 @@ export const careerEntries = [
       ],
       figure: { kind: "drawing", caption: "Graduated May 2025", name: "diary-cap" },
       // APPROVED 2026-11-01 by Thien
-      funFact: "The cybersecurity minor changed how I read systems: I started looking for what a system assumes about the people using it.",
+      funFact: "The cybersecurity minor changed how I read systems. Now I look for what a system assumes about the people using it.",
     },
   },
   {
@@ -752,7 +752,7 @@ export const careerEntries = [
     type: "milestone",
     dateRange: "May 2025",
     sortKey: "2025-05-e",
-    role: "Graduated — B.S. Computer Science",
+    role: "Graduated, B.S. Computer Science",
     organization: "University of South Carolina",
     locationOrMode: undefined,
     context: "Cybersecurity minor, 3.8 GPA, Dean's List 2021–2025.",
@@ -767,7 +767,7 @@ export const careerEntries = [
     type: "milestone",
     dateRange: "April 2024",
     sortKey: "2024-04",
-    role: "Best Design — MentorHub",
+    role: "Best Design, MentorHub",
     organization: "CockyHacks, ACM@USC",
     featured: true,
     award: {
@@ -780,7 +780,7 @@ export const careerEntries = [
     context:
       "Led a team of three to build a responsive web application connecting students with academic mentors.",
     responsibilities: [],
-    built: ["MentorHub — a mentorship-matching web application built during the hackathon."],
+    built: ["MentorHub, a mentorship-matching web application built during the hackathon."],
     impact: ["Best Design."],
     learned: undefined,
     technologies: ["Python/Flask", "JavaScript/React", "APIs"],
@@ -810,7 +810,7 @@ export const careerEntries = [
     type: "milestone",
     dateRange: "April 2023",
     sortKey: "2023-04",
-    role: "2nd Place — Food Route",
+    role: "2nd Place, Food Route",
     organization: "Code to Give Hackathon, Morgan Stanley",
     award: {
       src: "/media/certificates/code-to-give.jpg",
@@ -822,7 +822,7 @@ export const careerEntries = [
     context:
       "Built a web application routing people to food based on their location and preferences.",
     responsibilities: [],
-    built: ["Food Route — a location- and preference-aware routing application."],
+    built: ["Food Route, which routes people to food by location and preference."],
     impact: ["2nd place."],
     learned: undefined,
     technologies: ["Python/Flask", "JavaScript/React", "Redux", "SQL"],
@@ -885,9 +885,9 @@ export const careerEntries = [
   {
     id: "magellan",
     type: "milestone",
-    dateRange: "2024 — 2025",
+    dateRange: "2024 – 2025",
     sortKey: "2024-09",
-    role: "Magellan Research Award — TRIO",
+    role: "Magellan Research Award, TRIO",
     organization: "University of South Carolina",
     locationOrMode: undefined,
     context: "Undergraduate research award.",
@@ -919,7 +919,7 @@ export const careerEntries = [
   {
     id: "deans-list",
     type: "milestone",
-    dateRange: "2021 — 2025",
+    dateRange: "2021 – 2025",
     sortKey: "2021-09",
     role: "Dean's List",
     organization: "University of South Carolina",
@@ -951,7 +951,7 @@ export const careerEntries = [
   {
     id: "eastside-high",
     type: "learning",
-    dateRange: "2018 — June 2021",
+    dateRange: "2018 – June 2021",
     sortKey: "2018-12",
     endSortKey: "2021-06",
     role: "High school",
@@ -964,7 +964,7 @@ export const careerEntries = [
     built: [],
     impact: [],
     learned:
-      "Reading a language and speaking it are different skills, and only one of them can be practised alone.",
+      "I could read English before I could speak it. Only one of those you can practice alone.",
     technologies: [],
     diary: {
       // APPROVED 2026-11-01 by Thien
@@ -981,7 +981,7 @@ export const careerEntries = [
     // semester. TRAP: `concurrentWith` compares months inclusively, and
     // `usc-scraping` starts 2022-08 — ending this at "2022-08" would draw a
     // "Ran alongside" line to research he says he did not overlap.
-    dateRange: "2019 — Summer 2022",
+    dateRange: "2019 – Summer 2022",
     sortKey: "2019-01",
     endSortKey: "2022-07",
     role: "Chef and server",
@@ -989,7 +989,7 @@ export const careerEntries = [
     headline: "Our family restaurant, both sides: cooking on the line, waiting tables.",
     locationOrMode: undefined,
     context:
-      "The family restaurant. Both sides of it — cooking on the line, and waiting tables in the language I was still learning.",
+      "The family restaurant, both sides of it: cooking on the line, and waiting tables in a language I was still learning.",
     responsibilities: [
       "Cook on the line during service.",
       "Serve tables, take orders, and handle the front of house.",
@@ -997,7 +997,7 @@ export const careerEntries = [
     built: [],
     impact: [],
     learned:
-      "Service is a system under load, and the kitchen teaches you where a process actually breaks faster than any diagram.",
+      "A busy kitchen shows you where a process breaks faster than any diagram.",
     technologies: [],
     diary: {
       // APPROVED 2026-11-01 by Thien
@@ -1010,7 +1010,7 @@ export const careerEntries = [
     // No `endSortKey` on purpose: it has no end. The owner (2026-10-01): "It
     // carried on — I still do some of it." An entry without one is treated as
     // still running, which is the true reading here.
-    dateRange: "2019 — Present",
+    dateRange: "2019 – Present",
     sortKey: "2019-06",
     role: "Whatever I felt like learning",
     // Round 22: "No institution" read like a placeholder left in the
@@ -1051,7 +1051,7 @@ export const careerEntries = [
   {
     id: "usc-cheme",
     type: "learning",
-    dateRange: "August 2021 — May 2022",
+    dateRange: "August 2021 – May 2022",
     sortKey: "2021-08-a",
     endSortKey: "2022-05",
     role: "Chemical engineering",
@@ -1080,7 +1080,7 @@ export const careerEntries = [
     headline: "My friends said try it. I did, and it stuck.",
     locationOrMode: undefined,
     context:
-      "An unsure decision that turned out to be the best decision.",
+      "I wasn't sure about it. Best decision I made.",
     responsibilities: [],
     built: [],
     impact: [],
@@ -1094,7 +1094,7 @@ export const careerEntries = [
   {
     id: "usc-honors-ta",
     type: "work",
-    dateRange: "August 2023 — May 2025",
+    dateRange: "August 2023 – May 2025",
     sortKey: "2023-08-c",
     endSortKey: "2025-05",
     role: "Honors Teaching Assistant",
@@ -1102,7 +1102,7 @@ export const careerEntries = [
     headline: "Graded and supported a 24+ student honors section of non-majors.",
     locationOrMode: undefined,
     context:
-      "The honors section of Introduction to Computer Concepts & General Applications Programming — students who are not computer science majors.",
+      "The honors section of Introduction to Computer Concepts & General Applications Programming, for students who are not computer science majors.",
     responsibilities: [
       "Support the honors section and lead open lab hours.",
       "Grade assignments and give written feedback.",
@@ -1132,70 +1132,70 @@ export const projects = [
     id: "dd-feasibility-agent",
     title: "The one-hour feasibility question",
     tagline:
-      "A multi-strategy agent workflow that tells whether a retailer's public catalog can support an integration in under an hour, not days.",
+      "An agent workflow that tells whether a retailer's public catalog can support an integration, in under an hour instead of days.",
     careerEntryId: "doordash",
     status: "shipped",
     featured: true,
 
     problem:
-      "Deciding whether a retailer could be onboarded meant a slow, manual investigation of their public storefront: what data exists, where it lives, how it's served, and whether it can be collected reliably enough to keep a live integration accurate. Every retailer was a fresh start, and the answer arrived late enough to threaten launch dates.",
+      "Before we onboard a retailer, someone has to look at its public storefront and answer: what data is there, where does it live, and can we collect it reliably enough to stay accurate? By hand that took days, every retailer started from zero, and the answer came late enough to threaten launch dates.",
     whyItMattered:
-      "The assessment sat on the critical path. A retailer we couldn't evaluate quickly was a retailer we couldn't commit to, and the half-year onboarding targets were built out of those commitments.",
+      "We couldn't commit to a retailer we hadn't checked, and the half-year onboarding targets were made of those commitments.",
     assumption:
-      "That this was irreducibly manual senior-engineer judgement — or work you outsourced to a specialist scraping vendor.",
+      "That only a senior engineer could do this by hand, or an outside scraping vendor.",
 
     constraints: [
-      "Under an hour per retailer, end to end, or it doesn't change the decision timeline.",
-      "Public surfaces only, within the scope of a prospective retail partnership.",
-      "The output has to be trustworthy enough to commit a launch date to — a confident wrong answer is worse than a slow one.",
-      "Every retailer is architecturally different; no single strategy generalises.",
+      "It had to take under an hour per retailer, or the launch decision wouldn't move any faster.",
+      "Public pages only, within the scope of a possible retail partnership.",
+      "The answer sets a launch date, so a confident wrong one is worse than a slow one.",
+      "Every retailer's site is built differently. No one strategy works on all of them.",
     ],
     responsibility:
-      "I designed and built the workflow, and owned the judgement calls about what it should and shouldn't attempt.",
+      "I designed and built the workflow, and decided what it should and shouldn't attempt.",
 
     decisions: [
-      "Run several independent strategies in parallel rather than one 'correct' pipeline — static source analysis, network/API surface analysis, sitemap and robots.txt reading, and real-browser observation each see things the others miss.",
-      "Drive a real Chrome session through Playwright rather than only issuing bare requests, so the workflow observes what the site actually does — which calls fire, in what order, and what triggers them.",
-      "Treat the site's own structure as the specification: derive endpoint shapes, parameters, pagination behaviour and rate limits from observation rather than assuming a standard.",
-      "Make the deliverable a feasibility judgement with its reasoning attached, not a raw dump. A human has to be able to disagree with it.",
-      "Keep the destructive-adjacent parts human-gated: the workflow investigates and reports, it doesn't unilaterally start collecting at scale.",
+      "Run four strategies at once: page source, network and API calls, sitemap and robots.txt, and a real browser. Each one sees things the others miss.",
+      "Drive a real Chrome session with Playwright, to see which calls the site makes, in what order, and what sets them off.",
+      "Learn the endpoints, parameters, pagination behavior and rate limits by watching the site, and assume no standard.",
+      "Hand over a feasibility judgment with its reasoning, so a person can disagree with it.",
+      "Keep a human at the gate. The workflow investigates and reports; it never starts collecting at scale on its own.",
     ],
     pathsExplored: [
-      "A single general-purpose crawler — too shallow; it found pages but not the data-serving mechanics behind them.",
-      "Pure request-level analysis without a browser — missed everything driven by client-side execution and event timing.",
-      "Static source inspection alone — surfaced embedded data on some sites, nothing on others.",
-      "Combining all of the above as parallel agents with a synthesis step — this is what worked.",
+      "One general-purpose crawler. Too shallow: it found pages, but not how the data behind them was served.",
+      "Requests only, no browser. It missed everything that runs on the client.",
+      "Page source only. It found embedded data on some sites and nothing on others.",
+      "All of them at once, as parallel agents, with a last step that compares notes. This one worked.",
     ],
     whatFailed:
-      "Early single-strategy versions produced confident conclusions from partial evidence. A site whose catalog was served through client-side calls would be scored as thin because the first pass never saw those calls fire.",
+      "The early versions ran one strategy and sounded sure of themselves on half the evidence. If a site loaded its catalog through client-side calls, the first pass never saw them and scored the site as thin.",
     failureLesson:
-      "One strategy's blind spot reads exactly like an absence of data. Cross-checking independent strategies against each other is what turns 'I found nothing' into 'there is nothing' — and those are very different answers to hand a stakeholder.",
+      "When one strategy can't see the data, it looks the same as no data. I only believe a site has nothing after the others have looked too.",
 
     built: [
-      "A dynamic multi-agent workflow that investigates a retailer site through several independent strategies and reconciles the findings.",
-      "Real-browser observation via Playwright to capture how and when a site's data calls are actually triggered.",
-      "Structural analysis of robots.txt, sitemaps and page source, including data embedded in the source itself.",
-      "A synthesis step producing a feasibility judgement with its supporting evidence attached.",
+      "A multi-agent workflow that looks at a retailer's site several ways and reconciles what it finds.",
+      "A real browser, driven by Playwright, that records how and when the site's data calls fire.",
+      "A reader for robots.txt, sitemaps and page source, including data embedded in the source.",
+      "A last step that writes the feasibility judgment, with its evidence attached.",
     ],
     workflow: {
-      beforeLabel: "Before — manual investigation",
-      afterLabel: "After — parallel strategies, one hour",
+      beforeLabel: "Before: by hand",
+      afterLabel: "After: under an hour",
       before: [
-        { label: "Engineer opens the site by hand" },
-        { label: "Clicks through, reads source, guesses at structure" },
-        { label: "Writes a throwaway probe script" },
-        { label: "Repeats per retailer, from scratch", note: "days of elapsed time" },
-        { label: "Feasibility answered late, or outsourced" },
+        { label: "Open the site" },
+        { label: "Click around, read source, guess" },
+        { label: "Write a throwaway script" },
+        { label: "Start over for the next retailer", note: "days gone" },
+        { label: "Answer late, or outsource it" },
       ],
       after: [
-        { label: "Point the workflow at the retailer" },
+        { label: "Point it at the retailer" },
         {
-          label: "Strategies run in parallel",
+          label: "Four strategies run at once",
           note: "source · network · sitemap · real browser",
         },
-        { label: "Findings cross-checked against each other" },
-        { label: "Feasibility judgement with evidence attached", note: "< 1 hour" },
-        { label: "Human reviews and commits the launch decision" },
+        { label: "They check each other" },
+        { label: "A judgment, with its evidence", note: "< 1 hour" },
+        { label: "A human makes the call" },
       ],
     },
 
@@ -1204,20 +1204,20 @@ export const projects = [
         label: "Time to a feasibility answer",
         before: "Days of manual investigation",
         after: "Under 1 hour, end to end",
-        source: "Recorded benchmark — DoorDash retailer feasibility workflow",
+        source: "A recorded benchmark at DoorDash",
       },
     ],
     proof: [
-      "A full retailer assessment completes in under an hour — a recorded benchmark, against days of manual investigation before.",
-      "Multiple retail partners assessed and brought live on the platform.",
-      "Contributed to closing out the half-year retail onboarding goal.",
-      "Adopted by the team as the basis for internal collection tooling, reducing reliance on external scraping vendors.",
+      "A full retailer assessment takes under an hour, on a recorded benchmark. By hand it took days.",
+      "Several retail partners assessed this way and brought live.",
+      "Helped close out the half-year retail onboarding goal.",
+      "The team adopted it as the base for internal collection tooling, and leans less on outside scraping vendors.",
     ],
 
     learned:
-      "The valuable output was never the data — it was a defensible answer to 'can we commit to this?' delivered while the answer still mattered. Speed changed what the question was for.",
+      "Nobody was waiting for the data. They were waiting to hear whether we could commit to a date, and now they hear it in time.",
     nextQuestion:
-      "How much of the feasibility judgement can be made continuously rather than once? A retailer that was viable in January may not be in June, and nobody currently finds out until something breaks.",
+      "Can this run all the time instead of once? A retailer that works in January may not in June, and right now we find out when something breaks.",
 
     technologies: [
       "Python",
@@ -1256,78 +1256,78 @@ export const projects = [
     id: "dd-scraper-platform",
     title: "264 scrapers, all in-house",
     tagline:
-      "Turning one-off collection scripts into a standardised delivery system — and taking a legacy scraper from 17 hours to 3 minutes along the way.",
+      "One-off scripts became one shared way to build scrapers, and an old scraper went from 17 hours to 3 minutes.",
     careerEntryId: "doordash",
     status: "shipped",
     featured: true,
 
     problem:
-      "Production scrapers were being built as individual artefacts. Each one carried its own conventions, its own validation, its own failure modes. Scaling the number of live retailers meant scaling the number of bespoke things to maintain.",
+      "Every scraper was its own thing, with its own conventions, its own checks and its own ways to break. More retailers meant more one-off things to look after.",
     whyItMattered:
-      "Retail partner onboarding is gated on structured data existing. If producing that data is a per-retailer craft project, the partner count is capped by engineer-hours rather than by demand.",
+      "A retailer can't go live without structured data. If every retailer is a craft project, engineer hours decide how many partners we can have.",
     assumption:
-      "That scraper count and maintenance burden necessarily grow together.",
+      "That more scrapers always means more maintenance.",
 
     constraints: [
-      "20+ integrations already live and depending on continuously accurate data.",
-      "No freeze — standardisation had to happen while the existing scrapers kept running.",
-      "Retailer sites change without notice, so the standard had to absorb change rather than assume stability.",
+      "20+ integrations were already live and needed accurate data the whole time.",
+      "No freeze. The old scrapers had to keep running while I changed how they were built.",
+      "Retailer sites change without notice, so the standard had to expect it.",
     ],
     responsibility:
-      "I built the production scrapers and defined the shared workflows, tooling and validation the team now builds against.",
+      "I built the production scrapers, and the shared workflows, tooling and validation the team builds on now.",
 
     decisions: [
-      "Standardise the workflow and validation layer first, before optimising any individual scraper — the shared shape is what makes the rest cheap.",
-      "Make validation a required stage rather than a convention, so a scraper that silently produces wrong data fails loudly instead.",
-      "Rewrite the worst legacy scraper against the new standard as the proof case, rather than arguing for the standard in the abstract.",
+      "Fix the shared workflow and validation first, before speeding up any one scraper.",
+      "Make validation a required stage, so a scraper with wrong data fails loudly.",
+      "Rewrite the worst old scraper on the new standard, so I could show it working instead of arguing for it.",
     ],
     pathsExplored: [
-      "Incrementally patching the legacy scraper's performance — bounded by its original design, and it kept failing for the same structural reasons.",
-      "A framework everyone must adopt at once — too disruptive against live integrations.",
-      "A standard plus tooling that made the standard the path of least resistance — adopted without a mandate.",
+      "Patching the old scraper for speed. Its design was the limit, and it kept failing for the same reasons.",
+      "One framework everybody switches to on the same day. Too disruptive with live integrations.",
+      "A standard, with tools that made it the easy way to work. People picked it up without being told to.",
     ],
 
     built: [
-      "Standardised scraping workflows, tooling and validation used across the team.",
-      "Production scrapers generating the structured datasets that power retail partner onboarding.",
-      "Maintenance of operating hours, holiday schedules and location data across 20+ live retailer integrations.",
+      "Shared scraping workflows, tooling and validation, used across the team.",
+      "Production scrapers that make the structured data retailers go live on.",
+      "Hours, holiday schedules and locations kept right across 20+ live retailer integrations.",
     ],
     metrics: [
       {
         label: "Legacy scraper runtime",
         before: "17 hours",
         after: "3 minutes",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (September 2026), DoorDash",
       },
       {
         label: "Product coverage",
         before: "654 products",
         after: "1,529 products",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (September 2026), DoorDash",
       },
       {
         label: "Scraper failure rate",
         before: "3.9%",
         after: "Zero",
-        source: "Résumé, September 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (September 2026), DoorDash",
       },
       {
         label: "Production scrapers delivered",
         before: "Built one by one",
         after: "264, on the multi-agent AI platform I built",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (December 2026), DoorDash",
       },
       {
         label: "Sales recovered",
         before: "SKUs lost to scraping limits",
         after: "$12M+ GOV over 10 months",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (December 2026), DoorDash",
       },
       {
         label: "Retailers",
         before: "Vendor scraping",
         after: "88 covered, 79 launched; all in-house for 2027",
-        source: "Résumé, December 2026 revision — DoorDash, Software Engineer",
+        source: "My résumé (December 2026), DoorDash",
       },
     ],
     proof: [
@@ -1337,18 +1337,18 @@ export const projects = [
     ],
 
     learned:
-      "The 17-hours-to-3-minutes win got the attention, but taking scraping in-house is what changed the team's ceiling. Optimising one thing is a result; changing how the things get made is a different category.",
+      "17 hours to 3 minutes gets the attention. Bringing scraping in-house changed more: how much the team can take on.",
     nextQuestion:
-      "Where does standardisation start costing more than it saves? Some retailers are strange enough that the standard is friction, and I don't yet have a principled way to spot those early.",
+      "When does a standard cost more than it saves? Some retailers are odd enough that it gets in the way, and I can't spot them early yet.",
 
     technologies: ["Python", "Playwright", "Data validation", "SQL"],
     inProgressNote:
-      "Internal DoorDash work — no public demo or source. Figures are drawn from my résumé and its September 2026 version.",
+      "This work is internal to DoorDash, so there is no public demo or source link. The figures are from my résumé.",
     // Round 32: the steps are this project's own `problem`, `decisions` and
     // `proof`, drawn as a before and an after.
     workflow: {
-      beforeLabel: "Before — one-off scripts",
-      afterLabel: "After — one standard",
+      beforeLabel: "Before: one-off scripts",
+      afterLabel: "After: one standard",
       before: [
         { label: "A script per retailer" },
         { label: "Crawl every page" },
@@ -1388,7 +1388,7 @@ export const projects = [
         },
       ],
       numbers: [{ value: "$12M+", caption: "GOV recovered over 10 months" }],
-      calls: ["Standard first, then speed.", "Validation is a stage, not a habit.", "Rebuild the worst one, as proof."],
+      calls: ["Standard first, then speed.", "Every scraper gets validated.", "Rebuild the worst one, as proof."],
     },
   },
 
@@ -1396,78 +1396,78 @@ export const projects = [
     id: "usc-research-collection",
     title: "Three million records, unattended",
     tagline:
-      "Research-scale collection of Amazon and Kroger data that had to survive months of unsupervised production running — at a 99.9% success rate.",
+      "Amazon and Kroger data for a research group, collected for months with nobody watching, at a 99.9% success rate.",
     careerEntryId: "usc-scraping",
     status: "shipped",
     featured: true,
 
     problem:
-      "The research needed millions of records gathered over months. Collection had to run unattended against sites actively defending against automated traffic, and a run that quietly degraded halfway through would poison the dataset without anyone noticing.",
+      "The research needed millions of records over months. The sites were actively blocking automated traffic, and a run that went bad halfway could ruin the dataset without anyone noticing.",
     whyItMattered:
-      "A months-long collection run that fails at week six doesn't cost you a week — it costs you the whole window, because the data you wanted described a moment that has passed.",
+      "If a months-long run fails in week six, you can't just redo the week. The moment you wanted to record is gone.",
     assumption:
-      "That scale here was a throughput problem, solved by running more of everything in parallel.",
+      "That collecting more meant running more in parallel.",
 
     constraints: [
-      "Months of continuous unattended operation.",
-      "Target sites actively detecting and disrupting automated traffic.",
-      "Product and seller relationships form a graph, not a list — naive iteration misses most of it.",
+      "Months of running with nobody watching.",
+      "Sites that detect and block automated traffic.",
+      "Products and sellers form a graph. Walk it like a list and you miss most of it.",
     ],
     responsibility:
-      "I designed, built and operated the collection systems, and owned the integrity of the resulting dataset.",
+      "I designed, built and ran the collection systems, and answered for the dataset.",
 
     decisions: [
-      "Model collection on human interaction patterns rather than raw request volume, so throughput came from efficiency instead of aggression.",
-      "Move the expensive work into the page: DOM manipulation and in-page JavaScript execution instead of round-tripping every step.",
-      "Traverse product and seller networks breadth-first, so coverage grew evenly rather than descending into one deep branch.",
+      "Browse the way a person does, and get speed from doing less work per item.",
+      "Do the expensive work inside the page with JavaScript, instead of a round trip for every step.",
+      "Walk products and sellers breadth-first, so coverage grows evenly.",
     ],
     pathsExplored: [
-      "More parallelism against the same per-item cost — increased detection pressure without improving useful throughput.",
-      "Naive depth-first traversal — went deep on a narrow slice of the network and missed breadth entirely.",
-      "Reducing per-item cost via in-page execution, plus BFS for coverage — this is what held up over months.",
+      "More requests in parallel. The sites pushed back harder and I got nothing useful for it.",
+      "Depth-first. It went deep into a narrow slice and missed the rest.",
+      "Less work per item inside the page, and breadth-first for coverage. This one held up for months.",
     ],
 
     built: [
-      "Resilient scrapers modelled on human interaction patterns.",
-      "An in-page execution path using DOM manipulation and JavaScript to collapse per-item cost.",
-      "Breadth-first traversal across product and seller networks for even crawl coverage.",
+      "Resilient scrapers, modeled on how a person browses.",
+      "JavaScript that runs in the page, so each item costs less.",
+      "A breadth-first walk of product and seller networks, for even coverage.",
     ],
     metrics: [
       {
         label: "Records collected",
         before: "—",
         after: "3,000,000+",
-        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
+        source: "My résumé (December 2026), University of South Carolina",
       },
       {
         label: "Success rate",
         before: "—",
         after: "99.9% across months-long runs",
-        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
+        source: "My résumé (December 2026), University of South Carolina",
       },
       {
         label: "Crawl throughput",
         before: "Baseline",
         after: "95% increase",
-        source: "Résumé, December 2026 revision — University of South Carolina, Software Engineer",
+        source: "My résumé (December 2026), University of South Carolina",
       },
     ],
     proof: [
-      "3M+ Amazon and Kroger product and seller records generated at a 99.9% success rate across months-long production runs.",
+      "3M+ Amazon and Kroger product and seller records at a 99.9% success rate, across months-long production runs.",
       "95% more crawl throughput from moving work into the page.",
     ],
 
     learned:
-      "Reliability at this duration is a design property, not an operational one. Everything that could drift did drift — and the only defence was assuming that in advance.",
+      "If something can drift over a few months, it will. I had to plan for that before I started.",
     nextQuestion:
-      "What's the right way to detect silent degradation in a long-running collection job, when the output still looks structurally valid?",
+      "How do you catch a run that's slowly going bad when the output still looks fine?",
 
     technologies: ["Python", "Selenium", "JavaScript", "DOM", "BFS", "Automation"],
     // Round 32: the steps are this project's own `pathsExplored` and
     // `decisions`, drawn as a before and an after.
     workflow: {
-      beforeLabel: "Before — more of everything",
-      afterLabel: "After — less work per item",
+      beforeLabel: "Before: more of everything",
+      afterLabel: "After: less work per item",
       before: [
         { label: "More requests in parallel" },
         { label: "More detection pressure" },
@@ -1492,7 +1492,7 @@ export const projects = [
           after: { label: "95% increase", value: 195 },
         },
       ],
-      calls: ["Efficiency, not aggression.", "Do the work inside the page.", "Breadth before depth."],
+      calls: ["Less work per item.", "Do the work inside the page.", "Breadth before depth."],
     },
   },
 
@@ -1500,76 +1500,76 @@ export const projects = [
     id: "schaeffler-setup-sheets",
     title: "Taking the setup sheet off paper",
     tagline:
-      "Replacing a paper manufacturing workflow with a low-code application — and knowing exactly when to escape into real Java.",
+      "A low-code app that replaced paper setup sheets on a factory floor, with Java where low-code ran out.",
     careerEntryId: "schaeffler",
     status: "shipped",
     featured: true,
 
     problem:
-      "Process setup sheets on the shop floor were paper. There was no version history, no access control, and no reuse — every sheet was rewritten from scratch, and the current revision was whichever copy you happened to be holding.",
+      "Setup sheets on the shop floor were paper. No version history, no access control, no reuse. Every sheet was written from scratch, and the current one was whichever copy you were holding.",
     whyItMattered:
-      "Operators, technicians and engineers all depend on the same sheet meaning the same thing. On paper, they were three people with three copies and no way to know which was current.",
+      "Operators, technicians and engineers all work from the same sheet. On paper that was three people with three copies, and no way to tell which was current.",
     assumption:
-      "That the task was 'digitise the form' — put the paper on a screen.",
+      "That the job was to put the paper form on a screen.",
 
     constraints: [
-      "A low-code platform (Mendix) as the delivery environment.",
-      "Three distinct user groups on the floor with genuinely different permissions and needs.",
-      "1M+ legacy records to reconcile, with inconsistent historical data entry.",
-      "A fixed co-op term — it had to be in production, not a prototype handover.",
+      "It had to be built in Mendix, a low-code platform.",
+      "Three groups of users on the floor, each with different permissions.",
+      "1M+ old records to match, typed in differently over the years.",
+      "One co-op term to get it into production.",
     ],
     responsibility:
-      "I built the application and worked directly with the shop-floor users who would live with it.",
+      "I built the app and worked directly with the people on the floor who would use it.",
 
     decisions: [
-      "Design for version control, role-based access and reusable templates rather than replicating the paper form — the missing structure was the actual problem.",
-      "Use the low-code platform for what it's fast at, and drop into custom Java where the platform's model was the bottleneck.",
-      "Use Damerau–Levenshtein for legacy record matching, because the historical data's errors were transpositions and typos, not random noise.",
-      "Wire in the Jira Issues Collector API so production problems could be reported from inside the tool, at the moment they happened.",
+      "Build versions, roles and reusable templates first. Those were what paper was missing.",
+      "Use low-code where it's fast, and write Java where it gets in the way.",
+      "Match old records with Damerau–Levenshtein, because the errors were typos and swapped letters.",
+      "Connect Jira, so people could report a problem from inside the tool when it happened.",
     ],
     pathsExplored: [
-      "A pure low-code build with no custom code — hit a ceiling on the parts that determined throughput.",
-      "Exact-match reconciliation of legacy records — failed against real historical data entry.",
-      "Fuzzy matching tuned for transposition errors — this is what got the legacy data usable.",
+      "Low-code only. It hit a ceiling in the parts that decided throughput.",
+      "Exact matching on the old records. Real typing broke it.",
+      "Fuzzy matching tuned for swapped letters. That made the old data usable.",
     ],
 
     built: [
       "A low-code application with version control, role-based access control and reusable templates.",
       "Custom Java functions integrated into the low-code platform.",
-      "A Damerau–Levenshtein fuzzy-matching pass over 1M+ legacy records.",
-      "Jira Issues Collector API integration for real-time production debugging, plus automated Zebra label printing.",
+      "Damerau–Levenshtein fuzzy matching over 1M+ legacy records.",
+      "Jira reporting from inside the app for live production debugging, and automated Zebra label printing.",
     ],
     metrics: [
       {
         label: "Production throughput",
         before: "Baseline",
         after: "96% increase",
-        source: "Résumé — Schaeffler Group, Software Engineer Co-op",
+        source: "My résumé, Schaeffler Group",
       },
       {
         label: "Legacy records reconciled",
         before: "1,000,000+ unmatched",
         after: "99.9% matching accuracy",
-        source: "Résumé — Schaeffler Group, Software Engineer Co-op",
+        source: "My résumé, Schaeffler Group",
       },
     ],
     proof: [
       "96% increase in production throughput after integrating custom Java functions.",
       "1M+ legacy records fuzzy-matched at 99.9% accuracy.",
-      "Deployed to shop-floor operators, technicians and engineers.",
+      "In use by shop-floor operators, technicians and engineers.",
     ],
 
     learned:
-      "The users told me what the real problem was in the first hour, but only because I asked about their day instead of about the form. The paper was never the complaint.",
+      "I heard the real problem in the first hour, because I asked people about their day and not about the form. Nobody was complaining about paper.",
     nextQuestion:
-      "How do you keep a low-code application maintainable once a meaningful share of its behaviour lives in custom code? The escape hatch that made it work is also the thing that makes it harder to hand over.",
+      "How do you hand over a low-code app once a good part of it is custom Java? The Java made it work, and it's also the hard part to pass on.",
 
     technologies: ["Mendix", "Java", "External APIs", "Damerau–Levenshtein", "Jira API"],
     // Round 32: the steps are this project's own `problem`, `pathsExplored`
     // and `built`, drawn as a before and an after.
     workflow: {
-      beforeLabel: "Before — paper",
-      afterLabel: "After — the app",
+      beforeLabel: "Before: paper",
+      afterLabel: "After: the app",
       before: [
         { label: "Paper setup sheets" },
         { label: "No versions, no access control" },
@@ -1595,7 +1595,7 @@ export const projects = [
         },
       ],
       numbers: [{ value: "99.9%", caption: "of 1,000,000+ legacy records matched" }],
-      calls: ["Build what paper lacked.", "Escape to Java where it stalls.", "Match typos, not just text."],
+      calls: ["Build what paper lacked.", "Escape to Java where it stalls.", "Expect typos in old data."],
     },
   },
 
@@ -1611,12 +1611,12 @@ export const projects = [
     problem:
       "Vehicle information is spread across sources and formats, so answering a practical question about a car means assembling the answer yourself from several places.",
     whyItMattered:
-      "The gap wasn't information availability — it was that getting from a question to something you could act on took too many steps.",
+      "The information was all there. Getting from a question to something you could use took too many steps.",
     assumption: undefined,
 
     constraints: [
       "A fixed academic term with a team delivering together.",
-      "Recommendations had to be grounded in real-time vehicle data, not model recall.",
+      "Recommendations had to come from real-time vehicle data, never the model's memory.",
     ],
     // Sourced from portfolio-v2, which records the capstone role as
     // "Project Manager & Full-stack Developer". Do not put a [NEEDS INPUT]
@@ -1627,8 +1627,8 @@ export const projects = [
       "Project manager and full-stack developer on the capstone team.",
 
     decisions: [
-      "Ground the chatbot's recommendations in real-time vehicle data rather than relying on the model's own knowledge.",
-      "Generate navigation links alongside answers, so the output was actionable rather than just informative.",
+      "Feed the chatbot real-time vehicle data, and don't let it answer from memory.",
+      "Give a navigation link with each answer, so you can go there.",
     ],
     pathsExplored: [],
 
@@ -1640,9 +1640,9 @@ export const projects = [
     ],
 
     learned:
-      "Grounding a model in live data is less about the model and more about being strict on what it's allowed to answer from.",
+      "Most of the work was being strict about what the model is allowed to answer from.",
     nextQuestion:
-      "How do you communicate to a user which part of an answer came from live data and which came from the model?",
+      "How do you show someone which part of an answer is live data and which part is the model?",
 
     technologies: ["C#/ASP.NET", "JavaScript/React", "Azure", "AI"],
     demo: {
@@ -1650,7 +1650,7 @@ export const projects = [
       href: "https://fat-tabby-cat.azurewebsites.net/about",
     },
     inProgressNote:
-      "Team project — the full case study is still being written up with my specific contributions separated out.",
+      "A team project. I'm still writing up which parts were mine.",
   },
 
   /* ---------------------------------------------------------------------- */
@@ -1688,7 +1688,7 @@ export const projects = [
     recordingDescription: "A desktop chess window: pieces move one turn at a time, each move is highlighted on the board, and the move list grows beside it.",
     title: "Chess and a min-max bot",
     tagline:
-      "A chess game and a min-max bot, built from a YouTube video — no class, no client, no résumé line.",
+      "A chess game and a min-max bot, built from a YouTube video. No class, no client, no résumé line.",
     careerEntryId: "usc-degree",
     status: "shipped",
     featured: false,
@@ -1717,7 +1717,7 @@ export const projects = [
     id: "conscea",
     recording: "conscea",
     recordingDescription: "The Conscea web app's Certificate List, Dashboard and Profile pages, opened in turn from its top menu, with empty tables and blank profile fields.",
-    title: "Conscea — employee certificates",
+    title: "Conscea, employee certificates",
     tagline:
       "A business application for managing employee certificates, built with classmates. The website has fully developed functionality; the recording shows only its protocol, due to data privacy.",
     careerEntryId: "usc-degree",
@@ -1725,7 +1725,7 @@ export const projects = [
     featured: false,
     problem: "A business application for managing employee certificates.",
     whyItMattered:
-      "An expired certificate nobody noticed is a compliance problem, not an admin problem.",
+      "If nobody notices an expired certificate, the company is out of compliance.",
     assumption: undefined,
     constraints: [
       "Built with classmates, in a course on Azure.",
@@ -1741,9 +1741,9 @@ export const projects = [
       "Built in a University of South Carolina course on Azure; the recording shows only the website's protocol, due to data privacy.",
     ],
     learned:
-      "The constraint that shaped the deliverable was the demo, not the build: deciding what a public recording is allowed to contain is a design decision.",
+      "The hard part was the demo: deciding what a public recording is allowed to show.",
     nextQuestion:
-      "How do you demonstrate a data-heavy application convincingly without exposing any of its data?",
+      "How do you demo an app full of data without showing any of the data?",
     technologies: ["C#/ASP.NET", "JavaScript/React", "Azure", "AI", "SQL"],
   },
   {
@@ -1771,7 +1771,7 @@ export const projects = [
       "Source on GitHub, in AlexRishmawi's repository (AlexRishmawi/degreeauditGUI), and a screen recording.",
     ],
     learned:
-      "Rebuilding a tool is the fastest way to find out which of its problems are the data's and which are the interface's.",
+      "Rebuilding a tool taught me which of its problems come from the data and which from the interface.",
     nextQuestion:
       "Which of this tool's problems were actually upstream, in how degree requirements are encoded?",
     technologies: ["Java", "JavaFX", "Maven", "OOP", "GUI"],
@@ -1810,7 +1810,7 @@ export const projects = [
 /* -------------------------------------------------------------------------- */
 
 export const resumeSummary =
-  "Software engineer working on retail data at DoorDash. I build automated collection and integration systems, and I'm at my best on problems where the path isn't defined yet — optimising what already exists, or creating a workflow that didn't previously exist. B.S. Computer Science, University of South Carolina, 3.8 GPA.";
+  "Software engineer working on retail data at DoorDash. I build automated collection and integration systems, and I like problems where nobody knows the path yet. B.S. Computer Science, University of South Carolina, 3.8 GPA.";
 
 export const skillCategories = [
   {
@@ -1900,12 +1900,12 @@ export const education = [
   {
     id: "usc",
     institution: "University of South Carolina",
-    credential: "B.S. Computer Science — Cybersecurity minor",
-    dateRange: "August 2021 — May 2025",
+    credential: "B.S. Computer Science, Cybersecurity minor",
+    dateRange: "August 2021 – May 2025",
     details: [
       "GPA 3.8",
       "Dean's List, 2021–2025",
-      "Magellan Research Award — TRIO, 2024–2025",
+      "Magellan Research Award, TRIO, 2024–2025",
       "Webmaster, ACM@USC, 2024",
     ],
   },
@@ -2009,16 +2009,16 @@ export const achievements = [
   },
   {
     id: "a-magellan",
-    title: "Magellan Research Award — TRIO",
+    title: "Magellan Research Award, TRIO",
     context: "University of South Carolina",
-    date: "2024 — 2025",
+    date: "2024 – 2025",
     ribbon: "compass",
   },
   {
     id: "a-deans",
     title: "Dean's List",
     context: "University of South Carolina",
-    date: "2021 — 2025",
+    date: "2021 – 2025",
     ribbon: "cap",
   },
 ] satisfies readonly Achievement[];
@@ -2121,9 +2121,3 @@ export const contactCopy = {
 /** The footer's one quip, owner-chosen (round 20). */
 export const footerLine = "Two cats reviewed this code. Both approved." as const;
 
-/**
- * The footer's analytics disclosure, rendered only where `analyticsEnabled()`
- * is true. Plain text, never a link: an outbound link would be the only one
- * in the footer that is not Thien's own.
- */
-export const analyticsDisclosure = "Anonymous page counts, no cookies (Vercel)" as const;

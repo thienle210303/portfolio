@@ -163,20 +163,20 @@ const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 function captionFor(year: number, weather: Weather, forces: SeasonForces): string {
   switch (weather) {
     case "hurricane":
-      return `${year} — a hurricane of ${forces.milestones} milestones; I held on`;
+      return `${year}: a hurricane of ${forces.milestones} milestones. I held on`;
     case "flood":
-      return `${year} — rain, then a flood; my roots held`;
+      return `${year}: rain, then a flood. My roots held`;
     case "thunderstorm":
       // The counts keep consecutive thunderstorm years from reading alike.
       return forces.work > 0
-        ? `${year} — sun on ${plural(forces.work, "role")}, then thunder: ${plural(forces.milestones, "milestone")}`
-        : `${year} — a quiet sky, then thunder: ${plural(forces.milestones, "milestone")}`;
+        ? `${year}: sun on ${plural(forces.work, "role")}, then thunder: ${plural(forces.milestones, "milestone")}`
+        : `${year}: a quiet sky, then thunder: ${plural(forces.milestones, "milestone")}`;
     case "rain":
-      return `${year} — rain fell on my roots while I studied`;
+      return `${year}: rain fell on my roots while I studied`;
     case "sun":
-      return `${year} — sun on my work, steady and warm`;
+      return `${year}: sun on my work, steady and warm`;
     case "snow":
-      return `${year} — snow; I grew quiet underground`;
+      return `${year}: snow. I grew quiet underground`;
     case "plane":
     case "ufo":
       return `${year}`;
@@ -241,7 +241,7 @@ export function growBeats(): readonly GrowBeat[] {
   return [
     { kind: "flight", year: null, storm: false, weather: "plane", caption: flightCaption() },
     ...seasonsFor().map(({ year, kind, storm, weather, caption }) => ({ year, kind, storm, weather, caption })),
-    { kind: "still", year: null, storm: false, weather: "ufo", caption: `${stillGrowingCaption()} — and a UFO stopped to look` },
+    { kind: "still", year: null, storm: false, weather: "ufo", caption: `${stillGrowingCaption()}, and a UFO stopped to look` },
   ];
 }
 

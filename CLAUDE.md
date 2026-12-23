@@ -300,7 +300,7 @@ title is the one link, stretched over the sheet, to `/work/<id>`. A drawing play
 when its sheet is seen (InkReveal's `[data-inked]`; drawn still under reduced
 motion or with JS off). `/work/<id>` is the same story at length: the lead
 drawing, the rest of its figures and numbers, its `workflow` as a before and an
-after, three of my calls as taped notes, and every word of the write-up closed
+after (two numbered lists, no boxes or arrows: round 44), three of my calls as taped notes, and every word of the write-up closed
 under "The long version". Every figure a showcase shows is in its project's own
 metrics or proof or its entry's impact (`tests/lib/showcase.test.ts`).
 Round 34 adds a fifth, full-width sheet about this page (`ThisPage.tsx`): the
@@ -369,7 +369,7 @@ land; under 640 it shows page one as a picture with Open and Download instead
 of a frame a phone cannot scroll (`pnpm resume:preview` regenerates the
 picture; a test fails when the PDF changes without it). Do not reintroduce the résumé as a section or an HTML page.
 
-Copy rules (first person, surface vs depth, headlines) live in
+Copy rules (first person, surface vs depth, headlines, no em dashes or slogans) live in
 [docs/voice.md](docs/voice.md).
 
 Everything factual lives in `src/content/portfolio.ts`; components read from

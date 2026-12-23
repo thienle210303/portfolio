@@ -2622,3 +2622,20 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 | Round 43, `/` (polish) | 218.0 KB | 218.0 KB | 42.4 KB | 114.7 KB | 0 | 2544 |
 
 0 skipped responses.
+
+## Round 44: less AI in the words (2026-12-23)
+
+"Do we need this -> Anonymous page counts, no cookies (Vercel)" and "keep polish the page to make it don't AI generated or AI slop".
+
+- **Footer**: the analytics note is gone. The two scripts still run in production only; they set no cookie.
+- **The case studies, the Diary's blurbs and the chat's passages** are rewritten in short first-person lines: no em dashes, no "not X but Y" lessons, American spelling. Same facts and figures. The three taped notes that were slogans are plain. The rule is docs/voice.md, 8.
+- **How** on a `/work` page is two numbered lists, before and after; the boxes and arrows are gone.
+- **Sources** in a case study's ledger are said once per run of rows, and name the employer for the chat.
+- **Business card**: the quote lost its side stripe.
+- **Chat retrieval**, same 31 questions and thresholds, expected snippets reworded with their passages: recall@1 71.0% (71.0), recall@3 96.8% (100), recall@5 100% (100), MRR 0.831 (0.833). "how does he decide what is worth working on" fell to rank 4.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 44, `/` (words) | 216.8 KB | 216.8 KB | not noted | 114.7 KB | 0 | 2544 |
+
+0 skipped responses.

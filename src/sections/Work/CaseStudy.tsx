@@ -142,12 +142,14 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
               <List items={project.proof} />
               {project.metrics ? (
                 <dl className="work-ledger">
-                  {project.metrics.map((m) => (
+                  {project.metrics.map((m, i, all) => (
                     <div key={m.label}>
                       <dt>{m.label}</dt>
                       <dd>
-                        {m.before} → <b>{m.after}</b>
-                        <small>{m.source}</small>
+                        {m.before === "—" ? null : `${m.before} → `}
+                        <b>{m.after}</b>
+                        {/* Said once, under the last row it is true of. */}
+                        {all[i + 1]?.source === m.source ? null : <small>{m.source}</small>}
                       </dd>
                     </div>
                   ))}
@@ -162,9 +164,9 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
             </Part>
             <Part label={work.parts.tools}>
               <p>
-                {project.technologies.join(" · ")}
-                {entry ? ` — ${entry.role}, ${entry.organization}, ${entry.dateRange}.` : null}
+                {project.technologies.join(", ")}
               </p>
+              {entry ? <p>{`${entry.role}, ${entry.organization}, ${entry.dateRange}.`}</p> : null}
               {project.inProgressNote ? <p className="text-fg-muted">{project.inProgressNote}</p> : null}
             </Part>
           </div>
@@ -197,7 +199,7 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
 const TILTS = ["0.3deg", "-0.4deg", "0.5deg", "-0.3deg"] as const;
 const CALL_TURNS = ["-2deg", "1.5deg", "-1deg"] as const;
 
-/** The workflow as two rows of steps, before and after (`WorkflowDiagram`). */
+/** The workflow as two written lists, before and after (`WorkflowDiagram`). */
 function How({ workflow }: { readonly workflow: WorkflowDiagram }) {
   const row = (label: string, steps: WorkflowDiagram["before"], side: "before" | "after") => (
     <div className={`work-chain work-chain-${side}`}>
@@ -222,8 +224,10 @@ function How({ workflow }: { readonly workflow: WorkflowDiagram }) {
     <section aria-label={work.how} data-ink-root="" className="work-sheet bg-surface">
       <div className="work-beat">
         <h2 className="font-mono text-[length:var(--step--2)] font-bold tracking-(--tracking-caps) text-fg-muted uppercase">{work.how}</h2>
-        {row(workflow.beforeLabel, workflow.before, "before")}
-        {row(workflow.afterLabel, workflow.after, "after")}
+        <div className="work-how">
+          {row(workflow.beforeLabel, workflow.before, "before")}
+          {row(workflow.afterLabel, workflow.after, "after")}
+        </div>
       </div>
     </section>
   );

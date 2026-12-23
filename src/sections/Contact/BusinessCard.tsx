@@ -129,7 +129,7 @@ export default function BusinessCard({ bookingUrl }: { readonly bookingUrl: stri
               {profile.location}
             </p>
             {/* The chat corpus cites this line to Contact; keep it on the card. */}
-            <p className="mt-4 border-l-2 border-accent pl-3 [text-wrap:balance] font-serif text-[18px] leading-[1.35] text-fg italic">
+            <p className="mt-4 [text-wrap:balance] font-serif text-[18px] leading-[1.35] text-fg italic">
               {profile.philosophy}
             </p>
           </div>

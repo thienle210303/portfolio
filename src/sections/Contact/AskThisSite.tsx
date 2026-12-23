@@ -163,13 +163,13 @@ import {
 const NOTHING_FOUND = "I haven’t written anything here that answers that, so I’d rather say so than guess.";
 
 const LIVE_UPSTREAM_FAILED =
-  "The live model didn't answer that time — nothing was sent anywhere that shouldn't have been, it just failed to respond. Try again, or ask something else.";
+  "The live model didn't answer that time. Try again, or ask something else.";
 const LIVE_RATE_LIMITED =
   "That's enough questions for the live model for a few minutes. Static answers below still work with no limit.";
 const LIVE_NOT_CONFIGURED =
   "Live mode reported itself unavailable mid-conversation. The static engine below still works.";
 const LIVE_NETWORK_FAILED =
-  "Couldn't reach the live model — the connection failed before an answer came back. Try again.";
+  "I couldn't reach the live model. Try again.";
 
 interface Props {
   /** Computed once, server-side, in `page.tsx`. Never mutates for the life

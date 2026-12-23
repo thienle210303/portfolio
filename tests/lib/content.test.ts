@@ -311,7 +311,7 @@ describe("the content layer matches the résumé (September 2026, DoorDash Decem
       // Provenance, which is a different claim from agreement: every metric
       // names the résumé revision the entry was brought up to.
       for (const metric of study.metrics ?? []) {
-        expect(metric.source, `${id}: ${metric.label}`).toMatch(/(September|December) 2026 revision/);
+        expect(metric.source, `${id}: ${metric.label}`).toMatch(/(September|December) 2026/);
       }
     }
   });

@@ -35,3 +35,8 @@ Rules every section's copy follows. Source: the Round 19 design,
    suggestion chips and empty states, is first person ("What do you do at
    DoorDash?", "Ask me"). Source: the Round 21 spec. The copy this changes is
    rewritten in the phases that own it (the chips in Phase 6).
+8. **It has to sound like a person.** (Round 44, Thien: "make it don't AI
+   generated or AI slop".) No em dashes in the copy: a period, a comma or a
+   colon. No "X, not Y" slogans, no "never the A, it was the B" lessons, no
+   "rather than" where a plain verb does. Short words, American spelling, and
+   a source said once. A rewrite keeps every fact and adds none.

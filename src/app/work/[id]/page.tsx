@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       ...OPEN_GRAPH_BASE,
       url,
-      title: `${project.title} — ${profile.name}`,
+      title: `${project.title} · ${profile.name}`,
       description: project.tagline,
       images: [SHARE_IMAGE],
     },

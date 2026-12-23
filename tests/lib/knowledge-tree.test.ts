@@ -231,7 +231,7 @@ describe("the entries round 18 adds", () => {
     // August 2022". The site understated it by a year.
     const scraping = careerEntries.find((entry) => entry.id === "usc-scraping");
     expect(scraping?.sortKey).toBe("2022-08");
-    expect(scraping?.dateRange).toBe("August 2022 — May 2025");
+    expect(scraping?.dateRange).toBe("August 2022 – May 2025");
   });
 });
 
@@ -313,7 +313,7 @@ describe("endSortKey", () => {
 
   it("is absent exactly where the dateRange says the role is still running", () => {
     for (const entry of spans) {
-      const running = /—\s*Present$/.test(entry.dateRange);
+      const running = /–\s*Present$/.test(entry.dateRange);
       expect(entry.endSortKey === undefined, `${entry.id}: ${entry.dateRange}`).toBe(running);
     }
   });
@@ -329,7 +329,7 @@ describe("endSortKey", () => {
   it("agrees with the end of dateRange wherever dateRange states one", () => {
     for (const entry of spans) {
       if (entry.endSortKey === undefined) continue;
-      const end = entry.dateRange.split("—").pop()?.trim() ?? "";
+      const end = entry.dateRange.split("–").pop()?.trim() ?? "";
       const year = /(\d{4})$/.exec(end)?.[1];
       expect(year, `${entry.id}: no end year in "${entry.dateRange}"`).toBeDefined();
       expect(entry.endSortKey.slice(0, 4), entry.id).toBe(year);

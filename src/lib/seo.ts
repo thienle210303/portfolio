@@ -12,7 +12,7 @@ export const INDEXABLE = process.env.NEXT_PUBLIC_VERCEL_ENV
   ? process.env.NEXT_PUBLIC_VERCEL_ENV === "production"
   : true;
 
-export const SITE_TITLE = `${profile.name} — ${profile.title}`;
+export const SITE_TITLE = `${profile.name} · ${profile.title}`;
 
 /**
  * The search snippet. My one positioning line, as written on the page: short

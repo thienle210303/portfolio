@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: title,
-    template: `%s — ${profile.name}`,
+    template: `%s · ${profile.name}`,
   },
   description,
   alternates: {

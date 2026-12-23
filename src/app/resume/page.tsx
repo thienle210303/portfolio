@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...OPEN_GRAPH_BASE,
     url: "/resume",
-    title: `${profile.name} — Résumé`,
+    title: `${profile.name} · Résumé`,
     description: `Résumé of ${profile.name}, ${profile.title.toLowerCase()}. ${profile.positioning}`,
     images: [SHARE_IMAGE],
   },

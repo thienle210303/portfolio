@@ -261,7 +261,7 @@ export function buildDocuments(): Document[] {
     for (const claim of entry.impact) {
       docs.push({
         text: claim,
-        source: `${where} — impact`,
+        source: `${where}, impact`,
         sectionId: "record",
         sectionLabel: "Diary",
         label: label(
@@ -276,7 +276,7 @@ export function buildDocuments(): Document[] {
     if (entry.learned) {
       docs.push({
         text: entry.learned,
-        source: `${where} — what it taught me`,
+        source: `${where}, what it taught me`,
         sectionId: "record",
         sectionLabel: "Diary",
         label: label("journey", entry.id, ...shared, "learn lesson learned learning takeaway realised"),
@@ -302,7 +302,7 @@ export function buildDocuments(): Document[] {
     const home = project.featured
       ? ({ sectionId: "work", sectionLabel: "Work", sheetId: project.id } as const)
       : ({ sectionId: "record", sectionLabel: "Diary" } as const);
-    const where = project.organization ? `${project.title} — ${project.organization}` : project.title;
+    const where = project.organization ? `${project.title}, ${project.organization}` : project.title;
 
     docs.push({
       text: project.problem,
@@ -525,7 +525,7 @@ export function buildDocuments(): Document[] {
   for (const category of skillsIndexable) {
     docs.push({
       text: category.evidence,
-      source: `Skill category — ${category.label}`,
+      source: `Skills: ${category.label}`,
       label: label(
         "skills",
         category.id,
