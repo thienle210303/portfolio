@@ -172,7 +172,8 @@ export default function NhiSwing({ copy, className }: { readonly copy: JourneyCo
       const first = !seen;
       seen = true;
       const rest: NhiMood = isNight() ? "sleepy" : "pout";
-      setMood((m) => (first ? rest : another(m)));
+      // Startled just before she was first seen: she finishes, then settles.
+      setMood((m) => (!first ? another(m) : m === "huh" ? m : rest));
     });
     if (root.current) view?.observe(root.current);
 

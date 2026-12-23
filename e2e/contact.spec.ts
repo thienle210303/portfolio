@@ -1050,3 +1050,32 @@ test("/resume under 40rem is a picture of page one that opens the PDF, with no f
     expect(frame.height).toBeGreaterThan(page.viewportSize()!.height * 0.6);
   }
 });
+
+// Round 42: from 1280 the sea at Kiên Giang lies on the ground beside the
+// notepad, one file per theme. The Tết caption stays off the drawing however
+// tall the form grows.
+test("the sea at the foot follows the theme and keeps off the Tết caption", async ({ page }, info) => {
+  test.skip(!oncePerEngine(info), "sets its own viewports");
+  const sea = page.locator('#contact [data-scenery="contact-sea"]');
+  await page.setViewportSize({ width: 1279, height: 900 });
+  await open(page);
+  await expect(sea).toBeHidden();
+  for (const width of [1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const theme of ["day", "night"] as const) {
+      await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      await expect(sea.locator('[data-scenery="sea-day"]')).toBeVisible({ visible: theme === "day" });
+      await expect(sea.locator('[data-scenery="sea-night"]')).toBeVisible({ visible: theme === "night" });
+    }
+  }
+  const gap = async () => {
+    const drawing = (await sea.boundingBox())!;
+    const caption = (await page.locator("#contact").getByText(contactCopy.tet).boundingBox())!;
+    return drawing.y - (caption.y + caption.height);
+  };
+  expect(await gap()).toBeGreaterThan(0);
+  await postcard(page).locator("textarea").evaluate((el) => (el.style.height = "400px"));
+  await send(page).click();
+  await expect(postcard(page).getByText(PAIR_ERROR)).toBeVisible();
+  expect(await gap()).toBeGreaterThan(0);
+});

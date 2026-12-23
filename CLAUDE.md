@@ -247,18 +247,18 @@ Thien: "the books is changing size when I paginating"; it reverses round 25's
 "a page is as tall as what is on it", which jumped 464 → 1205px a turn at
 1000px): every page, one or two to a view, is `--page-h`, the tallest page's
 height at that width, so a turn never resizes the book or moves the window,
-and a short page keeps blank paper at its foot. Page 1 and the contents are
-laid out to fit it (page 1 is still the tallest by 8–98px, the narrow spread
-at 768 the most). Page 1 picks its arrangement from its own width: from 432px
+and a short page keeps blank paper at its foot. Page 1 and the contents are laid out to fit it (round 42: the desk's
+drink sits beside page 1's fifth note; from 1440 the book is never under 46rem,
+so the fonts landing move nothing). Page 1 picks its arrangement from its own width: from 432px
 of page the caption over the slice in a column, four notes two to a row beside
 it and the fifth under it; narrower, the slice small beside its caption and
 the notes two to a row under; no strings (round 33's needed the room). The
 contents runs in two columns from 24rem of text box, each line the role (the
 place read aloud only); on a page narrower than 28rem (a phone, the spread at
-768) it runs on to a second page, "Contents, continued" (`contents-more`, a
-slot the book shows only then, so the page count there is one more and a
-fragment still opens at its page; with JavaScript off the contents is one
-page). The tabs' counts drop out before the row wraps. A leaf in perspective looks taller the further
+768) it runs on to a second page, "Contents, continued" (`contents-more`, a slot the book shows only then, under reduced motion too since round 42, so
+the page count there is one more and a fragment still opens at its page; with
+JavaScript off the contents is one page; the book settling shorter as it does
+keeps a reader already below it in place, `keepBelow`). The tabs' counts drop out before the row wraps. A leaf in perspective looks taller the further
 it is from the eye's line, and these pages are tall, so while a spread's leaf
 turns the track's own `perspective` and `perspective-origin` follow the reader
 (`camera`): the eye stands on the book's top or foot when only that edge is on
@@ -292,7 +292,7 @@ columns from 640, and under 20rem of rail one ticket a row; "What I built."
 heads the case studies under it. Thien, on text cards first drawn for
 it, "I want to show case instead of bunch of text… Nobody is read it". Each
 `featured` project with a `showcase` is one sheet of computation paper (`bg-surface`,
-a binder clip, the pad's title block from its oak tag): a drawing computed from its
+a binder clip, the pad's title block from its oak tag): its title and its one number first (round 42), then a drawing computed from its
 own numbers (`src/sections/Work/Exhibit.tsx`: four strategies into a verdict, a
 race to scale, rings walked breadth-first, paper into versions, and the Diary's
 own bars and marks via `DiaryFigure`), one number in `--accent`, one line; the
@@ -318,7 +318,11 @@ only, plain `<a>`s. No section ids on a `/work` page) and Contact
 (`#contact`, round 21's postcard: my business card beside a postcard whose
 address side is the lead form, always visible, and the chat at `#ask`. From
 1280 it is one desk (round 28): the card clipped over the postcard's corner and
-the chat a notepad sheet lying across the foot of both, the bánh tét beside it;
+the chat a notepad sheet down the right side, the bánh tét at the postcard's
+foot and, on the ground under it, the sea at Kiên Giang (round 42: `sea-day` /
+`sea-night`, a fishing boat with painted eyes, its lamps lit at night; the
+caption's `xl:pb-[265px]` keeps the drawing's room. The hero's paddy was tried
+there and turned down: every scene appears once on the site);
 below 1280 the chat is a strip under everything. The chat's sheet lays itself
 out by its own width (`@container/ask`). Where the postcard stacks, the address
 side comes first and the picture is a band under the form. By day the lanterns

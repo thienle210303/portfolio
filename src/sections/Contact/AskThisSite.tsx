@@ -756,6 +756,11 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
   /** The idle notepad's height, taken as the first question is asked: where
    *  the window's unfolding starts from (`ask-unfold`, globals.css). */
   const [unfoldFrom, setUnfoldFrom] = useState<number | null>(null);
+  /** The whole sheet's height then, held while the window unfolds
+   *  (`ask-hold`): the suggestion asked leaves at once, and a page briefly
+   *  shorter pulls a reader near its end up with it. */
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const [holdAt, setHoldAt] = useState<number | null>(null);
 
   // Mirror every thread change into module scope, so the next mount starts
   // from where this one left off. Deliberately an effect rather than a write
@@ -830,6 +835,7 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
     clearThreadCache();
     setTurns([]);
     setUnfoldFrom(null);
+    setHoldAt(null);
     // Nothing was persisted to begin with, so "clear" is just resetting this
     // component's own state — but focus still needs somewhere sensible to
     // land, and the question field is exactly where a visitor who just
@@ -909,7 +915,10 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
 
     setQuery("");
     // The first question opens the notepad: remember how tall it was idle.
-    if (turns.length === 0) setUnfoldFrom(logRef.current?.offsetHeight ?? null);
+    if (turns.length === 0) {
+      setUnfoldFrom(logRef.current?.offsetHeight ?? null);
+      setHoldAt(sheetRef.current?.offsetHeight ?? null);
+    }
 
     const id = nextCachedTurnId();
 
@@ -956,7 +965,13 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
     // The sheet is `ask-sheet.tsx`'s, the same boxes `AskLoader` holds this
     // place with, so the chat landing does not move the page. `data-ask-chat`
     // is what the e2e suite measures against that placeholder.
-    <div data-ask-chat="" className={SHEET}>
+    <div
+      ref={sheetRef}
+      data-ask-chat=""
+      data-held={holdAt !== null ? "" : undefined}
+      style={holdAt !== null ? ({ "--ask-held": `${holdAt}px` } as CSSProperties) : undefined}
+      className={SHEET}
+    >
       {awake && answered ? <PadCats found={found === true} moonAway={errand !== null} /> : null}
       {errand ? <Errand run={errand} onEnd={() => setErrand(null)} /> : null}
       <div className={THREAD_SIDE}>

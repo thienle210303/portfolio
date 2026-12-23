@@ -272,6 +272,49 @@ export function DiaryBook({
     return w > 0 && w < 28 * parseFloat(getComputedStyle(document.documentElement).fontSize);
   };
 
+  /** The book is about to change height: call the result once it has. A
+   *  reader already past it (a link to `/#contact` on a phone) keeps what
+   *  they are reading where it was. */
+  const keepBelow = () => {
+    const before = frameRef.current?.getBoundingClientRect();
+    return () => {
+      const after = frameRef.current?.getBoundingClientRect();
+      if (!before || !after || before.top >= 0 || before.bottom > window.innerHeight / 4) return;
+      const moved = after.bottom - before.bottom;
+      if (Math.abs(moved) >= 1) window.scrollBy({ top: moved, behavior: "instant" });
+    };
+  };
+
+  /** Taken before the book wakes (its page count appears, its pages bind),
+   *  and called once it has its height. */
+  const waking = useRef<(() => void) | null>(null);
+  const takeSettle = () => {
+    const settle = waking.current ?? keepBelow();
+    waking.current = null;
+    return settle;
+  };
+
+  /** The track's contents splits on a narrow page too, or its one long page
+   *  makes the whole book half blank. The page on show stays on show. */
+  const splitFrom = useRef<{ slot: HTMLElement | undefined; settle: () => void } | null>(null);
+  const splitTrack = () => {
+    const track = trackRef.current;
+    const want = splitWanted();
+    if (!track || want === splitRef.current) return;
+    const near = leaves().toSorted((a, b) => Math.abs(a.offsetLeft - track.scrollLeft) - Math.abs(b.offsetLeft - track.scrollLeft))[0];
+    splitFrom.current = { slot: near, settle: takeSettle() };
+    splitRef.current = want;
+    setSplit(want);
+  };
+  useLayoutEffect(() => {
+    const from = splitFrom.current;
+    const track = trackRef.current;
+    splitFrom.current = null;
+    if (!from || !track || modeRef.current === "leaf") return;
+    track.scrollTo?.({ left: from.slot?.offsetLeft ?? 0, behavior: "instant" });
+    from.settle();
+  }, [split]);
+
   /** Show these slots and hide the rest until found; `busy` ones are inert.
    *  `null` shows every page (the track). */
   const show = (on: ReadonlySet<HTMLElement> | null, busy?: ReadonlySet<HTMLElement>) => {
@@ -317,6 +360,7 @@ export function DiaryBook({
     // and Safari clamps the window's scroll to it then (found when round 32
     // added WebKit: a cold load of /#ask landed 445px short). Put the reader back where they were.
     const y = window.scrollY;
+    const settle = takeSettle();
     track.style.setProperty("--page-h", "0px");
     const hidden = Array.from(track.querySelectorAll<HTMLElement>(":scope > .diary-slot[hidden]"));
     for (const slot of hidden) slot.removeAttribute("hidden");
@@ -331,6 +375,7 @@ export function DiaryBook({
     track.style.setProperty("--room", `${room}px`);
     track.scrollTo?.(0, 0);
     if (window.scrollY !== y) window.scrollTo({ top: y, behavior: "instant" });
+    settle();
   };
 
   /* ---------------------------------------------------------------- */
@@ -746,9 +791,9 @@ export function DiaryBook({
   };
 
   // The latest of these for listeners added once.
-  const api = useRef({ go, turn, finish, rebind, measure, rest });
+  const api = useRef({ go, turn, finish, rebind, measure, rest, splitTrack });
   useLayoutEffect(() => {
-    api.current = { go, turn, finish, rebind, measure, rest };
+    api.current = { go, turn, finish, rebind, measure, rest, splitTrack };
   });
 
   /* ---------------------------------------------------------------- */
@@ -793,12 +838,16 @@ export function DiaryBook({
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => readRef.current());
     };
+    const onResize = () => {
+      if (modeRef.current === "track") api.current.splitTrack();
+      onScroll();
+    };
     track.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    window.addEventListener("resize", onResize);
     readRef.current();
     return () => {
       track.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -808,6 +857,7 @@ export function DiaryBook({
   /* ---------------------------------------------------------------- */
 
   useLayoutEffect(() => {
+    waking.current = keepBelow();
     frameRef.current?.setAttribute("data-live", "");
     const reduce = window.matchMedia?.(REDUCED_MOTION);
     const wide = window.matchMedia?.(SPREAD);
@@ -857,6 +907,7 @@ export function DiaryBook({
         spreadRef.current = nextSpread;
         setSpread(nextSpread);
         setMode("track");
+        splitTrack();
       } else {
         // A spread becoming one page (or back) mid-turn: land it first.
         if (nextSpread !== spreadRef.current) api.current.finish();
@@ -913,6 +964,7 @@ export function DiaryBook({
   // pages change shape (a spread, a tab).
   useLayoutEffect(() => {
     if (mode === "leaf") measure();
+    else if (mode === "track" && waking.current) takeSettle()();
   }, [mode, spread, bound, split]);
 
   // A new width re-flows every page: measure them again.

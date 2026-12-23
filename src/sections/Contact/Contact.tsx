@@ -27,7 +27,8 @@ import Postcard from "./Postcard";
  *    so it stands picture over address with a full-width form.
  *  - from 1280 (round 28): one desk. The postcard left; my card clipped to
  *    its top right corner, 40px over it; under both, the chat as a notepad
- *    sheet lying across the desk from the right, the Tết beside it. Below
+ *    sheet down the desk's right side, the Tết at the postcard's foot and
+ *    the sea at home on the ground under it (round 42). Below
  *    1280 the chat is a strip under everything.
  *
  * The postcard comes first in the DOM and on the page, at every width, so the
@@ -80,6 +81,23 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
         </div>
         <div className="night-only h-full">
           <Drawing name="lanterns-night" className="contact-lanterns h-full w-full" />
+        </div>
+      </div>
+
+      {/* From 1280 the notepad runs on past the postcard; beside it, on the
+          ground the page ends on, the sea at Kiên Giang (round 42): the boat
+          is home by day, its lamps lit at night. The notepad covers its right
+          end and both ends fade. */}
+      <div
+        aria-hidden="true"
+        data-scenery="contact-sea"
+        className="pointer-events-none absolute bottom-0 left-[max(0px,calc(50%-700px))] -z-10 hidden aspect-[860/262] w-[930px] [mask-image:linear-gradient(to_right,transparent,black_60px,black_calc(100%-60px),transparent)] xl:block"
+      >
+        <div className="day-only h-full">
+          <Drawing name="sea-day" className="h-full w-full" />
+        </div>
+        <div className="night-only h-full">
+          <Drawing name="sea-night" className="h-full w-full" />
         </div>
       </div>
 
@@ -143,7 +161,10 @@ export default function Contact({ emailDeliveryConfigured, askLiveModeConfigured
           <div className="@container/card relative z-10 min-w-0 pt-6 [grid-area:card] lg:pt-5 xl:-ml-10">
             <BusinessCard bookingUrl={bookingUrl} />
           </div>
-          <div className="flex items-center justify-end gap-3 pr-1 [grid-area:tet] xl:self-start xl:justify-self-start xl:pt-4 xl:pl-6">
+          {/* The room under it is the sea's: a postcard grown by errors or a
+              long note makes the section taller, never this caption land on
+              the drawing. */}
+          <div className="flex items-center justify-end gap-3 pr-1 [grid-area:tet] xl:self-start xl:justify-self-start xl:pt-4 xl:pb-[265px] xl:pl-6">
             <p className="font-serif text-[14px] text-fg-muted italic">{contactCopy.tet}</p>
             <Drawing name="banh-tet" className="h-[34px] w-[115px] shrink-0" />
           </div>

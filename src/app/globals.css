@@ -3722,6 +3722,17 @@ html:not([data-motion]) [data-ask-shell] {
       height: var(--ask-from, var(--ask-window));
     }
   }
+  /* The sheet is never shorter than it was idle while its window unfolds. */
+  [data-ask-chat][data-held] {
+    align-content: start;
+    animation: ask-hold var(--dur-reveal);
+  }
+  @keyframes ask-hold {
+    from,
+    to {
+      min-height: var(--ask-held);
+    }
+  }
 
   /* Paper lands: the slip slides in from the compose side and settles, the
      clippings drop and straighten one after another, the code view turns
@@ -5116,6 +5127,14 @@ html[data-errand] [data-companion] {
       linear-gradient(var(--from-spine), rgb(30 40 35 / var(--dim, 0)), rgb(30 40 35 / 0) 75%);
   }
 
+  /* The board's book stands in the window whole, so the tallest page growing
+     or losing a line as the fonts land would show: its height is a floor. */
+  @media (width >= 90rem) {
+    .diary-slot {
+      min-height: 46rem;
+    }
+  }
+
   /* One page (below 48rem): every page is the tallest one's height, like the
      spread (round 38, Thien: "the books is changing size when I paginating").
      Round 25 made a page as tall as what was on it, and the book jumped 464 →
@@ -6000,7 +6019,11 @@ li + li > * > .card-label {
       flex: 1;
     }
     .work-sheets .work-body:not(.work-self-body) {
-      grid-template-rows: auto auto auto auto 1fr;
+      grid-template-rows: auto auto 1fr auto auto;
+    }
+    /* The shorter sheet's spare room goes round its drawing. */
+    .work-sheets .work-body:not(.work-self-body) > .work-draw {
+      align-content: center;
     }
     .work-sheets .work-body > .work-more {
       align-self: end;
@@ -7184,6 +7207,12 @@ li + li > * > .card-label {
     letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     color: var(--fg-muted);
+  }
+  /* Two tickets to a phone's rail: the number and the date need the gap more. */
+  @media (width < 40rem) {
+    .now-ticket-no {
+      letter-spacing: 0.02em;
+    }
   }
   .now-ticket-stamp {
     align-self: flex-start;

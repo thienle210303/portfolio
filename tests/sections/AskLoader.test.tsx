@@ -267,7 +267,7 @@ describe("AskPlaceholder, the idle notepad that holds the chat's place", () => {
   it("keeps the chat's root on the shared sheet, free of a min-h utility", () => {
     const source = readFileSync("src/sections/Contact/AskThisSite.tsx", "utf8");
     expect(source, "the chat's root lost its data-ask-chat attribute").toMatch(
-      /<div data-ask-chat="" className=\{SHEET\}>/,
+      /<div\s[^<]*data-ask-chat=""[^<]*className=\{SHEET\}\s*>/,
     );
     expect(SHEET).not.toMatch(/min-h-/);
   });

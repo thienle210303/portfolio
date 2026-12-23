@@ -58,6 +58,8 @@ const VIEWBOXES: Record<string, string> = {
   bia: "-42 -76 84 82",
   "banh-tet": "-72 -24 164 48",
   "paper-clip": "0 0 34 86",
+  "sea-day": "0 0 860 262",
+  "sea-night": "0 0 860 262",
   "stamp-wear": "0 0 200 124",
   // Journey
   oak: "0 120 1440 780",

@@ -715,6 +715,21 @@ test.describe("the Diary", () => {
     expect(posed, "every pose put back").toEqual([]);
   });
 
+  test("a link past the book lands on its section, though the book above settles shorter", async ({ page }) => {
+    // A phone's page: the contents splits there, and the book settles 400px shorter.
+    await page.setViewportSize(PHONE);
+    for (const reducedMotion of ["no-preference", "reduce"] as const) {
+      await page.emulateMedia({ reducedMotion });
+      await page.goto("/");
+      await page.goto("/#contact");
+      await page.reload();
+      await expect(page.locator("#record [data-diary-page]")).toContainText("of 19");
+      await expect
+        .poll(() => page.locator("#contact").evaluate((el) => Math.round(el.getBoundingClientRect().top)), { message: reducedMotion })
+        .toBeGreaterThanOrEqual(0);
+    }
+  });
+
   test("a trackpad's sideways swipe turns the leaf: a short one falls back, a long one turns", async ({ page }) => {
     for (const size of [WIDE, PHONE]) {
       await page.setViewportSize(size);

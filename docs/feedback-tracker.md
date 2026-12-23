@@ -2586,3 +2586,22 @@ Thien: "continue polish make UI more better". The Diary's pages, the certificate
 | Round 41, `/` (polish) | 217.7 KB | 217.7 KB | 42.1 KB | 114.7 KB | 0 | 2493 |
 
 JS at load on `/` is unchanged from round 40's row. 0 skipped responses.
+
+## Round 42: polish, whole sections at full size (2026-12-22)
+
+Thien: "keep looping polish this UI … this need to be the best unique and good looking". Every section looked at whole, desktop and phone, day and night.
+
+- **Links to Contact on a phone** landed about 320px past the heading, since round 38: the book above settles 400px shorter as its contents splits. A reader already past the book now keeps their place (`keepBelow`, `DiaryBook.tsx`; a new test in `record.spec.ts`).
+- **The Diary under reduced motion, on a phone**: the contents never split, so every page was 1,326px, half of it blank. It splits there too: 913px.
+- **The Diary's first page**: the fifth note stood alone with the drink under it. The drink sits beside it now, and the book is shorter at most widths (at 1440, 772 to 736px). At 768 the notes are two to a row (1,032 to 965px).
+- **Work's sheets**: the number comes right under the title, as on the case pages, then the drawing that explains it.
+- **Phone**: a ticket's number and date stand apart; "2nd Place" sits over "Code to Give Hackathon" instead of splitting it.
+- **Safari's page jump when asking the chat, fixed at its cause** (round 41's `preventScroll` was only part of it): the suggestion asked left at once while the window took 200ms to unfold, so the page was up to 172px shorter for a moment and Safari pulled a reader near the end up with it. The sheet keeps its idle height while it unfolds (`ask-hold`). Asking fast at the page's foot: moved in 215 of 216 tries before, 0 of 184 after.
+- **Bé Nhi's "Hả?"** was wiped when the theme turned just before she was first seen: her first look reset her face (10 of 40 runs of "the theme turning is a double take", long there). A first look no longer interrupts a startle.
+- **Contact's empty corner from 1280**: the sea at Kiên Giang, new drawings (`sea-day`, `sea-night`, about 9 KB each compressed, one fetched per theme, none below 1280). v1 reused the hero's paddy and was turned down ("Don't want to repeat 2 things in the same portfolio!"); v2 drew three new scenes from Việt Nam (`design/round-42-contact/v2`) and Thien picked the sea. The Tết caption keeps the drawing's room under it, so errors or a long note make the section taller instead of putting words on it.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 42, `/` (polish, the sea) | 218.0 KB | 218.0 KB | 42.2 KB | 114.7 KB | 0 | 2504 |
+
+0 skipped responses.

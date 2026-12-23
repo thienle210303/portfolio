@@ -138,9 +138,8 @@ export default function RecordPressed() {
                 key={entry.id}
                 className={cn(
                   "record-card relative min-w-0 rotate-(--rot)",
-                  // Two to a row: the odd one out sits in the middle (from 432px
-                  // of page it falls under the slice, in the first column).
-                  "@min-[17rem]:@max-[27rem]:odd:last:col-span-2 @min-[17rem]:@max-[27rem]:odd:last:w-[calc(50%-0.375rem)] @min-[17rem]:@max-[27rem]:odd:last:justify-self-center",
+                  // Two to a row: the odd one out sits at the left, and the desk's
+                  // drink beside it (SummaryPage).
                   // One to a row: stepped left and right, like notes taped in by hand.
                   "@max-[17rem]:w-[82%] @max-[17rem]:even:justify-self-end",
                 )}
@@ -156,7 +155,7 @@ export default function RecordPressed() {
                   ) : (
                     <span className="record-corners" aria-hidden="true" />
                   )}
-                  <span data-kind={entry.type} className="record-note block bg-surface px-3 pt-3.5 pb-3 sm:px-3.5">
+                  <span data-kind={entry.type} className="record-note block bg-surface px-3 pt-3.5 pb-3 lg:px-3.5">
                     <span className="flex flex-wrap items-center justify-between gap-x-2 font-mono text-[length:var(--step--2)] text-fg-muted">
                       <span className="inline-flex items-center gap-1.5">
                         <KindDot kind={entry.type} />

@@ -145,7 +145,7 @@ export default function Certificates() {
                     {p.place}
                   </span>
                 ) : null}
-                {p.who}
+                <span className="inline-block">{p.who}</span>
               </span>
               <span className="mt-0.5 block font-mono text-[length:var(--step--1)] leading-snug text-balance text-fg-muted">{p.what}</span>
               {p.when ? <span className="block font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{p.when}</span> : null}

@@ -70,6 +70,8 @@ export const ART_DRAWINGS = [
   "bia",
   "banh-tet",
   "paper-clip",
+  "sea-day",
+  "sea-night",
   // Record
   "pressed-lotus",
 ] as const;

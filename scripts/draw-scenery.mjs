@@ -1118,6 +1118,102 @@ function stampWear() {
   return `<path fill="${K}" fill-rule="evenodd" d="${d}"/>`;
 }
 
+// The sea at home (round 42): Kiên Giang's coast at Contact's foot from 1280. A
+// wooden fishing boat with the painted eyes that find its way home, a woven
+// basket boat and coconuts on the sand; at night its lamps are lit and the squid
+// boats' stand on the horizon. The board is design/round-42-contact/v2, option A.
+const SEA = { W: 860, H: 262 };
+const SEA_COLS = {
+  day: { ink: "#2E3833", soft: "#7D9088", far: "#A9BDB2", water: "#7FA3A0", hull: "#5E9AA0", hull2: "#457D85", wood: "#A07A52", wood2: "#7A5A3C", paper: "#FBF9F2", cream: "#EFE8D6", leaf: "#5E8A4A", leaf2: "#46683A", gold: "#E1A93A", sand: "#DDD3B8", dark: "#2E3833", lit: "#CFDCD6" },
+  night: { ink: "#B9C6BC", soft: "#6F8A80", far: "#2C4744", water: "#4E7470", hull: "#2F5E63", hull2: "#234A50", wood: "#6B5138", wood2: "#4E3B2A", paper: "#D9CFB8", cream: "#EFE6D0", leaf: "#5E8A62", leaf2: "#3E6448", gold: "#E8B04A", sand: "#3A3F36", dark: "#16211F", lit: "#FFD27A" },
+};
+const seaPath = (d, attrs = "") => `<path d="${d}" ${attrs}/>`;
+const seaLine = (c, w, body, attrs = "") => `<g fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${attrs}>${body}</g>`;
+function seaIsland(x, w, h, y, c, seed) {
+  const r = rng(seed), n = Math.round(w / 9), at = (i) => y - Math.sin(Math.PI * Math.pow(i / n, 0.85)) * h;
+  let d = `M${x} ${y}`;
+  for (let i = 1; i <= n; i++) d += `q${f(w / n / 2)} ${f((at(i) - at(i - 1)) / 2 - 3 - r() * 4)} ${f(w / n)} ${f(at(i) - at(i - 1))}`;
+  return seaPath(d + "Z", `fill="${c}"`);
+}
+function seaRipples(y0, y1, c, seed) {
+  const r = rng(seed); let d = "";
+  for (let y = y0; y < y1; y += 5 + (y - y0) * 0.07) {
+    const k = (y - y0) / (y1 - y0);
+    for (let x = r() * 60; x < SEA.W; x += 40 + r() * (70 + 60 * k)) {
+      const l = 8 + r() * (14 + 26 * k), a = 0.6 + 1.4 * k;
+      d += `M${f(x)} ${f(y + r() * 3)}q${f(l / 4)} ${f(-a)} ${f(l / 2)} 0t${f(l / 2)} 0`;
+    }
+  }
+  return seaLine(c, 1.1, seaPath(d));
+}
+/** A coconut palm: a leaning ringed trunk, drooping fronds with leaflets, nuts. */
+function coconut(x, y, tx, ty, s, c, seed) {
+  const r = rng(seed), cx = x + (tx - x) * 0.15, cy = (y + ty) / 2;
+  const at = (t) => [(1 - t) ** 2 * x + 2 * t * (1 - t) * cx + t * t * tx, (1 - t) ** 2 * y + 2 * t * (1 - t) * cy + t * t * ty];
+  let L = "", R = ""; const rings = [];
+  for (let i = 0; i <= 20; i++) { const t = i / 20, [a, b] = at(t), w = (5.2 - 2.8 * t + (i === 0 ? 2.5 : 0)) * s; L += `${i ? "L" : "M"}${f(a - w)} ${f(b)}`; R = `L${f(a + w)} ${f(b)}` + R; if (i && i < 20) rings.push(`M${f(a - w)} ${f(b)}q${f(w)} ${f(1.8 * s)} ${f(2 * w)} ${f(-0.8 * s)}`); }
+  let out = seaPath(L + R + "Z", `fill="${c.wood}" stroke="${c.ink}" stroke-width="1"`) + seaLine(c.wood2, 0.9, seaPath(rings.join("")));
+  let far = "", near = "";
+  [[-168, 62], [-142, 58], [-112, 46], [-72, 44], [-40, 56], [-12, 64], [18, 56], [162, 54], [196, 50]].forEach(([a, len], i) => {
+    const l = len * s, ra = (a * Math.PI) / 180, ex = tx + Math.cos(ra) * l, ey = ty + Math.sin(ra) * l * 0.62 + l * 0.42, qx = tx + Math.cos(ra) * l * 0.55, qy = ty + Math.sin(ra) * l * 0.75 - l * 0.12;
+    let d = `M${f(tx)} ${f(ty)}Q${f(qx)} ${f(qy)} ${f(ex)} ${f(ey)}`, leaflets = "";
+    for (let k = 2; k <= 15; k++) { const t = k / 15, px = (1 - t) ** 2 * tx + 2 * t * (1 - t) * qx + t * t * ex, py = (1 - t) ** 2 * ty + 2 * t * (1 - t) * qy + t * t * ey, g = (15 - 7 * Math.abs(t - 0.45) * 2) * s * (0.85 + r() * 0.3), dir = Math.sign(Math.cos(ra)) || 1; leaflets += `M${f(px)} ${f(py)}q${f(dir * 2 * s)} ${f(g * 0.5)} ${f(dir * 5 * s)} ${f(g)}M${f(px)} ${f(py)}q${f(dir * 4 * s)} ${f(-g * 0.15)} ${f(dir * 9 * s)} ${f(g * 0.32)}`; }
+    if (i % 2) near += d + leaflets; else far += d + leaflets;
+  });
+  out += seaLine(c.leaf2, 1.7 * s, seaPath(far)) + seaLine(c.leaf, 1.7 * s, seaPath(near));
+  [[-5, 5], [4, 7], [0, 10], [8, 3]].forEach(([a, b]) => (out += `<circle cx="${f(tx + a * s)}" cy="${f(ty + b * s)}" r="${f(4 * s)}" fill="${c.wood}" stroke="${c.ink}" stroke-width=".8"/>`));
+  return out;
+}
+function sea(night) {
+  const c = SEA_COLS[night ? "night" : "day"], r = rng(77);
+  let o = "";
+  o += seaIsland(150, 150, 26, 92, c.far, 5) + seaIsland(262, 90, 14, 92, c.far, 9) + seaIsland(610, 190, 34, 92, c.far, 21) + seaIsland(770, 90, 17, 92, c.far, 31);
+  o += seaLine(c.soft, 1, seaPath(`M0 92H${SEA.W}`));
+  // Far boats on the horizon: by night a lamp each, on its own reflection.
+  [[232, 0.8], [284, 1], [690, 0.75], [742, 1]].forEach(([x, s]) => {
+    if (night) o += `<circle cx="${x}" cy="86" r="${26 * s}" fill="url(#g)"/>`;
+    o += `<g transform="translate(${x} 93) scale(${s})">${seaPath("M-13 -4q13 4 24 -2l5 -4q-1 8 -6 10h-20Z", `fill="${night ? c.dark : c.hull2}"`)}${seaLine(c.ink, 1, seaPath("M-5 -4v-6h8v6M-1 -10v-7"))}</g>`;
+    if (night) o += `<circle cx="${x - 1}" cy="84" r="1.8" fill="${c.lit}"/>` + seaLine(c.lit, 1.2, seaPath(`M${x - 5} 99h9M${x - 3} 104h7M${x - 6} 110h8M${x - 2} 117h5`), `opacity=".7"`);
+  });
+  o += seaRipples(100, 205, c.water, 11);
+  // The boat, at anchor. Waterline 178.
+  const hull = "M306 130C305 150 312 168 322 180H590C612 166 634 132 648 90C622 118 590 128 540 133C470 140 380 138 306 130Z";
+  if (night) o += `<ellipse cx="455" cy="112" rx="190" ry="96" fill="url(#g)"/>`;
+  // House, aft: posts, windows, a tin roof; then mast, boom and the net drying.
+  o += seaPath("M330 134V92H420V137Z", `fill="${c.cream}" stroke="${c.ink}" stroke-width="1.3"`);
+  o += [338, 366, 394].map((x) => `<rect x="${x}" y="100" width="19" height="15" rx="1" fill="${night ? c.lit : c.hull2}" stroke="${c.ink}" stroke-width="1"/>`).join("");
+  o += seaLine(c.ink, 0.8, seaPath("M330 122H420M347.5 100v15M375.5 100v15M403.5 100v15"));
+  o += seaPath("M320 92L326 82H426L434 92Z", `fill="${c.hull2}" stroke="${c.ink}" stroke-width="1.2"`) + seaLine(c.ink, 0.7, seaPath(Array.from({ length: 13 }, (_, i) => `M${332 + i * 7.4} 83v8`).join("")), `opacity=".6"`);
+  o += seaLine(c.ink, 1, seaPath("M344 82v-10h46v10M344 77h46")) + `<ellipse cx="367" cy="78" rx="12" ry="4.5" fill="${c.paper}" stroke="${c.ink}"/>`;
+  o += seaLine(c.wood2, 3, seaPath("M470 136V26")) + seaLine(c.wood2, 2.2, seaPath("M470 60L566 34M470 60L400 44"));
+  o += seaLine(c.ink, 0.8, seaPath("M470 28L646 92M470 28L324 84M566 34L470 28M400 44L470 28M566 34L560 131"));
+  let net = ""; for (let i = 0; i <= 11; i++) { const x = 482 + i * 7, t = 57 - (x - 470) * 0.27; net += `M${x} ${f(t)}Q${f(x + 5)} ${f((t + 128) / 2)} ${f(x - 6 + i * 1.6)} ${f(126 - Math.sin((i / 11) * Math.PI) * 14)}`; if (i < 11) net += `M${x} ${f(t)}Q${f(x - 4)} ${f((t + 128) / 2)} ${f(x + 4 + i * 1.6)} ${f(126 - Math.sin(((i + 1) / 11) * Math.PI) * 14)}`; }
+  for (let k = 1; k < 7; k++) net += `M${483 + k * 0.8} ${f(54 + k * 10.5)}q38 ${f(-6 + k * 1.5)} ${f(77 - k * 0.6)} ${f(-20 + k * 2.3)}`;
+  o += seaLine(c.soft, 0.75, seaPath(net));
+  o += [488, 502, 517, 533, 549].map((x, i) => `<circle cx="${x}" cy="${[121, 114, 111, 113, 121][i]}" r="2.7" fill="${c.gold}" stroke="${c.ink}" stroke-width=".7"/>`).join("");
+  // Lamps on the forestay and the boom: unlit glass by day.
+  for (let i = 1; i <= 6; i++) { const x = 470 + i * 24, y = 28 + ((x - 470) * 64) / 176 + 5; if (night) o += `<circle cx="${f(x)}" cy="${f(y)}" r="15" fill="url(#g)"/>`; o += `<circle cx="${f(x)}" cy="${f(y)}" r="2.9" fill="${night ? c.lit : c.paper}" stroke="${night ? c.gold : c.ink}" stroke-width=".9"/>`; }
+  o += seaPath(hull, `fill="${c.hull}" stroke="${c.ink}" stroke-width="1.6" stroke-linejoin="round"`);
+  o += seaPath("M309 150C313 164 317 173 322 180H590C599 173 608 162 617 149C560 158 390 160 309 150Z", `fill="${c.wood}"`);
+  o += seaLine(c.ink, 0.8, seaPath("M307 139C390 148 480 148 545 142C590 137 622 124 641 105M309 150C390 160 560 158 617 149M313 161C400 169 540 168 608 160M317 171C400 177 540 176 600 171"), `opacity=".7"`);
+  o += seaLine(c.cream, 2.4, seaPath("M307 134.500C390 143 480 143 545 137C590 132 622 118 643 100"));
+  // The eye every southern boat is painted with, so it finds its way home.
+  o += `<g transform="translate(598 143) rotate(-24)"><ellipse rx="13" ry="7.5" fill="${c.paper}" stroke="${c.dark}" stroke-width="1.5"/><circle cx="2" r="4.6" fill="${c.dark}"/><circle cx="3.5" cy="-1.5" r="1.3" fill="${c.paper}"/></g>`;
+  o += [440, 453].map((x) => seaPath(`M${x - 6} 126h12l-1.5 11h-9Z`, `fill="${c.gold}" stroke="${c.ink}" stroke-width=".9"`)).join("");
+  o += seaLine(c.ink, 1, seaPath("M640 104Q668 150 690 176"));
+  o += seaLine(c.water, 1.4, seaPath("M300 183q14 -3 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0M330 190q12 -2 24 0t24 0M420 191q12 -2 24 0t24 0M520 189q12 -2 24 0t24 0"));
+  if (night) o += seaLine(c.lit, 1.5, seaPath("M500 188h16M540 192h20M480 197h22M524 200h14M566 186h12M508 206h18"), `opacity=".55"`);
+  // The sand, a coconut, and the woven basket boat with its paddle.
+  o += seaPath(`M0 206C90 196 190 200 300 212C450 226 640 214 ${SEA.W} 222V${SEA.H}H0Z`, `fill="${c.sand}"`) + seaLine(c.soft, 1.1, seaPath(`M0 206C90 196 190 200 300 212C450 226 640 214 ${SEA.W} 222M40 201q60 -5 120 0M330 219q80 7 170 3`));
+  let dots = ""; for (let i = 0; i < 90; i++) dots += `M${f(r() * SEA.W)} ${f(226 + r() * 20)}h.1`; o += seaLine(c.soft, 1.3, seaPath(dots));
+  o += coconut(70, 226, 128, 62, 1, c, 3) + coconut(44, 230, 26, 104, 0.8, c, 8);
+  o += seaLine(c.leaf2, 1.4, seaPath("M58 230q-6 -8 -14 -10M62 230q-1 -10 -6 -15M80 229q2 -9 8 -13M84 230q6 -7 14 -8"));
+  const basket = "M176 208C178 232 200 242 226 242S274 232 276 208Z";
+  o += `<g transform="rotate(-5 226 225)">` + seaPath(basket, `fill="${c.wood}" stroke="${c.ink}" stroke-width="1.4"`) + `<clipPath id="b">${seaPath(basket)}</clipPath><g clip-path="url(#b)">` + seaLine(c.wood2, 0.9, seaPath(Array.from({ length: 22 }, (_, i) => `M${150 + i * 7} 244l22 -40M${160 + i * 7} 204l22 40`).join(""))) + `</g>` + `<ellipse cx="226" cy="208" rx="51" ry="8.5" fill="${c.wood2}" stroke="${c.ink}" stroke-width="1.4"/><ellipse cx="226" cy="208" rx="46" ry="6" fill="${night ? c.dark : "#5F4630"}"/>` + seaLine(c.gold, 1.6, seaPath("M176 208q50 17 100 0")) + `</g>`;
+  o += seaLine(c.wood2, 3, seaPath("M196 214L268 190")) + seaPath("M264 186l20 -7q5 3 2 8l-19 7Z", `fill="${c.wood}" stroke="${c.ink}" stroke-width="1"`);
+  return `<defs><radialGradient id="g"><stop offset="0" stop-color="${c.gold}" stop-opacity="0.75"/><stop offset="0.35" stop-color="${c.gold}" stop-opacity="0.22"/><stop offset="1" stop-color="${c.gold}" stop-opacity="0"/></radialGradient></defs>${o}`;
+}
+
 /** Contact's files. Their names are listed in tests/lib/scenery.test.ts. */
 function contactDrawings() {
   return {
@@ -1131,6 +1227,8 @@ function contactDrawings() {
     bia: svg("-42 -76 84 82", bia),
     "banh-tet": svg("-72 -24 164 48", banhTet),
     "paper-clip": svg("0 0 34 86", paperClip),
+    "sea-day": svg(`0 0 ${SEA.W} ${SEA.H}`, sea(false)),
+    "sea-night": svg(`0 0 ${SEA.W} ${SEA.H}`, sea(true)),
     // `none`: the page stretches it over the stamp's box, whatever its shape, so
     // the sheet must reach every edge instead of being letterboxed.
     "stamp-wear": svg(`0 0 ${STAMP_WEAR_BOX[0]} ${STAMP_WEAR_BOX[1]}`, stampWear()).replace("<svg ", `<svg preserveAspectRatio="none" `),

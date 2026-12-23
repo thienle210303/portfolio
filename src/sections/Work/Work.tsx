@@ -92,17 +92,18 @@ function WorkSheet({
             {project.title}
           </a>
         </h3>
+        {/* The number first, as on the case's own page: the drawing explains it. */}
+        <p className="work-big">
+          {/* What Moon rings when an answer quotes it (round 39, Errand.tsx). */}
+          <span data-sheet-figure="">{showcase.big}</span>
+          {showcase.small ? <small> {showcase.small}</small> : null}
+        </p>
         <div aria-hidden="true" className="work-draw">
           {showcase.drawing ? <ShowDrawing drawing={showcase.drawing} /> : null}
           {figures.map((figure) => (
             <ShowFigureView key={figure.caption} figure={figure} />
           ))}
         </div>
-        <p className="work-big">
-          {/* What Moon rings when an answer quotes it (round 39, Errand.tsx). */}
-          <span data-sheet-figure="">{showcase.big}</span>
-          {showcase.small ? <small> {showcase.small}</small> : null}
-        </p>
         <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{showcase.caption}</p>
         <span aria-hidden="true" className="work-more">
           {work.more} <span>→</span>
