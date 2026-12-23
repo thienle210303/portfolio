@@ -2656,3 +2656,10 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 | Round 45, `/` (states) | 216.5 KB | 216.5 KB | 42.5 KB | 114.7 KB | 0 | 2583 |
 
 0 skipped responses.
+
+## Round 46: a sentence on each ticket (2026-12-23)
+
+"Good to have 1 quick description sentence" (Work's tickets, "On the pass now.").
+
+- Each ticket's two or three words are now one sentence, `about`, 14 words at most (`tests/lib/now.test.ts`). The facts come from the DoorDash and Wordification entries and from the three projects' own live pages.
+- The chat keeps the short `line`.

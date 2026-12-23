@@ -352,7 +352,8 @@ export const work = {
 
 /** What I am doing now: the line items on the hero's receipt, "2025 – now"
  *  (round 30; round 27 had them in a crate on the oak, round 26 on a shoot).
- *  A few words each, no sentences (Thien). Indexed by the chat, so "what are
+ *  A few words each, no sentences (Thien), except `about`: one sentence on
+ *  Work's ticket (round 46). The rest is indexed by the chat, so "what are
  *  you doing lately?" has an answer; `asOf` dates it there. Update `asOf`
  *  whenever the list changes. Oldest first. */
 export const now = {
@@ -364,6 +365,7 @@ export const now = {
       name: "DoorDash",
       status: "scraping",
       line: "Retail data",
+      about: "I build the scrapers and pipelines that keep stores accurate on DoorDash.",
       role: "Software Engineer · Web scraping",
       since: "2025-10",
       project: "dd-scraper-platform",
@@ -373,6 +375,7 @@ export const now = {
       name: "Wordification",
       status: "building",
       line: "Spelling game, continued",
+      about: "A game that teaches English spelling through language instead of memorizing.",
       role: "Software Engineer",
       since: "2026-10",
       link: { href: "https://wordification.scholastechnology.com", label: "Site" },
@@ -382,6 +385,7 @@ export const now = {
       name: "TradeCorps",
       status: "testing",
       line: "AI trading agents",
+      about: "AI agents research and argue over trades, then tested rules decide.",
       role: "Rust · Python",
       since: "2026-08",
       link: { href: "https://stocent.vercel.app", label: "Stocent" },
@@ -391,6 +395,7 @@ export const now = {
       name: "3D Studio",
       status: "prototyping",
       line: "AI 3D printing",
+      about: "AI 3D printing for original figures and desk pieces that snap together without glue.",
       role: "Python · Rust · Blender",
       since: "2026-11",
       link: { href: "https://3dproductstudio.vercel.app", label: "Site" },
@@ -400,6 +405,7 @@ export const now = {
       name: "Game Studio",
       status: "building",
       line: "Cross-platform games",
+      about: "Small handmade puzzle and arcade games for iPhone, iPad and Android.",
       role: "Godot · GDScript",
       since: "2026-11",
       link: { href: "https://thienle-games.vercel.app", label: "Site" },

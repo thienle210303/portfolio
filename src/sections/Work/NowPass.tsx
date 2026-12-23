@@ -47,7 +47,7 @@ function Ticket({ item, n, tilt }: { readonly item: NowItem; readonly n: number;
       <p className={`font-mono text-[length:var(--step--1)] leading-snug text-fg-muted ${DOTTED_BOX}`}>
         <Dotted parts={item.role.split(" · ")} />
       </p>
-      <p className="font-serif text-[length:var(--step-0)] leading-snug italic">{item.line}</p>
+      <p className="font-serif text-[length:var(--step-0)] leading-snug text-pretty italic">{item.about}</p>
       <p className="now-ticket-stamp">{item.status}</p>
       {item.project ? (
         <a href={`#${caseStudyAnchorId(item.project)}`} className={go}>

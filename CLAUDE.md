@@ -286,7 +286,8 @@ note); the ones with little to say share a page, three at most. The tabs
 pages. The case studies are not in the Diary: the featured ones are Work, below),
 Work (`#work`, round 32, right after About; since round 36 it opens with "On the
 pass now.", `NowPass.tsx`: one kitchen order ticket per `now.items` entry under
-a steel rail, number, since when, name, role or stack, a few words, a status
+a steel rail, number, since when, name, role or stack, one sentence on what it is
+(`about`, 14 words at most, round 46; the chat keeps the short `line`), a status
 stamp and one link, no figures; DoorDash leads, the full row on a phone and two
 columns from 640, and under 20rem of rail one ticket a row; "What I built."
 heads the case studies under it. Thien, on text cards first drawn for
