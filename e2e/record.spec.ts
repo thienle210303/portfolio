@@ -897,6 +897,26 @@ test.describe("the Diary", () => {
     expect(await inWindow(page, "#journey-entry-usc-ta")).toBe(true);
   });
 
+  test("a link followed before the page wakes opens its page, though Next has put the address back", async ({ page }) => {
+    // The fragment as Next leaves it: scrolled to, and gone from the address by the time the book reads it.
+    await page.addInitScript(() => {
+      const { hash } = window.location;
+      if (!hash) return;
+      const replace = history.replaceState.bind(history);
+      history.replaceState = (data, unused, url) => replace(data, unused, url === undefined || url === null ? url : String(url).split("#")[0]);
+    });
+    for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+      await page.setViewportSize(size);
+      for (const id of ["journey-entry-doordash", "journey-entry-schaeffler"]) {
+        await page.goto("about:blank");
+        await page.goto(`/#${id}`);
+        await expect(page.locator("#record [data-diary]")).toHaveAttribute("data-mode", "leaf");
+        expect(await page.evaluate(() => window.location.hash), "the address was put back").toBe("");
+        await expect(page.locator(`#${id}`), `${size.width}: ${id}`).toBeInViewport();
+      }
+    }
+  });
+
   test("the contents list the certificates last, and the link goes to them", async ({ page }) => {
     await page.setViewportSize(WIDE);
     await open(page);

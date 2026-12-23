@@ -2674,7 +2674,7 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 - **No score, no years, no model.** It is read in the browser and never sent. Nothing ringed says so.
 - **Open**: AWS, MCP, REST, Git, Codex and Cursor get no ring until an entry says where I used them.
 
-- **Found, not fixed (older than this round)**: a Diary link followed before the page hydrates is put back by Next, and the book opens on another page. `e2e/scale.spec.ts` followed one at once, so it now waits for the book first.
+- **A Diary link followed before the page wakes opens its page** (an older bug, found here). Next puts the address back while it hydrates, so the book opened where the track was scrolled to, and on one page it miscounted by the contents' second page. `e2e/record.spec.ts` holds it.
 
 | When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
 |---|---|---|---|---|---|---|

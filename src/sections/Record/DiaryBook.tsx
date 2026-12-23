@@ -873,13 +873,6 @@ export function DiaryBook({
         const ls = leaves();
         const target = byHash(window.location.hash);
         let i = target && track.contains(target) ? ls.indexOf(slotOf(target)!) : -1;
-        // The contents' second page may not be drawn yet (or may be going):
-        // count the change in.
-        const more = splitWanted();
-        const delta = (more ? 1 : 0) - (splitRef.current ? 1 : 0);
-        splitRef.current = more;
-        setSplit(more);
-        if (i >= MORE_AT) i += delta;
         if (i < 0) {
           let best = Infinity;
           ls.forEach((slot, k) => {
@@ -890,6 +883,13 @@ export function DiaryBook({
             }
           });
         }
+        // The contents' second page may not be drawn yet (or may be going):
+        // count the change in, however the page was found.
+        const more = splitWanted();
+        const delta = (more ? 1 : 0) - (splitRef.current ? 1 : 0);
+        splitRef.current = more;
+        setSplit(more);
+        if (i >= MORE_AT) i += delta;
         // The track's height is the tallest page's: a spread keeps it. One
         // page takes its own height instead, but only as far as moves
         // nothing on screen (a layout shift on load): see `holdHeight`.
