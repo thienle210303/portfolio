@@ -70,6 +70,14 @@ export const TRY_LIST = "ask-try flex flex-col";
 export const TRY_BUTTON = "group inline-flex min-h-11 w-full items-center text-left";
 export const TRY_TAG = "ask-jot font-serif text-[17px] leading-snug text-fg italic";
 
+/** "Bring me the job post" (round 47): the notepad's second way in. */
+export const BRING_BUTTON = "ask-bring self-start";
+export const BRING_LABEL = "Got a job post? Bring it here.";
+/** The folded sheet beside it. */
+export function BringIcon() {
+  return <span aria-hidden="true" className="ask-bring-sheet" />;
+}
+
 /** "Clear", top right of the notepad: always laid out (round 22), so the
  *  heading beside it wraps the same before and after the first question. */
 export const CLEAR = "min-h-11 shrink-0 px-1 font-mono text-[12px] text-fg-muted";
@@ -117,7 +125,15 @@ export function Said({ children }: { readonly children?: ReactNode }) {
  * news: it is hidden from assistive tech, which hears "you asked" and the
  * question.
  */
-export function QuestionSlip({ number, children }: { readonly number?: number; readonly children: ReactNode }) {
+export function QuestionSlip({
+  number,
+  label = "you asked",
+  children,
+}: {
+  readonly number?: number;
+  readonly label?: string;
+  readonly children: ReactNode;
+}) {
   return (
     <div className="flex justify-end">
       <div className="ask-slip-lift max-w-[min(100%,26rem)]">
@@ -128,7 +144,7 @@ export function QuestionSlip({ number, children }: { readonly number?: number; r
             {number === undefined ? "––" : String(number).padStart(2, "0")}
           </span>
           <span className="flex min-w-0 flex-col py-2 pr-4 pl-3">
-            <span className="font-mono text-[12px] tracking-(--tracking-caps) text-fg-muted uppercase">you asked</span>
+            <span className="font-mono text-[12px] tracking-(--tracking-caps) text-fg-muted uppercase">{label}</span>
             {children}
           </span>
         </p>

@@ -276,6 +276,20 @@ const STATES = [
     },
   },
   {
+    name: "state-ask-job-post",
+    run: async (page) => {
+      const ask = page.locator("#ask");
+      await ask.scrollIntoViewIfNeeded();
+      await ask.getByRole("button", { name: "Got a job post? Bring it here." }).click();
+      await ask.getByRole("textbox", { name: "The job post" }).fill(
+        "Software Engineer, Data Platform\n\nWhat you'll need\n- A degree in computer science\n- Strong Python and SQL\n- Web scraping at scale, Playwright or similar\n- Docker and Kubernetes\n- Hands-on work with AI agents",
+      );
+      await ask.getByRole("button", { name: "Read it" }).click();
+      await settle(page, 2500);
+      return ask;
+    },
+  },
+  {
     name: "state-resume-dialog",
     only: (width) => width >= 640,
     run: async (page) => {

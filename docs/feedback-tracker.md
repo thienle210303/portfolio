@@ -2664,3 +2664,20 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 - Each ticket's two or three words are now one sentence, `about`, 16 words at most (`tests/lib/now.test.ts`). The facts come from the DoorDash and Wordification entries and from the three projects' own live pages.
 - The chat keeps the short `line`.
 - **The italic's fallback font** is now Times' own italic at Newsreader's width (`Newsreader Italic Fallback`, globals.css). The longer lines wrapped once more in next/font's upright fallback, so the page moved as the real font landed (0.024 at 1440 on a Diary link, 0.002 now).
+
+## Round 47: bring me the job post (2026-12-23)
+
+"make more fun AI agents + LLM + RAG experience", "Test and draw", "Build it".
+
+- **Paste a job post on the notepad** and what I've worked with is ringed in pen; each ring opens my own words about it, with where they came from, and Moon walks to the work when Work shows it.
+- **Tested on 20 real posts first.** Sentence search was wrong or weak on 19 of 53 lines, so a post is matched on named things only (`src/lib/job-post.ts`). "Vector databases" no longer rings my PostgreSQL.
+- **No score, no years, no model.** It is read in the browser and never sent. Nothing ringed says so.
+- **Open**: AWS, MCP, REST, Git, Codex and Cursor get no ring until an entry says where I used them.
+
+- **Found, not fixed (older than this round)**: a Diary link followed before the page hydrates is put back by Next, and the book opens on another page. `e2e/scale.spec.ts` followed one at once, so it now waits for the book first.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 47, `/` (job post) | 216.7 KB | 216.7 KB | 43.0 KB | 114.7 KB | 0 | 2585 |
+
+0 skipped responses.

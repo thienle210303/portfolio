@@ -7,6 +7,7 @@ import { CodeBlock } from "@/components/ui/CodeBlock";
 import { Disclosure } from "@/components/ui/Disclosure";
 import { Tabs } from "@/components/ui/Tabs";
 import { cn } from "@/lib/cn";
+import { POST_MAX, readJobPost, type ReadPost } from "@/lib/job-post";
 import { caseStudyAnchorId } from "@/sections/CareerTree/anchors";
 import {
   answerFilename,
@@ -19,6 +20,9 @@ import { errandFirst, errandOf, figureRuns } from "./answer-figures";
 import { Errand, errandSheet, PadCats, type ErrandRun } from "./Errand";
 import {
   ASK_BUTTON,
+  BRING_BUTTON,
+  BRING_LABEL,
+  BringIcon,
   CLEAR,
   COMPOSE_SIDE,
   HOW_LABEL,
@@ -42,6 +46,7 @@ import {
   TRY_TAG,
   WINDOW,
 } from "./ask-sheet";
+import { PostPaper, RingNote, type ChosenRing } from "./JobPost";
 import {
   SCORING_EXCERPT,
   SCORING_EXCERPT_FILENAME,
@@ -151,6 +156,14 @@ import {
  * One clipping in an answer whose case study has a sheet in Work (`errandOf`)
  * carries "Moon, take me there" in place of its section tab. See `Errand.tsx`.
  *
+ * ## A job post (round 47)
+ *
+ * "Got a job post? Bring it here." swaps the question line for a box to paste
+ * one in. It becomes a turn like any other: the post taped in with what my
+ * content backs circled (`@/lib/job-post`), and my note on the chosen ring
+ * under the window, or beside it where the sheet is two columns. It is read
+ * here in both modes, never sent, so the line under the box is always true.
+ *
  * ## "How this answers"
  *
  * One more disclosure, collapsed by default so it costs nothing for a visitor
@@ -161,6 +174,12 @@ import {
  */
 
 const NOTHING_FOUND = "I haven’t written anything here that answers that, so I’d rather say so than guess.";
+
+const POST_FOUND = "What I’ve worked with is circled, once each. The rest I haven’t written about here, so ask me.";
+const POST_NONE = "Nothing in it is something I’ve written about here. Ask me anyway.";
+const POST_EMPTY = "Nothing there yet. Paste the post first.";
+const POST_PRIVATE = "It stays in your browser. Nothing is sent or saved.";
+const circled = (count: number) => (count === 0 ? "nothing" : count === 1 ? "1 thing" : `${count} things`);
 
 const LIVE_UPSTREAM_FAILED =
   "The live model didn't answer that time. Try again, or ask something else.";
@@ -187,6 +206,7 @@ interface Props {
 type TurnAnswer =
   | { readonly kind: "pending" }
   | { readonly kind: "static"; readonly results: readonly Answer[] }
+  | { readonly kind: "post"; readonly post: ReadPost }
   | { readonly kind: "live"; readonly grounded: boolean; readonly text: string; readonly citations: readonly Citation[] }
   | { readonly kind: "failed"; readonly message: string };
 
@@ -509,6 +529,10 @@ function HowThisAnswers({ id, liveModeConfigured }: { readonly id: string; reado
             decline rather than guess when the passages don&rsquo;t actually answer the question.
           </p>
         ) : null}
+        <p className="mt-3 text-[length:var(--step--1)] leading-relaxed text-fg-muted">
+          A job post is read more strictly: a word is circled only when a job or project of mine
+          names it, or it is one of a few phrases I matched to my work by hand.
+        </p>
         <p className="mt-3 whitespace-pre-line font-mono text-[length:var(--step--1)] leading-relaxed text-fg">
           {SCORING_MATH}
         </p>
@@ -551,11 +575,16 @@ function TurnItem({
   turnNumber,
   viewId,
   onTake,
+  chosen,
+  onChoose,
 }: {
   readonly turn: Turn;
   readonly turnNumber: number;
   readonly viewId: string;
   readonly onTake?: (passage: Citation, from: HTMLElement, turnNumber: number) => boolean;
+  /** The ring my note is about, when it is one of this turn's. */
+  readonly chosen?: number;
+  readonly onChoose: (choice: ChosenRing) => void;
 }) {
   const take: Take | undefined = onTake && ((passage, from) => onTake(passage, from, turnNumber));
   const idPrefix = `${viewId}-answer-view-${turn.id}`;
@@ -563,7 +592,7 @@ function TurnItem({
 
   return (
     <li className="ask-turn min-w-0">
-      <QuestionSlip number={turnNumber}>
+      <QuestionSlip number={turnNumber} label={turn.answer.kind === "post" ? "you brought" : undefined}>
         <span className="font-serif text-[17px] leading-snug text-fg italic">{turn.question}</span>
       </QuestionSlip>
 
@@ -579,6 +608,24 @@ function TurnItem({
           <>
             <Said />
             <p className={`${PLAIN} mt-1`}>{turn.answer.message}</p>
+          </>
+        ) : turn.answer.kind === "post" ? (
+          <>
+            <Said>
+              <span className="font-mono text-[12px] text-fg-muted">
+                <span className="whitespace-nowrap">read your post,</span>{" "}
+                <span className="whitespace-nowrap">circled {circled(turn.answer.post.rings.length)}</span>
+              </span>
+            </Said>
+            <p className="ask-lined mt-1 font-serif text-[17px] text-fg italic">
+              {turn.answer.post.rings.length === 0 ? POST_NONE : POST_FOUND}
+            </p>
+            <PostPaper
+              post={turn.answer.post}
+              turnId={turn.id}
+              chosen={chosen}
+              onChoose={(ring) => onChoose({ turnId: turn.id, ring })}
+            />
           </>
         ) : turn.answer.kind === "static" ? (
           turn.answer.results.length === 0 ? (
@@ -752,6 +799,18 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
   const logRef = useRef<HTMLDivElement | null>(null);
 
   const [query, setQuery] = useState("");
+  /** The box for a job post, in place of the question line while it is open. */
+  const [pasting, setPasting] = useState(false);
+  const [post, setPost] = useState("");
+  const [postMissing, setPostMissing] = useState(false);
+  const [chosen, setChosen] = useState<ChosenRing | null>(null);
+  const postRef = useRef<HTMLTextAreaElement | null>(null);
+  /** What to do once the box has opened or closed: its fields swap places. */
+  const swapped = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    swapped.current?.();
+    swapped.current = null;
+  }, [pasting]);
   const [turns, setTurns] = useState<readonly Turn[]>(() => threadCache.turns);
   /** The idle notepad's height, taken as the first question is asked: where
    *  the window's unfolding starts from (`ask-unfold`, globals.css). */
@@ -836,11 +895,60 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
     setTurns([]);
     setUnfoldFrom(null);
     setHoldAt(null);
+    setChosen(null);
     // Nothing was persisted to begin with, so "clear" is just resetting this
     // component's own state — but focus still needs somewhere sensible to
     // land, and the question field is exactly where a visitor who just
     // cleared the thread would want to start typing again.
-    fieldRef.current?.focus();
+    (fieldRef.current ?? postRef.current)?.focus();
+  }
+
+  /** The first turn opens the notepad: remember how tall it was idle. */
+  function holdIdle() {
+    if (turns.length > 0) return;
+    setUnfoldFrom(logRef.current?.offsetHeight ?? null);
+    setHoldAt(sheetRef.current?.offsetHeight ?? null);
+  }
+
+  function openPost() {
+    swapped.current = () => postRef.current?.focus();
+    setPasting(true);
+  }
+
+  function closePost(then: () => void) {
+    swapped.current = then;
+    setPasting(false);
+    setPostMissing(false);
+  }
+
+  function readPost() {
+    if (isBusy) return;
+    const read = readJobPost(post);
+    if (read.lines.length === 0) {
+      setPostMissing(true);
+      postRef.current?.focus();
+      return;
+    }
+    holdIdle();
+    const id = nextCachedTurnId();
+    const count = read.lines.length;
+    setTurns((prev) => [
+      ...prev,
+      { id, question: `a job post, ${count} ${count === 1 ? "line" : "lines"}`, answer: { kind: "post", post: read } },
+    ]);
+    setChosen(read.rings.length > 0 ? { turnId: id, ring: 0 } : null);
+    setPost("");
+    closePost(afterAsk);
+  }
+
+  /** On to the next ring, brought to the middle of the window (never the page). */
+  function nextRing(turnId: string, ring: number) {
+    setChosen({ turnId, ring });
+    const node = logRef.current;
+    const mark = node?.querySelector<HTMLElement>(`[data-ring="${turnId}:${ring}"]`);
+    if (!node || !mark) return;
+    const top = node.scrollTop + mark.getBoundingClientRect().top - node.getBoundingClientRect().top;
+    node.scrollTo({ top: top - node.clientHeight / 2, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   }
 
   // Writes through the module cache rather than through `setTurns`'s updater
@@ -914,11 +1022,8 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
     if (trimmed === "" || isBusy) return;
 
     setQuery("");
-    // The first question opens the notepad: remember how tall it was idle.
-    if (turns.length === 0) {
-      setUnfoldFrom(logRef.current?.offsetHeight ?? null);
-      setHoldAt(sheetRef.current?.offsetHeight ?? null);
-    }
+    setChosen(null);
+    holdIdle();
 
     const id = nextCachedTurnId();
 
@@ -958,8 +1063,31 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
   }
 
   const latest = turns.at(-1)?.answer;
-  const answered = latest?.kind === "static" || latest?.kind === "live";
-  const found = latest?.kind === "static" ? latest.results.length > 0 : latest?.kind === "live" && latest.grounded;
+  const answered = latest?.kind === "static" || latest?.kind === "live" || latest?.kind === "post";
+  const found =
+    latest?.kind === "static"
+      ? latest.results.length > 0
+      : latest?.kind === "post"
+        ? latest.post.rings.length > 0
+        : latest?.kind === "live" && latest.grounded;
+
+  /** My note on the chosen ring. Drawn twice and shown once: under the window
+   *  where the sheet stacks, beside it where the sheet is two columns. */
+  function note(className: string) {
+    const index = turns.findIndex((turn) => turn.id === chosen?.turnId);
+    const read = turns[index]?.answer;
+    if (!chosen || read?.kind !== "post") return null;
+    const { rings } = read.post;
+    return (
+      <RingNote
+        rings={rings}
+        chosen={chosen.ring}
+        onNext={() => nextRing(chosen.turnId, (chosen.ring + 1) % rings.length)}
+        onTake={awake ? (passage, from) => take(passage, from, index + 1) : undefined}
+        className={className}
+      />
+    );
+  }
 
   return (
     // The sheet is `ask-sheet.tsx`'s, the same boxes `AskLoader` holds this
@@ -1030,13 +1158,23 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
           {open ? (
             <ol role="list" aria-label="Conversation" className="flex flex-col gap-6 pt-2 pb-4">
               {turns.map((turn, index) => (
-                <TurnItem key={turn.id} turn={turn} turnNumber={index + 1} viewId={viewId} onTake={awake ? take : undefined} />
+                <TurnItem
+                  key={turn.id}
+                  turn={turn}
+                  turnNumber={index + 1}
+                  viewId={viewId}
+                  onTake={awake ? take : undefined}
+                  chosen={chosen?.turnId === turn.id ? chosen.ring : undefined}
+                  onChoose={setChosen}
+                />
               ))}
             </ol>
           ) : (
             <IdleThread liveModeConfigured={liveModeConfigured} />
           )}
         </div>
+
+        {note("@min-[44rem]/ask:hidden")}
 
         <div className={HOW_ROW}>
           <HowThisAnswers id={`${viewId}-how-this-answers`} liveModeConfigured={liveModeConfigured} />
@@ -1045,46 +1183,95 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
 
       {/* The question line, the round Ask, and "or try" questions as paper tags. */}
       <div className={COMPOSE_SIDE}>
-        <form
-          className={QUESTION_ROW}
-          onSubmit={(event) => {
-            event.preventDefault();
-            ask(query);
-          }}
-        >
-          <div className={QUESTION_FIELD}>
-            <label htmlFor={fieldId} className={QUESTION_LABEL}>
-              {QUESTION_LABEL_TEXT}
-            </label>
-            {/* Not `disabled` while a live request is in flight, on purpose:
-                a disabled input is auto-blurred by the browser, which would
-                throw focus out of the visitor's hands mid-request. `ask()`
-                no-ops while `isBusy`, so Enter here is inert rather than
-                queuing a second question; the Ask button shows the state. */}
-            <input
-              id={fieldId}
-              ref={fieldRef}
-              type="text"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={open ? "Ask a follow-up" : QUESTION_PLACEHOLDER}
-              aria-controls={threadId}
-              className={QUESTION_INPUT}
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={isBusy}
-            className={cn(
-              ASK_BUTTON,
-              "transition-colors duration-200 hover:border-accent hover:text-accent active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
-            )}
+        {note("hidden @min-[44rem]/ask:block")}
+        {pasting ? (
+          <form
+            className="flex flex-col gap-1.5"
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              readPost();
+            }}
           >
-            Ask
-          </button>
-        </form>
+            <label htmlFor={`${fieldId}-post`} className={QUESTION_LABEL}>
+              The job post
+            </label>
+            <textarea
+              id={`${fieldId}-post`}
+              ref={postRef}
+              value={post}
+              onChange={(event) => {
+                setPost(event.target.value);
+                setPostMissing(false);
+              }}
+              maxLength={POST_MAX}
+              placeholder="Paste it here"
+              aria-describedby={`${fieldId}-post-note`}
+              aria-invalid={postMissing || undefined}
+              className="ask-post-box"
+            />
+            <p id={`${fieldId}-post-note`} role="status" className="font-mono text-[12px] leading-[1.45] text-fg-muted">
+              {postMissing ? POST_EMPTY : POST_PRIVATE}
+            </p>
+            <div className="flex items-center justify-between gap-3">
+              <button type="button" onClick={() => closePost(() => fieldRef.current?.focus())} className="ask-quiet">
+                Ask a question
+              </button>
+              <button
+                type="submit"
+                disabled={isBusy}
+                className={cn(
+                  ASK_BUTTON,
+                  "transition-colors duration-200 hover:border-accent hover:text-accent active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
+                )}
+              >
+                Read it
+              </button>
+            </div>
+          </form>
+        ) : (
+          <form
+            className={QUESTION_ROW}
+            onSubmit={(event) => {
+              event.preventDefault();
+              ask(query);
+            }}
+          >
+            <div className={QUESTION_FIELD}>
+              <label htmlFor={fieldId} className={QUESTION_LABEL}>
+                {QUESTION_LABEL_TEXT}
+              </label>
+              {/* Not `disabled` while a live request is in flight, on purpose:
+                  a disabled input is auto-blurred by the browser, which would
+                  throw focus out of the visitor's hands mid-request. `ask()`
+                  no-ops while `isBusy`, so Enter here is inert rather than
+                  queuing a second question; the Ask button shows the state. */}
+              <input
+                id={fieldId}
+                ref={fieldRef}
+                type="text"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={open ? "Ask a follow-up" : QUESTION_PLACEHOLDER}
+                aria-controls={threadId}
+                className={QUESTION_INPUT}
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isBusy}
+              className={cn(
+                ASK_BUTTON,
+                "transition-colors duration-200 hover:border-accent hover:text-accent active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
+              )}
+            >
+              Ask
+            </button>
+          </form>
+        )}
 
-        {suggestions.length > 0 ? (
+        {/* With a post on the notepad, its rings are what to try next. */}
+        {!pasting && latest?.kind !== "post" && suggestions.length > 0 ? (
           <div className={TRY_ROW}>
             <span className={TRY_LABEL}>or try</span>
             <ul role="list" aria-label="Try asking" className={TRY_LIST}>
@@ -1105,6 +1292,12 @@ export default function AskThisSite({ liveModeConfigured, heading }: Props) {
             </ul>
           </div>
         ) : null}
+        {pasting ? null : (
+          <button type="button" onClick={openPost} className={BRING_BUTTON}>
+            <BringIcon />
+            {turns.some((turn) => turn.answer.kind === "post") ? "Bring another job post" : BRING_LABEL}
+          </button>
+        )}
       </div>
     </div>
   );

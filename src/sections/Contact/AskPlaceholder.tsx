@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import {
   ASK_BUTTON,
+  BRING_BUTTON,
+  BRING_LABEL,
+  BringIcon,
   CLEAR,
   COMPOSE_SIDE,
   HOW_LABEL,
@@ -128,6 +131,10 @@ export default function AskPlaceholder({ liveModeConfigured, heading, suggestion
             </ul>
           </div>
         ) : null}
+        <span className={BRING_BUTTON}>
+          <BringIcon />
+          {BRING_LABEL}
+        </span>
       </div>
     </div>
   );

@@ -82,9 +82,10 @@ for (const size of SIZES) {
       // The hero has no body text at --step-0; its paragraph is the lead (below).
       // The book opens on its first page, and since round 24 the pages not on
       // show are hidden until found, so open an entry's page first.
-      await page.goto("/#journey-entry-doordash");
+      // Live first: a fragment followed before the page hydrates is put back by
+      // Next, and the book opens elsewhere. This test is about type, not that.
       await expect(page.locator("#record [data-diary]")).toHaveAttribute("data-live", "");
-      // Live comes a beat before the book opens at the fragment.
+      await page.goto("/#journey-entry-doordash");
       await expect(page.locator("#journey-entry-doordash")).toBeInViewport();
       const size = await page.locator("#record").evaluate((tree) => {
         const probe = document.createElement("div");

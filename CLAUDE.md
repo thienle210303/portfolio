@@ -567,6 +567,20 @@ or the visitor's scroll ends it; reduced motion jumps. While they are drawn here
 the roaming pair is hidden (`data-pad-cats`, `data-errand` on `<html>`): never a
 second Moon. Cats sent to bed run no errands. No model is involved.
 
+**A job post can be brought to it (round 47, `JobPost.tsx`, `src/lib/job-post.ts`).**
+"Got a job post? Bring it here." (in `AskPlaceholder` too, or the chat landing
+moves the page) swaps the question line for a box; the post becomes a turn,
+taped in whole with what my content backs ringed in pen, once each, and my note
+on the chosen ring under the window, or beside it where the sheet is two columns.
+It is never searched: sentence search gave wrong or weak evidence on 19 of 53
+real requirement lines. A word is ringed only when an entry's, a project's or a
+`now` item's own tools name it, or it is one of `phraseRules()`; the words in
+`TOO_PLAIN` and a skill with no job beside it (AWS, MCP, REST, Git) get no ring.
+It gives no score and judges no years. It is read in the browser in both chat
+modes and never sent or stored, so "It stays in your browser" must stay true.
+The notes share one place as tall as the tallest, so Next never moves the page,
+and the post is taped straight (a long sheet tilted drifts past the window).
+
 ### `src/lib/` never imports from `src/sections/`
 
 Through round 17 `src/lib/worlds.ts` imported an anchor helper from a section's

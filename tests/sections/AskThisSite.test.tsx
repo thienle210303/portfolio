@@ -580,3 +580,54 @@ describe("AskThisSite -- paper, exchanged (round 24)", () => {
     expect(within(region).getByText("I said")).toBeInTheDocument();
   });
 });
+
+describe("a job post", () => {
+  const POST = "Data Engineer\n- Python, (Rust) and SQL/Snowflake.\n- Kubernetes";
+  async function bring(text: string) {
+    const user = userEvent.setup({ delay: null });
+    render(<AskThisSite liveModeConfigured={false} />);
+    await user.click(screen.getByRole("button", { name: "Got a job post? Bring it here." }));
+    const box = screen.getByRole("textbox", { name: "The job post" });
+    expect(box).toHaveFocus();
+    if (text) await user.click(box).then(() => user.paste(text));
+    await user.click(screen.getByRole("button", { name: "Read it" }));
+    return user;
+  }
+
+  it("is taped in word for word, with my note on the first ring and Next moving on", async () => {
+    const user = await bring(POST);
+    const paper = screen.getByRole("group", { name: "Your job post" });
+    expect(paper).toHaveTextContent("Data EngineerPython, (Rust) and SQL/Snowflake.Kubernetes");
+    const rings = within(paper).getAllByRole("button");
+    expect(rings.map((ring) => ring.textContent)).toEqual(["Python", "Rust", "SQL", "Snowflake"]);
+    expect(rings[0]).toHaveAttribute("aria-pressed", "true");
+    expect(questionField()).toHaveFocus();
+    // Drawn for both layouts, shown for one: jsdom has no container queries.
+    await user.click(screen.getAllByRole("button", { name: "Next ring" })[0]!);
+    expect(rings[1]).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByText("2 of 4: Rust")).toHaveLength(2);
+    await user.click(rings[3]!);
+    await user.click(screen.getAllByRole("button", { name: "Next ring" })[0]!);
+    expect(rings[0]).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("says so when it circles nothing, and when there is nothing to read", async () => {
+    const user = await bring("");
+    expect(screen.getByRole("status")).toHaveTextContent("Nothing there yet. Paste the post first.");
+    await user.paste("Licensed Electrician\n- Work at heights");
+    await user.click(screen.getByRole("button", { name: "Read it" }));
+    expect(screen.getByText(/circled nothing/)).toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "My note on this ring" })).toBeNull();
+  });
+
+  it("is read here even when a live model answers questions", async () => {
+    const fetched = vi.spyOn(globalThis, "fetch");
+    const user = userEvent.setup({ delay: null });
+    render(<AskThisSite liveModeConfigured />);
+    await user.click(screen.getByRole("button", { name: "Got a job post? Bring it here." }));
+    await user.paste(POST);
+    await user.click(screen.getByRole("button", { name: "Read it" }));
+    expect(screen.getByText(/circled 4 things/)).toBeInTheDocument();
+    expect(fetched).not.toHaveBeenCalled();
+  });
+});

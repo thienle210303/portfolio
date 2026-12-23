@@ -3706,6 +3706,119 @@ html:not([data-motion]) [data-ask-shell] {
     border-radius: 3px;
   }
 
+  /* A job post brought here (round 47): the way in, the box, the post on its
+     paper with what I've worked with ringed in pen, and my note under it. */
+  .ask-bring {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font: 700 14px / 1.3 var(--font-mono);
+    color: var(--accent);
+    text-align: left;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ask-bring:hover,
+  .ask-quiet:hover {
+    text-decoration-thickness: 2px;
+  }
+  .ask-bring-sheet {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 25px;
+    border: 1.5px solid var(--fg);
+    background: var(--ground);
+    clip-path: polygon(0 0, 65% 0, 100% 28%, 100% 100%, 0 100%);
+  }
+  .ask-bring-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 9px 3px 4px;
+    background: repeating-linear-gradient(var(--fg-muted) 0 1px, transparent 1px 4px);
+  }
+  .ask-quiet {
+    min-height: 2.75rem;
+    padding-inline: 2px;
+    font: 400 13px var(--font-mono);
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .ask-post-box {
+    display: block;
+    width: 100%;
+    height: 10.5rem;
+    padding: 0.625rem 0.75rem;
+    border: 1.5px solid var(--fg);
+    border-radius: 2px;
+    background: var(--ground);
+    font: 400 16px / 1.5 var(--font-mono);
+    color: var(--fg);
+    resize: none;
+  }
+  .ask-post-box::placeholder {
+    color: var(--fg-muted);
+    opacity: 1;
+  }
+  .ask-post {
+    position: relative;
+    margin: 0.875rem 0.375rem 0.625rem 0.125rem;
+    padding: 1.25rem 1.125rem 1rem;
+    box-shadow:
+      0 1px 1px rgb(30 40 35 / 0.1),
+      0 5px 10px -5px rgb(30 40 35 / 0.32);
+    font: 400 14px / 2.05 var(--font-mono);
+    overflow-wrap: anywhere;
+    /* Taped straight: a post is long, and tilted it would drift past the window. */
+  }
+  .ask-post > [data-kind="title"] {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.75;
+  }
+  .ask-post > [data-kind="head"] {
+    margin-top: 0.75rem;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg-muted);
+  }
+  .ask-post > [data-kind="bullet"] {
+    padding-left: 1rem;
+    text-indent: -1rem;
+  }
+  .ask-post > [data-kind="bullet"]::before {
+    content: "- ";
+  }
+  .ask-ring {
+    position: relative;
+    /* Kept whole unless it is wider than the post: then one ring, two lines. */
+    max-width: calc(100% - 1.25rem);
+    margin-inline: 5px;
+    padding: 3px 1px;
+    text-align: center;
+    white-space: normal;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--fg);
+    text-indent: 0;
+  }
+  .ask-ring[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  .ask-ring-pen {
+    position: absolute;
+    /* Wider by a share of the word: the pen's oval narrows at its ends. */
+    inset: -2px calc(-6px - 4%) -3px;
+    background: var(--accent);
+    mask: url(/scenery/pen-ring.svg) no-repeat 0 0 / 100% 100%;
+    pointer-events: none;
+  }
+  .ask-ring-note {
+    padding-top: 0.375rem;
+  }
+
   /* Thinking: three ink dots after "writing". */
   .ask-ink-dots {
     display: inline-flex;
@@ -3759,6 +3872,17 @@ html:not([data-motion]) [data-ask-shell] {
   }
   .ask-clip:nth-child(even) {
     --settle: 2.5deg;
+  }
+  /* A note out of sight lands when its ring is chosen. */
+  .ask-clip[data-away] {
+    animation: none;
+  }
+  .ask-post {
+    --settle: 0deg;
+    animation: ask-settle 520ms 140ms var(--ease-ink) both;
+  }
+  .ask-ring-pen {
+    animation: pen-ring 420ms calc(500ms + var(--i, 0) * 110ms) var(--ease-ink) both;
   }
   .ask-back {
     transform-origin: 0 50%;
