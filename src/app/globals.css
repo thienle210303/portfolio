@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Times' real italic at Newsreader's width (measured on the page's own lines),
+   so the serif's landing re-wraps nothing (round 46). */
+@font-face {
+  font-family: "Newsreader Italic Fallback";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT");
+  font-style: italic;
+  size-adjust: 98%;
+  ascent-override: 75%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+
 /* -------------------------------------------------------------------------- */
 /* Palette — "outdoors". Raw tokens and nothing else.                         */
 /*                                                                            */

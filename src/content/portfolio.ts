@@ -365,7 +365,7 @@ export const now = {
       name: "DoorDash",
       status: "scraping",
       line: "Retail data",
-      about: "I build the scrapers and pipelines that keep stores accurate on DoorDash.",
+      about: "I build the scrapers that onboard merchants and the pipelines that keep stores accurate on DoorDash.",
       role: "Software Engineer · Web scraping",
       since: "2025-10",
       project: "dd-scraper-platform",

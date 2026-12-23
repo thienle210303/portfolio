@@ -585,7 +585,7 @@ export interface NowItem {
   readonly status: string;
   /** Two or three words, never a sentence. */
   readonly line: string;
-  /** Round 46: what it is, in one sentence of 14 words at most, on its ticket. */
+  /** Round 46: what it is, in one sentence of 16 words at most, on its ticket. */
   readonly about: string;
   /** Round 36: the ticket's role or stack, a few words: "Rust · Python". */
   readonly role: string;

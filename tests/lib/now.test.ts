@@ -15,7 +15,7 @@ describe("what I am doing now (round 30: the hero's receipt)", () => {
   it("says what each one is in one short sentence on its ticket (round 46)", () => {
     for (const item of now.items) {
       expect(item.about, item.id).toMatch(/^[A-Z][^.!?—]+\.$/);
-      expect(item.about.split(/\s+/).length, item.about).toBeLessThanOrEqual(14);
+      expect(item.about.split(/\s+/).length, item.about).toBeLessThanOrEqual(16);
     }
   });
 

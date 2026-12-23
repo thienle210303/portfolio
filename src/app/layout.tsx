@@ -42,6 +42,10 @@ const newsreader = Newsreader({
   subsets: ["latin"],
   display: "swap",
   preload: false,
+  // next/font's own fallback is upright Times, slanted: wide enough to wrap a
+  // line more and move the page when this lands. Ours is in globals.css.
+  adjustFontFallback: false,
+  fallback: ["Newsreader Italic Fallback"],
   variable: "--font-serif",
 });
 

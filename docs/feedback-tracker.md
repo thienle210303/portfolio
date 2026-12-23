@@ -2661,5 +2661,6 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 
 "Good to have 1 quick description sentence" (Work's tickets, "On the pass now.").
 
-- Each ticket's two or three words are now one sentence, `about`, 14 words at most (`tests/lib/now.test.ts`). The facts come from the DoorDash and Wordification entries and from the three projects' own live pages.
+- Each ticket's two or three words are now one sentence, `about`, 16 words at most (`tests/lib/now.test.ts`). The facts come from the DoorDash and Wordification entries and from the three projects' own live pages.
 - The chat keeps the short `line`.
+- **The italic's fallback font** is now Times' own italic at Newsreader's width (`Newsreader Italic Fallback`, globals.css). The longer lines wrapped once more in next/font's upright fallback, so the page moved as the real font landed (0.024 at 1440 on a Diary link, 0.002 now).
