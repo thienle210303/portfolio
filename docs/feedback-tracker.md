@@ -2605,3 +2605,20 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 | Round 42, `/` (polish, the sea) | 218.0 KB | 218.0 KB | 42.2 KB | 114.7 KB | 0 | 2504 |
 
 0 skipped responses.
+
+## Round 43: the pages the last rounds skimmed (2026-12-23)
+
+"keep polishing the UI." Looked at every section and page at 1440, 820 and 390, both themes.
+
+- **Case pages**: the first sheet's drawing was small in an empty sheet; from 768 the words and the drawing share it. The scrapers' lead says what a dot is. Products covered (654, 1,529) were dots on two mismatched sheets; they are two bars to one scale. Merchants a month (2, 25) is drawn too, there and on the Work sheet.
+- **Dots at line ends**: "Software Engineer ·" broke with its dot hanging in the hero, on the tickets and in a workflow step. `Dotted` drops the dot where the line breaks.
+- **Skill tags**: a tool that wraps is indented, so "Data / structures" is not two skills.
+- **This page's slice** was cut flat at its four sides; its box clears the bark.
+- **/resume**: the title is centred, and its actions are the site's ticket and swash.
+- **404**: a blank scrap taped to nothing is now my field tag, No. 404, not filled in.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 43, `/` (polish) | 218.0 KB | 218.0 KB | 42.4 KB | 114.7 KB | 0 | 2544 |
+
+0 skipped responses.

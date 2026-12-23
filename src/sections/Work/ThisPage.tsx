@@ -25,7 +25,8 @@ const SLICE = (() => {
     r += 1.6 + (count / max) * 11;
     return { r: Number(r.toFixed(1)), count };
   });
-  return { rings, outer: r + 4 };
+  // The box clears the bark's own stroke, or the slice is cut flat at its four sides.
+  return { rings, outer: r + 4, box: r + 6 };
 })();
 
 /** A ruler's tick per width; a label only where it has room. */
@@ -76,7 +77,7 @@ export default function ThisPage() {
         <figure className="work-self-slice">
           <svg
             aria-hidden="true"
-            viewBox={`${-SLICE.outer} ${-SLICE.outer} ${SLICE.outer * 2} ${SLICE.outer * 2}`}
+            viewBox={`${-SLICE.box} ${-SLICE.box} ${SLICE.box * 2} ${SLICE.box * 2}`}
             className="self-slice"
           >
             <circle className="self-bark" r={SLICE.outer.toFixed(1)} />

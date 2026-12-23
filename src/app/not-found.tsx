@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TICKET_CLASSES, TicketFace } from "@/components/ui/Ticket";
+import { Tag } from "@/components/ui/Tag";
 import { navItems } from "@/content/portfolio";
 
 /**
- * A page that isn't here. Server-rendered, in my voice, on the same sky: an
- * empty tag taped to the page, then the way back in, the site's four parts as
- * the nav names them. Not indexed, and with no canonical (the layout's would
+ * A page that isn't here. Server-rendered, in my voice, on the same sky: a
+ * field tag nobody filled in, taped to the page, and the way back in, the
+ * site's five parts as the nav names them. Not indexed, and with no canonical (the layout's would
  * point a search engine at the home page as if this were it).
  */
 export const metadata: Metadata = {
@@ -15,19 +16,40 @@ export const metadata: Metadata = {
   alternates: { canonical: null },
 };
 
+/** The hero's field tag rule. */
+const RULE = "my-2.5 border-t-[1.5px] border-dashed border-fg";
+
 export default function NotFound() {
   return (
     <div className="tone-base section-ground flex min-h-[calc(100svh-var(--header-h,0px))] flex-col">
-      <div className="shell flex w-full flex-1 flex-col justify-center gap-8 py-16">
-        {/* An empty tag taped to the page: nothing written on it yet. (Not on
-            a line: a line has to be strung between two things that stand.) */}
-        <div aria-hidden="true" className="relative h-[110px] w-[120px]">
-          <span className="tag-cut absolute top-3 left-4 h-[90px] w-[84px] rotate-6 bg-surface [--cut:18px]" />
-          <span className="absolute top-1 left-[26px] h-[18px] w-[64px] -rotate-3 bg-[color-mix(in_srgb,var(--twine)_45%,var(--surface))] opacity-85" />
+      <div className="shell flex w-full flex-1 flex-col justify-center gap-12 py-16 lg:flex-row-reverse lg:items-center lg:justify-between">
+        {/* My field tag's own form (FieldTag.tsx), blank but for its number.
+            Taped, not hung: a line has to be strung between two things that
+            stand. */}
+        <div aria-hidden="true" className="relative w-full max-w-[17rem] rotate-2 lg:mr-16 lg:max-w-[20rem]">
+          <Tag className="px-6 pt-9 pb-7 font-mono text-[length:var(--step--1)] leading-[1.75]">
+            <p className="font-bold">Field tag No. 404</p>
+            <div className={RULE} />
+            <dl className="grid grid-cols-[11ch_1fr] gap-y-1">
+              {["Name", "Native to", "Habitat"].map((label) => (
+                <div key={label} className="contents">
+                  <dt className="text-fg-muted">{label}</dt>
+                  <dd className="mb-1.5 border-b border-rule" />
+                </div>
+              ))}
+            </dl>
+            <div className={RULE} />
+            <p className="grid grid-cols-[11ch_1fr] font-bold">
+              <span>Status</span>
+              <span>Not here</span>
+            </p>
+          </Tag>
+          <span className="record-tape top-1 -left-4 w-16 -rotate-45" />
+          <span className="record-tape top-1 -right-4 w-16 rotate-[42deg]" />
         </div>
 
+        <div className="grid gap-8">
         <div className="grid max-w-[34rem] gap-3">
-          <p className="font-mono text-[length:var(--step--2)] font-bold tracking-[0.08em] text-fg-muted">404</p>
           <h1 className="font-display text-[length:var(--step-chapter)] leading-[1.05] font-bold tracking-[-0.02em] text-balance text-fg">
             Nothing hangs here.
           </h1>
@@ -53,6 +75,7 @@ export default function NotFound() {
             <TicketFace>Back to the site</TicketFace>
           </Link>
         </nav>
+        </div>
       </div>
     </div>
   );

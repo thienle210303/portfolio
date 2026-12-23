@@ -6125,9 +6125,9 @@ li + li > * > .card-label {
     font: 400 var(--step--2) / 1.35 var(--font-mono);
     color: var(--fg-muted);
   }
-  /* On a card the title says what a figure is, and on a page's first sheet
-     the line under the number does; elsewhere a figure keeps its caption. */
-  :is(.work-body, .work-lead) .work-draw figcaption {
+  /* On a card the title says what a figure is; elsewhere a figure keeps its
+     caption. */
+  .work-body .work-draw figcaption {
     display: none;
   }
   .work-big {
@@ -6149,6 +6149,28 @@ li + li > * > .card-label {
   .work-big-lg {
     font-size: var(--step-5);
     line-height: 0.95;
+  }
+  /* A case page's first sheet: its words, then the drawing at a size that
+     fills the other half. (A workflow that runs lays itself out.) */
+  @media (width >= 48rem) {
+    .work-lead .work-beat:not([data-run]) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 2.5rem;
+    }
+    .work-lead .work-beat:not([data-run]) > * {
+      grid-column: 1;
+    }
+    .work-lead .work-beat:not([data-run]) > .work-draw {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: center;
+    }
+    .work-lead .ex-rings {
+      width: 17rem;
+      height: 17rem;
+      margin-inline: auto;
+    }
   }
   .work-more {
     display: inline-flex;
@@ -6767,12 +6789,8 @@ li + li > * > .card-label {
       grid-template-columns: 1fr 1fr;
       gap: 1.75rem;
     }
-    /* The tallest count stands beside two sheets, not one with a hole in it;
-       a sheet with no neighbour takes the row. */
-    .work-beats > [data-tall] {
-      grid-row: span 2;
-    }
-    .work-beats:not(:has(> [data-tall])) > :last-child:nth-child(odd) {
+    /* A sheet with no neighbour takes the row. */
+    .work-beats > :last-child:nth-child(odd) {
       grid-column: 1 / -1;
     }
   }

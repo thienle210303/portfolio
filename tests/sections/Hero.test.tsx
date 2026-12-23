@@ -179,7 +179,7 @@ describe("Hero", () => {
     expect(lines).toHaveLength(3);
     for (const line of lines) {
       expect(line.tagName).toBe("P");
-      expect(line).toHaveTextContent(`${profile.name}${profile.title} · ${profile.specialty}`);
+      expect(line).toHaveTextContent(`${profile.name}${profile.title} ${profile.specialty}`);
     }
     const [yard, tablet, phone] = lines;
     expect(yard.className).toMatch(/(^| )max-lg:hidden( |$)/);

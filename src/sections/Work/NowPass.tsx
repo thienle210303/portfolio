@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Dotted, DOTTED_BOX } from "@/components/ui/Dotted";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { now, work } from "@/content/portfolio";
 import { NOW_PASS_ID, nowAsOfLabel } from "@/lib/now";
@@ -43,12 +44,19 @@ function Ticket({ item, n, tilt }: { readonly item: NowItem; readonly n: number;
       <h3 className="font-display text-[length:var(--step-2)] leading-[1.05] font-semibold tracking-(--tracking-display)">
         {item.name}
       </h3>
-      <p className="font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">{item.role.replaceAll(" · ", "\u00a0· ")}</p>
+      <p className={`font-mono text-[length:var(--step--1)] leading-snug text-fg-muted ${DOTTED_BOX}`}>
+        <Dotted parts={item.role.split(" · ")} />
+      </p>
       <p className="font-serif text-[length:var(--step-0)] leading-snug italic">{item.line}</p>
       <p className="now-ticket-stamp">{item.status}</p>
       {item.project ? (
         <a href={`#${caseStudyAnchorId(item.project)}`} className={go}>
-          {work.now.see} <span aria-hidden="true">&nbsp;↓</span>
+          <span>
+            {work.now.see}
+            <span aria-hidden="true" className="ml-1.5 inline-block">
+              ↓
+            </span>
+          </span>
         </a>
       ) : item.link ? (
         <ExternalLink href={item.link.href} className={go}>

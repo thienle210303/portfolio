@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Download, FileText } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { OPEN_GRAPH_BASE, SHARE_IMAGE } from "@/lib/seo";
 import { ExternalLink } from "@/components/ui/ExternalLink";
+import { TICKET_CLASSES, TicketFace } from "@/components/ui/Ticket";
 import ResumeFrame from "./ResumeFrame";
 import preview from "./resume-preview.json";
 
@@ -47,9 +48,6 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [SHARE_IMAGE] },
 };
 
-/** The phone's two actions: 44px, squared like the rest of the site's paper. */
-const ACTION = "inline-flex min-h-11 items-center gap-2 px-5 text-[length:var(--step-0)] font-medium transition-colors duration-200";
-
 export default function ResumePage() {
   const pdf = profile.resumePdf;
   // The picture is of one particular file; if the content names another, show
@@ -58,7 +56,7 @@ export default function ResumePage() {
 
   return (
     <div className="tone-base section-ground flex min-h-[calc(100svh-var(--header-h,0px))] flex-col">
-      <div className="shell flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+      <div className="shell flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3 sm:grid sm:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className="no-print inline-flex min-h-11 items-center gap-2 text-[length:var(--step-0)] text-fg-muted transition-colors duration-200 hover:text-accent"
@@ -73,10 +71,9 @@ export default function ResumePage() {
           // From 40rem. On a phone the same two actions sit under the picture.
           <ExternalLink
             href={pdf}
-            className="no-print hidden min-h-11 items-center gap-2 bg-control px-5 text-[length:var(--step-0)] font-medium text-fg-inverse transition-colors duration-200 hover:bg-accent sm:inline-flex"
+            className={`no-print justify-self-end font-semibold max-sm:hidden ${TICKET_CLASSES}`}
           >
-            <Download aria-hidden="true" focusable="false" size={16} />
-            Download PDF
+            <TicketFace stub="save">Download PDF</TicketFace>
           </ExternalLink>
         ) : null}
       </div>
@@ -96,13 +93,11 @@ export default function ResumePage() {
                 />
               </a>
             ) : null}
-            <div className="no-print flex flex-wrap justify-center gap-3">
-              <a href={pdf} className={`${ACTION} bg-control text-fg-inverse hover:bg-accent`}>
-                <FileText aria-hidden="true" focusable="false" size={16} />
-                Open the PDF
+            <div className="no-print flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <a href={pdf} className={`${TICKET_CLASSES} font-semibold`}>
+                <TicketFace>Open the PDF</TicketFace>
               </a>
-              <a href={pdf} download className={`${ACTION} border border-rule text-fg hover:border-fg-muted hover:text-accent`}>
-                <Download aria-hidden="true" focusable="false" size={16} />
+              <a href={pdf} download className="swash relative inline-flex min-h-11 items-center font-semibold text-fg">
                 Download
               </a>
             </div>

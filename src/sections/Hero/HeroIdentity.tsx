@@ -26,6 +26,7 @@
  */
 import { hero, profile } from "@/content/portfolio";
 import { Button } from "@/components/ui/Button";
+import { Dotted, DOTTED_BOX } from "@/components/ui/Dotted";
 import { cn } from "@/lib/cn";
 
 /**
@@ -49,7 +50,7 @@ export function NameLine({
   readonly stack?: boolean;
 }) {
   return (
-    <p data-name-line="" {...(yard ? { "data-yard": "name" } : {})} className={cn("leading-[1.35]", className)}>
+    <p data-name-line="" {...(yard ? { "data-yard": "name" } : {})} className={cn("leading-[1.35]", DOTTED_BOX, className)}>
       <span
         className={cn(
           "mr-3 font-display text-[length:var(--step-1)] leading-[1.3] font-bold tracking-(--tracking-display) text-fg",
@@ -59,8 +60,8 @@ export function NameLine({
         {profile.name}
       </span>
       <span className="font-mono text-[length:var(--step--1)] text-fg-muted">
-        {/* Where it needs two lines it breaks after the title; under 22rem that would make three. */}
-        {profile.title} · <span className="min-[22rem]:inline-block">{profile.specialty}</span>
+        {/* Where it needs two lines it breaks after the title, and the dot goes. */}
+        <Dotted parts={[profile.title, profile.specialty]} />
       </span>
     </p>
   );

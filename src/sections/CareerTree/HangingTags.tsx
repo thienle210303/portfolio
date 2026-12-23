@@ -88,7 +88,9 @@ function SkillPaper({ skill, eyes }: { readonly skill: ResolvedSkill; readonly e
       </div>
       <ul role="list" data-tools="" className="mt-1.5 grid font-mono text-[length:var(--step--1)] leading-snug text-fg-muted">
         {skill.tools.map((tool) => (
-          <li key={tool}>{tool}</li>
+          <li key={tool} className="pl-[1.5ch] -indent-[1.5ch]">
+            {tool}
+          </li>
         ))}
       </ul>
       <span className="mt-2 block">

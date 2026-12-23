@@ -311,7 +311,8 @@ from git and the last unit, `pnpm test:e2e` (`.e2e/last.json`), `pnpm perf` of
 `/` (`.perf/last.json`) and `--lighthouse` runs. It is committed because Vercel's clone is shallow,
 and `tests/lib/colophon.test.ts` fails once HEAD is 40 commits past it. On an
 agents case page the lead drawing runs (`RunIt.tsx`, the page's one client island):
-`workflow.after` step by step, at rest on the last step. **It shows nothing
+`workflow.after` step by step, at rest on the last step. From 768 any other
+case page's first sheet is its words beside its drawing (round 43). **It shows nothing
 the page does not already publish** (Thien, 2026-12-03: "We don't want to
 expose to much internal work"): no per-lane findings, no trace, no timings. Server
 only, plain `<a>`s. No section ids on a `/work` page) and Contact
@@ -587,7 +588,7 @@ empty (`INDEXABLE`). The sitemap lists `/`, `/resume` and each `/work/<id>`
 (round 32; a work page's description is its `tagline`, ≤ 160, and any other id is
 the noindex 404 via `dynamicParams = false`); robots keeps out of
 `/api/`. A missing page is `src/app/not-found.tsx`, in my voice, noindex and
-with no canonical. `next.config.ts` sends no `X-Powered-By` and a few headers
+with no canonical (a blank field tag, No. 404, taped up: round 43). `next.config.ts` sends no `X-Powered-By` and a few headers
 (frame-ancestors self, nosniff, referrer policy, permissions policy); there is
 deliberately no script CSP (the theme script is inline). `e2e/seo.spec.ts`
 holds all of it. Nothing secret reaches the page: the server-only variables are

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ArrowRight, Mail, Play } from "lucide-react";
+import { ArrowRight, Download, Mail, Play } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -16,9 +16,9 @@ import { cn } from "@/lib/cn";
  */
 export const TICKET_CLASSES = "ticket group relative inline-flex min-h-11 items-stretch active:translate-y-px";
 
-export type TicketStub = "go" | "play" | "send";
+export type TicketStub = "go" | "play" | "send" | "save";
 
-const STUB_ICONS = { go: ArrowRight, play: Play, send: Mail } as const;
+const STUB_ICONS = { go: ArrowRight, play: Play, send: Mail, save: Download } as const;
 
 export function TicketFace({
   children,

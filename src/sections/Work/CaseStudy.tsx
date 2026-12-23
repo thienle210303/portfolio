@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Dotted, DOTTED_BOX } from "@/components/ui/Dotted";
 import { careerEntryById, contactCopy, work } from "@/content/portfolio";
 import { neighbours, shownPlace, SHOWN, workHref, type ShownProject } from "@/lib/showcase";
 import { resolved, type WorkflowDiagram } from "@/types/portfolio";
@@ -25,6 +26,8 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
   // The lead is the diagram, or with none, the first figure.
   const lead = showcase.drawing ? null : showcase.figures[0];
   const rest = showcase.drawing ? showcase.figures : showcase.figures.slice(1);
+  const { drawing } = showcase;
+  const runs = drawing?.kind === "agents" && project.workflow ? { drawing, workflow: project.workflow } : null;
   const assumption = resolved(project.assumption);
 
   return (
@@ -40,7 +43,7 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
             <span>{shownPlace(project)}</span>
             <span>{work.sheetOf.replace("{n}", String(n)).replace("{total}", String(SHOWN.length))}</span>
           </p>
-          <div className="work-beat">
+          <div className="work-beat" data-run={runs ? "" : undefined}>
             <h1 className="font-display text-[length:var(--step-4)] leading-[1.05] font-bold tracking-(--tracking-display) text-fg">
               {project.title}
             </h1>
@@ -49,8 +52,8 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
               {showcase.small ? <small> {showcase.small}</small> : null}
             </p>
             {/* Round 34: an agents workflow runs, step by step, on its page. */}
-            {showcase.drawing?.kind === "agents" && project.workflow ? (
-              <RunIt steps={project.workflow.after.map((s) => s.label)} lanes={showcase.drawing.lanes} verdict={showcase.drawing.verdict} />
+            {runs ? (
+              <RunIt steps={runs.workflow.after.map((s) => s.label)} lanes={runs.drawing.lanes} verdict={runs.drawing.verdict} />
             ) : (
               <div className="work-draw">
                 {showcase.drawing ? <ShowDrawing drawing={showcase.drawing} /> : null}
@@ -67,7 +70,6 @@ export default function CaseStudy({ project }: { readonly project: ShownProject 
               <div
                 key={figure.caption}
                 data-ink-root=""
-                data-tall={figure.kind === "count" && figure.total / (figure.per ?? 1) > 100 ? "" : undefined}
                 className="work-sheet bg-surface"
                 style={{ "--tilt": TILTS[i % TILTS.length] } as CSSProperties}
               >
@@ -205,7 +207,11 @@ function How({ workflow }: { readonly workflow: WorkflowDiagram }) {
           <li key={step.label}>
             <span>
               {step.label}
-              {step.note ? <small>{step.note}</small> : null}
+              {step.note ? (
+                <small className={DOTTED_BOX}>
+                  <Dotted parts={step.note.split(" · ")} />
+                </small>
+              ) : null}
             </span>
           </li>
         ))}
