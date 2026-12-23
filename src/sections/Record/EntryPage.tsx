@@ -67,7 +67,7 @@ export function EntryThings({ entry }: { readonly entry: CareerEntry }) {
               title={title}
               meta={`${entry.organization} · ${entry.dateRange}`}
               image={entry.award}
-              className="inline-flex min-h-11 items-center gap-2 border border-rule px-4 text-[length:var(--step--1)] text-fg hover:border-[color:var(--accent)] hover:text-accent"
+              className="inline-flex min-h-11 items-center font-mono text-[length:var(--step--1)] text-accent underline underline-offset-4 hover:no-underline"
             >
               See the award
             </ImageDialog>

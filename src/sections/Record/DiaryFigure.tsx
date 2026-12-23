@@ -22,7 +22,9 @@ const DRAWING_HEIGHT: Record<DiaryDrawingName, string> = {
  */
 export default function DiaryFigure({ figure }: { readonly figure: Figure }) {
   return (
-    <figure className="m-0">
+    // `data-legend`: the marks stand for several each, so the caption is their
+    // key and shows even on a Work sheet, which hides the others.
+    <figure className="m-0" data-legend={figure.kind === "count" && figure.per ? "" : undefined}>
       <div aria-hidden={figure.kind === "before-after" ? undefined : true}>
         {figure.kind === "before-after" ? <Bars figure={figure} /> : null}
         {figure.kind === "count" ? <Marks figure={figure} /> : null}

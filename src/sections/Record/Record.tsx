@@ -98,10 +98,9 @@ function drawPage(page: DiaryPage): { readonly node: ReactNode; readonly id: str
   }
 }
 
-/** The running head: the chapter's years, or what the page is. The summary
- *  and the contents have none, as a book's front matter has none. */
+/** The running head: the chapter's years. The summary, the contents and the
+ *  certificates have none: their own title is the top line. */
 function runningHead(page: DiaryPage): string | undefined {
-  if (page.kind === "certificates") return record.certificates;
   const first = page.entryIds[0];
   return first ? CHAPTERS.find((c) => c.entries.some((e) => e.id === first))?.label : undefined;
 }

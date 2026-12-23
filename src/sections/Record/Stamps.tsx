@@ -39,19 +39,19 @@ export function Stamp({
   readonly small: ReactNode;
 }) {
   const face = (
-    <span className="record-stamp-paper flex aspect-[132/150] flex-col justify-between bg-surface">
-      <span className={`flex min-h-0 flex-1 flex-col justify-between border p-3 ${image ? "border-rule" : "border-dashed border-rule"}`}>
-        {drawing ? <Drawing name={drawing} className="h-12 w-full shrink-0 text-accent" /> : <span aria-hidden="true" />}
+    <span className="record-stamp-paper flex aspect-[132/166] flex-col justify-between bg-surface @min-[34rem]:aspect-[132/150]">
+      <span className={`flex min-h-0 flex-1 flex-col justify-between border p-2.5 @min-[34rem]:p-3 ${image ? "border-rule" : "border-dashed border-rule"}`}>
+        {drawing ? <Drawing name={drawing} className="h-9 w-full shrink-0 text-accent @min-[34rem]:h-12" /> : <span aria-hidden="true" />}
         <span className="block">
           <span className="block font-display text-[length:var(--step-0)] font-semibold leading-none text-fg">{big}</span>
-          <span className="mt-1 line-clamp-2 text-[length:var(--step--2)] leading-tight text-fg-muted">{small}</span>
+          <span className="mt-1 line-clamp-4 text-[length:var(--step--2)] leading-tight text-fg-muted">{small}</span>
         </span>
       </span>
     </span>
   );
   if (!image) return <span className="block w-[8.5rem]">{face}</span>;
   return (
-    <ImageDialog id={id} title={title} meta={meta} image={image} className="record-stamp block w-[8.5rem] text-left">
+    <ImageDialog id={id} title={title} meta={meta} image={image} className="record-stamp block w-[8.5rem] text-left @min-[34rem]:w-[11rem]">
       {face}
     </ImageDialog>
   );
@@ -73,7 +73,7 @@ export default function Stamps({ titleId }: { readonly titleId: string }) {
       <h3 id={titleId} className="font-serif text-[length:var(--step-2)] italic leading-tight text-fg">
         {record.certificates}
       </h3>
-      <ul role="list" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-9 @min-[34rem]:justify-start">
+      <ul role="list" className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-9 @min-[34rem]:max-w-[26rem] @min-[34rem]:justify-start @min-[34rem]:gap-x-10">
         {stamped.map((c, i) => {
           const stamp = c.stamp!;
           return (

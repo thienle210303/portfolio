@@ -4,7 +4,6 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import ProjectRecording, { RecordingVideo } from "@/sections/CareerTree/ProjectRecording";
-import { Button } from "@/components/ui/Button";
 import Record from "@/sections/Record/Record";
 import { careerEntries, projects } from "@/content/portfolio";
 
@@ -60,19 +59,6 @@ describe("a project recording", () => {
     const button = screen.getByRole("button", { name: PLAY });
     expect(button).toHaveTextContent(/^Play the screen recording$/);
     expect(button.getAttribute("aria-label")?.startsWith(button.textContent ?? "\u0000")).toBe(true);
-  });
-
-  it("looks exactly like the shared secondary/sm Button, without importing it", () => {
-    renderRecording();
-    render(
-      <Button variant="secondary" size="sm">
-        reference
-      </Button>,
-    );
-    const ours = screen.getByRole("button", { name: PLAY }).className;
-    const reference = screen.getByRole("button", { name: "reference" }).className;
-    expect(ours).toBe(reference);
-    expect(ours).not.toMatch(/bg-\[color:var\(--control\)\]/);
   });
 
   it("mounts one muted, preload=none video with a poster after the press", () => {

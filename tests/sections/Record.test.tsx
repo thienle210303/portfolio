@@ -366,13 +366,13 @@ describe("the book, where motion is welcome (round 24)", () => {
     expect(window.location.hash).toBe("#journey-entry-schaeffler");
   });
 
-  it("gives each chapter page its running head, and the front matter none", () => {
+  it("gives each chapter page its running head, and the titled pages none", () => {
     stubMotion(false);
     render(<Record />);
     const head = (key: string) => slots().find((s) => s.dataset.page === key)?.querySelector(".diary-head")?.textContent ?? null;
     expect(head("summary")).toBeNull();
     expect(head("contents")).toBeNull();
-    expect(head("certificates")).toBe(record.certificates);
+    expect(head("certificates")).toBeNull();
     const chapters = diaryChapters();
     for (const page of PAGES.filter((p) => p.entryIds.length > 0)) {
       const chapter = chapters.find((c) => c.entries.some((e) => e.id === page.entryIds[0]))!;

@@ -797,7 +797,6 @@ export const careerEntries = [
     diary: {
       highlight: { value: "Best Design", label: "MentorHub, at CockyHacks" },
       bullets: [
-        "Led a team of three.",
         "MentorHub: a mentorship-matching web application, built during the hackathon.",
         "Python/Flask and React behind it, with APIs.",
       ],

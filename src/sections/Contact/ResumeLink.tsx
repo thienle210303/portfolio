@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef, useState, type ReactNode } from "react";
-import { Download, ExternalLink as OpenIcon, X } from "lucide-react";
 import { profile } from "@/content/portfolio";
 import { BAND } from "@/lib/breakpoints";
 
@@ -24,8 +23,8 @@ import { BAND } from "@/lib/breakpoints";
 /** From this width the dialog opens; below it the link opens the PDF. */
 const DIALOG_QUERY = BAND.tablet;
 
-const ACTION =
-  "inline-flex min-h-11 items-center gap-2 border border-rule px-3.5 text-[14px] text-fg transition-colors duration-150 hover:border-fg-muted hover:text-accent";
+/** Quiet, all three: the one primary control here is the postcard's Send. */
+const ACTION = "swash relative inline-flex min-h-11 min-w-11 items-center justify-center font-semibold text-fg";
 
 export default function ResumeLink({ className, children }: { readonly className: string; readonly children: ReactNode }) {
   const pdf = profile.resumePdf;
@@ -64,25 +63,23 @@ export default function ResumeLink({ className, children }: { readonly className
         }}
         className="resume-dialog m-auto h-[90svh] w-[min(1100px,calc(100vw-2rem))] max-w-none flex-col overflow-hidden border-0 bg-surface p-0 text-fg shadow-[var(--paper-shadow)] open:flex"
       >
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-rule px-4 py-2.5">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-rule px-4 py-2.5">
           <h2 id={titleId} className="mr-auto font-display text-[length:var(--step-1)] font-semibold">
             {profile.resumePdfLabel}
           </h2>
           <a href={pdf} download className={ACTION}>
-            <Download aria-hidden="true" focusable="false" className="size-4" />
             Download
           </a>
           <a href={pdf} target="_blank" rel="noopener noreferrer" className={ACTION}>
-            <OpenIcon aria-hidden="true" focusable="false" className="size-4" />
             Open in a new tab
           </a>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close the résumé"
-            className="inline-flex size-11 items-center justify-center border border-rule text-fg transition-colors duration-150 hover:border-fg-muted hover:text-accent"
+            className={ACTION}
           >
-            <X aria-hidden="true" focusable="false" className="size-5" />
+            Close
           </button>
         </div>
         <iframe

@@ -13,15 +13,9 @@ import { useEffect, useRef, useState } from "react";
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-/* The shared Button's `secondary`/`sm` classes, in its own order, written out
-   by hand (as CaseStudy's "Discuss this project" link is) so this client
-   component does not pull Button and ExternalLink into the page's initial
-   JS. `tests/sections/ProjectRecording.test.tsx` holds the two equal. */
+/** The entry's own links' type (`EntryThings`), so a page's actions read as one set. */
 const PLAY_BUTTON_CLASS =
-  "relative inline-flex min-h-11 items-center gap-2 border font-sans font-medium transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 " +
-  "justify-center px-4 py-2 text-[length:var(--step--1)] " +
-  "border-[color:var(--rule-color)] bg-transparent text-[color:var(--fg)] hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] " +
-  "active:translate-y-px";
+  "inline-flex min-h-11 items-center font-mono text-[length:var(--step--1)] text-accent underline underline-offset-4 hover:no-underline";
 
 interface RecordingVideoProps {
   readonly recording: string;
@@ -94,7 +88,7 @@ export default function ProjectRecording({ title, recording, description, descri
           Play the screen recording
         </button>
       )}
-      <p id={descriptionId} className="mt-2 text-[length:var(--step--1)] text-fg-muted">
+      <p id={descriptionId} className="text-[length:var(--step--1)] text-fg-muted">
         {description}
       </p>
     </>

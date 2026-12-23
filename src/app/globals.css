@@ -5438,7 +5438,8 @@ body:has(.resume-dialog[open]) {
     position: absolute;
     inset: calc(100cqw * 440 / 340 - 1px) 0 0;
     background-size: 100% auto;
-    background-position: top;
+    /* From the foot up (round 45): the near rice is rooted past the card's edge. */
+    background-position: bottom;
     background-repeat: no-repeat;
   }
 }
@@ -6127,7 +6128,7 @@ li + li > * > .card-label {
   }
   /* On a card the title says what a figure is; elsewhere a figure keeps its
      caption. */
-  .work-body .work-draw figcaption {
+  .work-body .work-draw figure:not([data-legend]) figcaption {
     display: none;
   }
   .work-big {

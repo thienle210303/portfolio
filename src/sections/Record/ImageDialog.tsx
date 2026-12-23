@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Dotted, DOTTED_BOX } from "@/components/ui/Dotted";
 import type { RecordImage } from "@/types/portfolio";
 import { DialogImage } from "./DialogImage";
 
@@ -56,11 +57,13 @@ export function ImageDialog({
             <Title id={`${id}-title`} className="font-display text-[length:var(--step-1)] font-semibold leading-snug">
               {title}
             </Title>
-            <p className="mt-1 font-mono text-[length:var(--step--1)] text-fg-muted">{meta}</p>
+            <p className={`mt-1 font-mono text-[length:var(--step--1)] text-fg-muted ${DOTTED_BOX}`}>
+              <Dotted parts={meta.split(" · ")} />
+            </p>
           </div>
           <button
             type="button"
-            className="inline-flex min-h-11 shrink-0 items-center border border-rule px-4 text-[length:var(--step--1)] hover:border-[color:var(--accent)]"
+            className="swash relative -mt-2 inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-[length:var(--step--1)] font-semibold"
             {...invoke(id, "close")}
           >
             Close

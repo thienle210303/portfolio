@@ -2639,3 +2639,20 @@ Thien: "keep looping polish this UI … this need to be the best unique and good
 | Round 44, `/` (words) | 216.8 KB | 216.8 KB | not noted | 114.7 KB | 0 | 2544 |
 
 0 skipped responses.
+
+## Round 45: states and leftovers (2026-12-23)
+
+"keep polishing the UI": every Diary page, the dialogs and the postcard, looked at one by one.
+
+- **Certificates in the Diary**: the page said its title twice (running head and heading); the running head is gone there. The four stamps hang two by two, larger on a wide page, and three of the four names now fit whole (Visa's still ends in "…" on a narrow page; pressing it says the rest).
+- **The two dialogs** (certificate, résumé): the boxed buttons are plain words with the ink swash. No ticket in the résumé's: Contact's one primary control is Send.
+- **A certificate's line** (issuer, platform, date) no longer leaves a dot at a line's end.
+- **The postcard's rice** reaches the picture's edge where the two sides stand side by side; it used to stop short of it, stems cut.
+- **264 scrapers** on Work says what a dot is ("one dot for ten").
+- **An entry's links** in the Diary (repo, award, recording) are one style. MentorHub said "a team of three" three times; now twice.
+
+| When | JS | JS at load | CSS | Fonts | CLS | DOM nodes |
+|---|---|---|---|---|---|---|
+| Round 45, `/` (states) | 216.5 KB | 216.5 KB | 42.5 KB | 114.7 KB | 0 | 2583 |
+
+0 skipped responses.
